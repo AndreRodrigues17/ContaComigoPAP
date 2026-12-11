@@ -83,7 +83,7 @@ export function Account() {
           </h2>
           {isPlatformComplete && (
             <p className="account-page__congrats" role="status">
-              🎉 Parabéns! Já concluíste todos os módulos disponíveis no ContaComigo — continua a rever os percursos
+              🎉 Parabéns! Já concluíste todas as aulas disponíveis no ContaComigo — continua a rever os percursos
               sempre que precisares.
             </p>
           )}
@@ -105,7 +105,7 @@ export function Account() {
 
         <section className="account-page__section" aria-labelledby="modulos-concluidos-title">
           <h2 className="account-page__section-title" id="modulos-concluidos-title">
-            Módulos concluídos
+            Aulas concluídas
           </h2>
           <CompletedModulesList entries={completedModules} />
         </section>

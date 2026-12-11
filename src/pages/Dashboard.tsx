@@ -77,8 +77,8 @@ export function Dashboard() {
             <StatCard
               value={data.summary.modules.completed}
               total={data.summary.modules.total}
-              label="módulos concluídos"
-              ariaLabel={`${data.summary.modules.completed} de ${data.summary.modules.total} módulos concluídos`}
+              label="aulas concluídas"
+              ariaLabel={`${data.summary.modules.completed} de ${data.summary.modules.total} aulas concluídas`}
             />
             <StatCard
               value={data.summary.paths.completed}

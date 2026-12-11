@@ -47,7 +47,7 @@ export function PathProgressCard({ course, summary }: PathProgressCardProps) {
         value={summary.completedModules}
         max={summary.totalModules}
         label={`Progresso do percurso ${course.title}`}
-        displayText={`${summary.completedModules} de ${summary.totalModules} módulos`}
+        displayText={`${summary.completedModules} de ${summary.totalModules} aulas`}
       />
       <Link to={`/percursos/${slug}`} className="btn btn--outline btn--sm path-progress-card__link">
         Ver percurso

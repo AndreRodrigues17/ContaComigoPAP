@@ -1,13 +1,13 @@
 import { SectionTitle } from "../components/SectionTitle";
 import { CourseCard } from "../components/CourseCard";
-import { courses } from "../data/courses";
+import { pathGroups } from "../data/pathGroups";
 import "../styles/Estilo-paginas/Courses.css";
 
 /**
  * Página Percursos: lista os cinco percursos a partir dos dados tipados.
  */
 export function Courses() {
-  const orderedCourses = [...courses].sort((a, b) => a.order - b.order);
+  const orderedCourses = [...pathGroups].sort((a, b) => a.order - b.order);
 
   return (
     <section className="section" aria-labelledby="percursos-page-title">

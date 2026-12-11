@@ -24,7 +24,7 @@ const STATUS_BADGE_CLASS: Record<ModuleStatus, string> = {
 const STATUS_BUTTON_LABEL: Record<ModuleStatus, string> = {
   "not-started": "Começar",
   "in-progress": "Continuar",
-  completed: "Rever módulo",
+  completed: "Rever aula",
 };
 
 /**

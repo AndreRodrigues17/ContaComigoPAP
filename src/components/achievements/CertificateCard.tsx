@@ -55,7 +55,7 @@ export function CertificateCard({ info, pathSummary }: CertificateCardProps) {
             value={pathSummary?.completedModules ?? 0}
             max={pathSummary?.totalModules ?? 0}
             label={`Progresso do percurso ${info.pathTitle}`}
-            displayText={`${percent}% concluído (${pathSummary?.completedModules ?? 0} de ${pathSummary?.totalModules ?? 0} módulos)`}
+            displayText={`${percent}% concluído (${pathSummary?.completedModules ?? 0} de ${pathSummary?.totalModules ?? 0} aulas)`}
           />
           {pathSlug !== undefined && (
             <Link to={`/percursos/${pathSlug}`} className="certificate-card__link">

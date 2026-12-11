@@ -122,14 +122,14 @@ function buildContinueStep(
       Object.keys(moduleProgress.questionsCorrect).length > 0);
   return {
     id: "continuar-modulo",
-    text: hasStarted ? `Continua o módulo "${moduleItem.title}".` : `Começa o módulo "${moduleItem.title}".`,
+    text: hasStarted ? `Continua a aula "${moduleItem.title}".` : `Começa a aula "${moduleItem.title}".`,
     to: `/percursos/${slug}/${moduleItem.id}`,
   };
 }
 
 /** Texto "Falta/Faltam concluir N módulos". */
 function modulesHint(remaining: number): string {
-  return remaining === 1 ? "Falta concluir 1 módulo" : `Faltam concluir ${remaining} módulos`;
+  return remaining === 1 ? "Falta concluir 1 aula" : `Faltam concluir ${remaining} aulas`;
 }
 
 /** Texto "Falta/Faltam experimentar N simuladores". */
@@ -197,8 +197,8 @@ export function findNextAchievement(
     if (remaining > 0) {
       const text =
         remaining === 1
-          ? "Falta concluir 1 módulo deste percurso"
-          : `Faltam concluir ${remaining} módulos deste percurso`;
+          ? "Falta concluir 1 aula deste percurso"
+          : `Faltam concluir ${remaining} aulas deste percurso`;
       candidates.push({ hint: { achievementId: perPathId, remainingText: text }, remaining });
     }
   }

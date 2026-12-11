@@ -1,8 +1,5 @@
 import type { CoursePath } from "../types";
-import { primeiroCiclo } from "./percursos/1-ciclo/curso";
-import { segundoCiclo } from "./percursos/2-ciclo/curso";
-import { terceiroCiclo } from "./percursos/3-ciclo/curso";
-import { ensinoSecundario } from "./percursos/secundario/curso";
+import { terceiroAno } from "./percursos/3-ano/curso";
 import { adultos } from "./percursos/adultos/curso";
 
 /**
@@ -10,7 +7,7 @@ import { adultos } from "./percursos/adultos/curso";
  * Cada percurso vive em `src/data/percursos/<slug>/`, com uma pasta por
  * módulo (texto em `modulo.html`, atividades/perguntas em `modulo.ts`).
  */
-export const coursePaths: CoursePath[] = [primeiroCiclo, segundoCiclo, terceiroCiclo, ensinoSecundario, adultos];
+export const coursePaths: CoursePath[] = [terceiroAno, adultos];
 
 /** Devolve o percurso completo (módulos) associado a um `Course`, se existir. */
 export function getCoursePath(courseId: string): CoursePath | undefined {

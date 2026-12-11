@@ -18,7 +18,7 @@ export function NextStepsList({ steps, allDone }: NextStepsListProps) {
     return (
       <div className="next-steps next-steps--done" role="status">
         <p className="next-steps__congrats">
-          🎉 Parabéns! Já concluíste todos os módulos da plataforma. Podes rever as tuas medalhas ou voltar a
+          🎉 Parabéns! Já concluíste todas as aulas da plataforma. Podes rever as tuas medalhas ou voltar a
           experimentar os simuladores sempre que quiseres.
         </p>
         <div className="next-steps__done-links">

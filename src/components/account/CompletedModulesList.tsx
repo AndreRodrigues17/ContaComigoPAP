@@ -22,7 +22,7 @@ export function CompletedModulesList({ entries }: CompletedModulesListProps) {
   if (entries.length === 0) {
     return (
       <p className="completed-modules__empty">
-        Ainda não concluíste nenhum módulo. Continua a explorar os percursos — cada módulo concluído vai aparecer
+        Ainda não concluíste nenhuma aula. Continua a explorar os percursos — cada aula concluída vai aparecer
         aqui.
       </p>
     );
@@ -33,13 +33,13 @@ export function CompletedModulesList({ entries }: CompletedModulesListProps) {
   return (
     <div className="completed-modules">
       {[...groups.entries()].map(([pathTitle, moduleEntries]) => (
-        <section className="completed-modules__group" key={pathTitle} aria-label={`Módulos concluídos em ${pathTitle}`}>
+        <section className="completed-modules__group" key={pathTitle} aria-label={`Aulas concluídas em ${pathTitle}`}>
           <h3 className="completed-modules__group-title">{pathTitle}</h3>
           <ul className="completed-modules__list">
             {moduleEntries.map((entry) => (
               <li key={entry.moduleId} className="completed-modules__item">
                 <Link to={entry.href} className="completed-modules__link">
-                  Módulo {entry.moduleOrder} · {entry.moduleTitle}
+                  Aula {entry.moduleOrder} · {entry.moduleTitle}
                 </Link>
               </li>
             ))}

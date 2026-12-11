@@ -23,7 +23,7 @@ export function AchievementPreview({ recent, next, certificates }: AchievementPr
     <div className="achievement-preview">
       {recent.length === 0 ? (
         <p className="achievement-preview__empty">
-          Ainda não tens medalhas — cada módulo concluído ou simulador experimentado desbloqueia uma. Vais ver que
+          Ainda não tens medalhas — cada aula concluída ou simulador experimentado desbloqueia uma. Vais ver que
           chegas lá!
         </p>
       ) : (

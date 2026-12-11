@@ -58,7 +58,7 @@ export function CurrentPathCard({ course, summary }: CurrentPathCardProps) {
         value={summary.completedModules}
         max={summary.totalModules}
         label={`Progresso do percurso ${course.title}`}
-        displayText={`${summary.completedModules} de ${summary.totalModules} módulos concluídos`}
+        displayText={`${summary.completedModules} de ${summary.totalModules} aulas concluídas`}
       />
 
       <ol className="current-path__modules">
