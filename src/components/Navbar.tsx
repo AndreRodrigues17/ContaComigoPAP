@@ -14,8 +14,8 @@ const BASE_NAV_LINKS = [
   { to: "/", label: "Início" },
   { to: "/percursos", label: "Percursos" },
   { to: "/ferramentas", label: "Ferramentas" },
-  { to: "/dashboard", label: "Dashboard" },
   { to: "/conquistas", label: "Conquistas" },
+  { to: "/dashboard", label: "Dashboard" },
   { to: "/sobre", label: "Sobre" },
   { to: "/assistente", label: "Assistente" },
 ];
