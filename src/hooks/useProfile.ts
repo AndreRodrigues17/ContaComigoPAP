@@ -12,7 +12,7 @@ const PROFILE_CHANGED_EVENT = "contacomigo:profile-changed";
 export const PROFILE_NAME_MAX_LENGTH = 30;
 
 /** Confirma, de forma defensiva, que os dados lidos têm a forma esperada de um `UserProfile`. */
-function isValidProfile(value: unknown): value is UserProfile {
+export function isValidProfile(value: unknown): value is UserProfile {
   if (typeof value !== "object" || value === null) return false;
   const candidate = value as Record<string, unknown>;
   return (

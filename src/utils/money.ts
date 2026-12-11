@@ -96,7 +96,7 @@ export function formatPercent(percent: number): string {
 
 /**
  * Faz o parsing de uma percentagem introduzida pelo utilizador (vírgula ou
- * ponto, uma casa decimal no máximo). Devolve `null` se inválida, negativa,
+ * ponto, duas casas decimais no máximo). Devolve `null` se inválida, negativa,
  * vazia ou "gigante" (> 1000 %, para apanhar erros de digitação).
  */
 export function parsePercent(rawValue: string): number | null {

@@ -27,7 +27,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { AchievementDefinition, UnlockedAchievement } from "../types";
 import { achievementDefinitions } from "../data/achievements";
 import { useProfile } from "./useProfile";
-import { useAllProgress, useGlobalProgress } from "./useGlobalProgress";
+import { useAllProgress } from "./useGlobalProgress";
+import { courses } from "../data/courses";
+import { coursePaths } from "../data/coursePaths";
+import { summarizeGlobal } from "../utils/progressSummary";
 import { evaluateAchievements, getLatestModuleCompletedAt } from "../utils/achievements";
 import {
   ACHIEVEMENTS_CHANGED_EVENT,
@@ -62,7 +65,13 @@ const AchievementsContext = createContext<UseAchievementsResult | null>(null);
 export function AchievementsProvider({ children }: { children: ReactNode }) {
   const { profile } = useProfile();
   const progressByPathId = useAllProgress();
-  const globalProgress = useGlobalProgress(profile?.preferredPathId ?? null);
+  // Resumo global calculado a partir do MESMO progresso lido acima (em vez de
+  // chamar `useGlobalProgress`, que voltaria a ler tudo do localStorage).
+  const preferredPathId = profile?.preferredPathId ?? null;
+  const globalProgress = useMemo(
+    () => summarizeGlobal(courses, coursePaths, progressByPathId, preferredPathId),
+    [progressByPathId, preferredPathId],
+  );
 
   const [toolsUsed, setToolsUsed] = useState<string[]>(() => readToolsUsed());
   const [unlocked, setUnlocked] = useState<UnlockedAchievement[]>(() => readUnlockedAchievements());

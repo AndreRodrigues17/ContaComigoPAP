@@ -6,9 +6,17 @@
  */
 import type { CourseProgress, ExportedData, ModuleProgress, UnlockedAchievement, UserProfile } from "../types";
 import { coursePaths } from "../data/coursePaths";
-import { PROGRESS_CHANGED_EVENT, isValidCourseProgress, progressStorageKey, writeCourseProgress } from "./progressStorage";
+import {
+  PROGRESS_CHANGED_EVENT,
+  createEmptyCourseProgress,
+  isValidCourseProgress,
+  progressStorageKey,
+  writeCourseProgress,
+} from "./progressStorage";
+import { isValidProfile } from "../hooks/useProfile";
 import {
   ACHIEVEMENTS_CHANGED_EVENT,
+  PATH_COMPLETIONS_CHANGED_EVENT,
   isValidUnlockedAchievementList,
   mergeUnlockedAchievements,
   readUnlockedAchievements,
@@ -83,17 +91,6 @@ function isValidImportedCourseProgress(value: unknown, courseId: string): value 
   return Object.values(modules).every((moduleProgress) => isValidModuleProgress(moduleProgress));
 }
 
-function isValidImportedProfile(value: unknown): value is UserProfile {
-  if (typeof value !== "object" || value === null) return false;
-  const candidate = value as Record<string, unknown>;
-  return (
-    typeof candidate.name === "string" &&
-    (candidate.preferredPathId === null || typeof candidate.preferredPathId === "string") &&
-    typeof candidate.createdAt === "string" &&
-    typeof candidate.updatedAt === "string"
-  );
-}
-
 export type ImportValidationResult =
   | { ok: true; data: ExportedData }
   | { ok: false; error: string };
@@ -119,7 +116,7 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
   if (typeof candidate.exportedAt !== "string") {
     return { ok: false, error: "O ficheiro não tem uma data de exportação válida." };
   }
-  if (candidate.profile !== null && !isValidImportedProfile(candidate.profile)) {
+  if (candidate.profile !== null && !isValidProfile(candidate.profile)) {
     return { ok: false, error: "Os dados do perfil no ficheiro não têm o formato esperado." };
   }
   if (typeof candidate.progress !== "object" || candidate.progress === null) {
@@ -163,13 +160,20 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
 /**
  * Aplica dados já validados: escreve o progresso de cada percurso em
  * localStorage (reutilizando `writeCourseProgress`, que também notifica a
- * aplicação para se atualizar de imediato). A escrita do perfil é feita
+ * aplicação para se atualizar de imediato). Os percursos que não vêm no
+ * ficheiro ficam vazios — a importação SUBSTITUI o progresso atual, como o
+ * diálogo de confirmação promete. A escrita do perfil é feita
  * por quem chama esta função, através de `useProfile().replaceProfile`,
  * para não duplicar a lógica de leitura/escrita do perfil aqui.
  */
 export function applyImportedProgress(data: ExportedData): void {
   for (const [courseId, courseProgress] of Object.entries(data.progress)) {
     writeCourseProgress(courseId, courseProgress);
+  }
+  for (const coursePath of coursePaths) {
+    if (data.progress[coursePath.courseId] === undefined) {
+      writeCourseProgress(coursePath.courseId, createEmptyCourseProgress(coursePath.courseId));
+    }
   }
   // Medalhas e simuladores (Fase 9): juntar em vez de substituir — as
   // medalhas já desbloqueadas nunca se perdem numa importação; as que
@@ -199,9 +203,14 @@ export function clearAllAppData(): void {
     // localStorage indisponível: não há nada persistido para remover.
   }
 
-  // Notifica a aplicação (progresso, medalhas e simuladores utilizados)
+  // Notifica a aplicação (progresso, medalhas, datas de conclusão e simuladores)
   // para todos os hooks se atualizarem de imediato após a eliminação.
-  for (const eventName of [PROGRESS_CHANGED_EVENT, ACHIEVEMENTS_CHANGED_EVENT, TOOLS_USED_CHANGED_EVENT]) {
+  for (const eventName of [
+    PROGRESS_CHANGED_EVENT,
+    ACHIEVEMENTS_CHANGED_EVENT,
+    PATH_COMPLETIONS_CHANGED_EVENT,
+    TOOLS_USED_CHANGED_EVENT,
+  ]) {
     try {
       window.dispatchEvent(new CustomEvent(eventName));
     } catch {
