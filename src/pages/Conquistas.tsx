@@ -56,7 +56,7 @@ export function Conquistas() {
           {unlockedCount === 0 && (
             <p className="conquistas-page__empty" role="status">
               Ainda não desbloqueaste nenhuma medalha — mas estás a um passo disso! Cria o teu perfil na{" "}
-              <Link to="/conta">Conta</Link> ou começa um módulo em <Link to="/percursos">Percursos</Link> e a
+              <Link to="/conta">Conta</Link> ou começa uma aula em <Link to="/percursos">Percursos</Link> e a
               primeira medalha é tua.
             </p>
           )}

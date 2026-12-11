@@ -23,7 +23,7 @@ export function ModuleNavigation({ courseHref, courseTitle, nextModule }: Module
             Voltar ao percurso
           </Link>
           <Link to={nextModule.href} className="btn btn--primary">
-            Módulo seguinte: {nextModule.title}
+            Aula seguinte: {nextModule.title}
           </Link>
         </div>
       </div>

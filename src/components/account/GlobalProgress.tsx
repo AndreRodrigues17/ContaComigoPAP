@@ -17,7 +17,7 @@ export function GlobalProgress({ summary }: GlobalProgressProps) {
         value={summary.completedModules}
         max={summary.totalModules}
         label="Progresso global na plataforma"
-        displayText={`${summary.completedModules} de ${summary.totalModules} módulos concluídos (${summary.percentage}%)`}
+        displayText={`${summary.completedModules} de ${summary.totalModules} aulas concluídas (${summary.percentage}%)`}
       />
     </div>
   );

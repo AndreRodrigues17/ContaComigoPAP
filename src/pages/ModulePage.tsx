@@ -73,7 +73,7 @@ export function ModulePage() {
           <SectionTitle
             id="module-title"
             headingLevel="h1"
-            eyebrow={`Módulo ${moduleItem.order} de ${orderedModules.length}`}
+            eyebrow={`Aula ${moduleItem.order} de ${orderedModules.length}`}
             title={moduleItem.title}
             description={moduleItem.description}
             align="left"
@@ -81,7 +81,7 @@ export function ModulePage() {
           <ProgressBar
             value={doneCount}
             max={totalSteps}
-            label={`Progresso do módulo ${moduleItem.title}`}
+            label={`Progresso da aula ${moduleItem.title}`}
             displayText={`${doneCount} de ${totalSteps} passos concluídos`}
           />
         </header>
@@ -201,7 +201,7 @@ export function ModulePage() {
           {!moduleProgress.completed ? (
             <>
               <p className="module-page__conclusion-text">
-                Quando terminares as atividades e as perguntas, podes concluir o módulo.
+                Quando terminares as atividades e as perguntas, podes concluir a aula.
               </p>
               {missingSteps.length > 0 && (
                 <ul className="module-page__missing" aria-live="polite">
@@ -216,7 +216,7 @@ export function ModulePage() {
                 onClick={handleCompleteModule}
                 disabled={!readyToComplete}
               >
-                Concluir módulo
+                Concluir aula
               </button>
             </>
           ) : (

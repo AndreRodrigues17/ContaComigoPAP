@@ -87,7 +87,7 @@ export function Home() {
             {continueHref !== null && targetCourse !== undefined && targetModule !== undefined && (
               <p className="hero__continue">
                 <Link to={continueHref} className="hero__continue-link">
-                  Continuar onde ficaste: {targetCourse.title} · Módulo {targetModule.order}
+                  Continuar onde ficaste: {targetCourse.title} · Aula {targetModule.order}
                 </Link>
                 {" · "}
                 <Link to="/dashboard" className="hero__continue-link hero__continue-link--secondary">

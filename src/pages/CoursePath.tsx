@@ -111,7 +111,7 @@ export function CoursePath() {
             value={completedCount}
             max={orderedModules.length}
             label="Progresso geral do percurso"
-            displayText={`${completedCount} de ${orderedModules.length} módulos concluídos`}
+            displayText={`${completedCount} de ${orderedModules.length} aulas concluídas`}
           />
         </div>
 
@@ -141,7 +141,7 @@ export function CoursePath() {
             </button>
           ) : (
             <div className="course-path__reset-confirm" role="alertdialog" aria-label="Confirmar reinício do progresso">
-              <p>Tens a certeza? Isto apaga o progresso de todos os módulos deste percurso.</p>
+              <p>Tens a certeza? Isto apaga o progresso de todas as aulas deste percurso.</p>
               <div className="course-path__reset-buttons">
                 <button type="button" className="btn btn--outline btn--sm" onClick={handleResetCancel}>
                   Cancelar
