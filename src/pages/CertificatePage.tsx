@@ -45,7 +45,7 @@ export function CertificatePage() {
       <div className="certificate-page__notice">
         <p>
           Ainda não concluíste o percurso <strong>{course.title}</strong> — o certificado fica disponível quando
-          concluíres todos os módulos.
+          concluíres todas as aulas.
         </p>
         <Link to="/conquistas" className="certificate-page__notice-link">
           ← Voltar às conquistas

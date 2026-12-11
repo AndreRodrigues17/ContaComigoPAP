@@ -45,7 +45,7 @@ export function AchievementSummary() {
         </>
       ) : (
         <p className="achievement-summary__empty">
-          Ainda não tens medalhas — cada módulo concluído ou simulador experimentado desbloqueia uma. Começa por um
+          Ainda não tens medalhas — cada aula concluída ou simulador experimentado desbloqueia uma. Começa por um
           percurso e vai aparecer por aqui!
         </p>
       )}

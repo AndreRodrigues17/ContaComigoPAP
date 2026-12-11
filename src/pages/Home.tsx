@@ -4,6 +4,7 @@ import { SectionTitle } from "../components/SectionTitle";
 import { CourseCard } from "../components/CourseCard";
 import { ToolCard } from "../components/ToolCard";
 import { courses } from "../data/courses";
+import { pathGroups } from "../data/pathGroups";
 import { tools } from "../data/tools";
 import { coursePaths } from "../data/coursePaths";
 import { getCourseSlug } from "../data/routeSlugs";
@@ -43,7 +44,7 @@ const STEPS = [
  * de percursos e ferramentas, e chamada final à ação.
  */
 export function Home() {
-  const previewCourses = [...courses]
+  const previewCourses = [...pathGroups]
     .sort((a, b) => a.order - b.order)
     .slice(0, 3);
   const previewTools = tools.slice(0, 4);
@@ -86,7 +87,7 @@ export function Home() {
             {continueHref !== null && targetCourse !== undefined && targetModule !== undefined && (
               <p className="hero__continue">
                 <Link to={continueHref} className="hero__continue-link">
-                  Continuar onde ficaste: {targetCourse.title} · Módulo {targetModule.order}
+                  Continuar onde ficaste: {targetCourse.title} · Aula {targetModule.order}
                 </Link>
                 {" · "}
                 <Link to="/dashboard" className="hero__continue-link hero__continue-link--secondary">

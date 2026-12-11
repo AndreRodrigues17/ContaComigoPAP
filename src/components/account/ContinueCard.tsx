@@ -23,7 +23,7 @@ export function ContinueCard({ summary }: ContinueCardProps) {
       <div className="continue-card continue-card--empty">
         <h2 className="continue-card__title">Continuar onde ficaste</h2>
         <p className="continue-card__text">
-          Ainda não começaste nenhum módulo. Escolhe um percurso e dá o primeiro passo — o teu progresso vai
+          Ainda não começaste nenhuma aula. Escolhe um percurso e dá o primeiro passo — o teu progresso vai
           aparecer aqui.
         </p>
         <Link to="/percursos" className="btn btn--outline btn--sm">
@@ -47,7 +47,7 @@ export function ContinueCard({ summary }: ContinueCardProps) {
       <h2 className="continue-card__title">Continuar onde ficaste</h2>
       <p className="continue-card__path">{course.title}</p>
       <p className="continue-card__module">
-        Módulo {moduleItem.order} · {moduleItem.title}
+        Aula {moduleItem.order} · {moduleItem.title}
       </p>
       <Link to={`/percursos/${slug}/${moduleItem.id}`} className="btn btn--primary btn--sm">
         Continuar

@@ -32,7 +32,7 @@ export function Certificate({ name, pathTitle, completedAt }: CertificateProps) 
         <p className="certificate__line">Certifica-se que</p>
         <p className="certificate__name">{name}</p>
         <p className="certificate__line">
-          concluiu todos os módulos do percurso de literacia financeira
+          concluiu todas as aulas do percurso de literacia financeira
         </p>
         <p className="certificate__path">{pathTitle}</p>
         {completedAt !== null && (
