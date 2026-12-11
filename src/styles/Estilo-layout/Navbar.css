@@ -114,6 +114,82 @@
   min-width: 0;
 }
 
+/* ---------- Submenu "Percursos" ---------- */
+.navbar__dropdown-head {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__dropdown-head .navbar__link {
+  flex: 1;
+}
+
+.navbar__dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.navbar__dropdown-toggle:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-primary);
+}
+
+.navbar__dropdown-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.navbar__item--open .navbar__dropdown-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Telemóvel: o submenu aparece dentro da lista, por baixo de "Percursos". */
+.navbar__submenu {
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+.navbar__item--open .navbar__submenu {
+  display: flex;
+}
+
+.navbar__submenu-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar__submenu-link:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-primary);
+}
+
+.navbar__submenu-link--active {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .navbar__submenu-link:hover,
+[data-theme="dark"] .navbar__submenu-link--active {
+  color: var(--color-primary-active);
+}
+
 /* ---------- Ações (tema + hambúrguer) ---------- */
 .navbar__actions {
   display: flex;
@@ -197,5 +273,32 @@
 
   .navbar__burger {
     display: none;
+  }
+
+  /* Computador: o submenu flutua por baixo e abre também ao passar o rato. */
+  .navbar__item--dropdown {
+    position: relative;
+  }
+
+  .navbar__dropdown-toggle {
+    width: 1.75rem;
+    height: 2.5rem;
+  }
+
+  .navbar__submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 13rem;
+    padding: 0.5rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 60;
+  }
+
+  .navbar__item--dropdown:hover .navbar__submenu {
+    display: flex;
   }
 }

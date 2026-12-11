@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import type { Theme } from "../types";
 import { ThemeToggle } from "./ThemeToggle";
+import { NavPathsMenu } from "./NavPathsMenu";
 import { useProfile } from "../hooks/useProfile";
 import "../styles/Estilo-layout/Navbar.css";
 
@@ -99,7 +100,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             className={`navbar__list ${menuOpen ? "navbar__list--open" : ""}`}
             id="menu-principal"
           >
-            {navLinks.map((link) => (
+            {navLinks.map((link) =>
+              link.to === "/percursos" ? (
+                <NavPathsMenu key={link.to} onNavigate={closeMenu} />
+              ) : (
               <li key={link.to} className="navbar__item">
                 <NavLink
                   to={link.to}
@@ -121,7 +125,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   )}
                 </NavLink>
               </li>
-            ))}
+              ),
+            )}
           </ul>
         </nav>
 
