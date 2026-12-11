@@ -34,6 +34,11 @@ export type Course = {
   status: AvailabilityStatus;
   /** Objetivos deste percurso, mostrados na página do percurso (Fase 6). */
   goals: string[];
+  /**
+   * Anos de escolaridade dentro do percurso (ex.: ["3.º ano", "4.º ano"]).
+   * Só os ciclos escolares têm anos; os Adultos não.
+   */
+  schoolYears?: string[];
 };
 
 /**

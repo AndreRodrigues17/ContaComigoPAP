@@ -7,6 +7,7 @@ import type { Course } from "../types";
 export const courses: Course[] = [
   {
     id: "primeiro-ciclo",
+    schoolYears: ["3.º ano", "4.º ano"],
     title: "1.º Ciclo",
     description:
       "Descobre o que é o dinheiro, aprende a reconhecer moedas e notas e dá os primeiros passos a poupar com o mealheiro.",
@@ -23,6 +24,7 @@ export const courses: Course[] = [
   },
   {
     id: "segundo-ciclo",
+    schoolYears: ["5.º ano", "6.º ano"],
     title: "2.º Ciclo",
     description:
       "Aprende a diferença entre desejos e necessidades, faz a tua primeira semanada render e poupa para os teus objetivos.",
@@ -39,6 +41,7 @@ export const courses: Course[] = [
   },
   {
     id: "terceiro-ciclo",
+    schoolYears: ["7.º ano", "8.º ano", "9.º ano"],
     title: "3.º Ciclo",
     description:
       "Cria o teu primeiro orçamento, percebe o que são juros e preços e aprende a fazer escolhas de consumo mais conscientes.",
@@ -55,6 +58,7 @@ export const courses: Course[] = [
   },
   {
     id: "ensino-secundario",
+    schoolYears: ["10.º ano", "11.º ano", "12.º ano"],
     title: "Ensino Secundário",
     description:
       "Prepara-te para a vida adulta: contas bancárias, salários, impostos, crédito e as bases para investir com segurança.",

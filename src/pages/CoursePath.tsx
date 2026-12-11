@@ -30,6 +30,31 @@ export function CoursePath() {
     return <NotFound />;
   }
 
+  // Ciclos escolares: por agora mostram só os anos, à espera da matéria nova.
+  if (course.schoolYears !== undefined) {
+    return (
+      <section className="section course-path" aria-labelledby="percurso-title">
+        <div className="container">
+          <SectionTitle
+            id="percurso-title"
+            headingLevel="h1"
+            eyebrow={course.level}
+            title={course.title}
+            description="Escolhe o teu ano de escolaridade."
+          />
+          <ul className="course-path__years">
+            {course.schoolYears.map((year) => (
+              <li key={year} className="course-path__year">
+                <span className="course-path__year-label">{year}</span>
+                <span className="badge badge--soon">Em breve</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
+
   const orderedModules = [...coursePath.modules].sort((a, b) => a.order - b.order);
   const completedCount = orderedModules.filter(
     (moduleItem) => getModuleStatus(moduleItem.id) === "completed",
