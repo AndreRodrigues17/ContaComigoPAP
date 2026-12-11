@@ -4,6 +4,7 @@
  * Só é preciso ter entrada aqui para percursos que já têm conteúdo (Fase 2+).
  */
 export const COURSE_ROUTE_SLUGS: Record<string, string> = {
+  "terceiro-ano": "3-ano",
   "primeiro-ciclo": "1-ciclo",
   "segundo-ciclo": "2-ciclo",
   "terceiro-ciclo": "3-ciclo",

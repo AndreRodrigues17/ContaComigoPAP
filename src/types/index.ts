@@ -24,6 +24,12 @@ export type Theme = "light" | "dark";
  * Percurso de aprendizagem (ex.: 1.º Ciclo, Adultos).
  * O campo `order` define a ordem de apresentação nas listagens.
  */
+/** Ano de escolaridade dentro de um ciclo; `courseId` liga-o ao percurso com as aulas. */
+export type SchoolYear = {
+  label: string;
+  courseId?: string;
+};
+
 export type Course = {
   id: string;
   title: string;
@@ -35,10 +41,10 @@ export type Course = {
   /** Objetivos deste percurso, mostrados na página do percurso (Fase 6). */
   goals: string[];
   /**
-   * Anos de escolaridade dentro do percurso (ex.: ["3.º ano", "4.º ano"]).
+   * Anos de escolaridade dentro do percurso (ex.: 3.º e 4.º ano no 1.º Ciclo).
    * Só os ciclos escolares têm anos; os Adultos não.
    */
-  schoolYears?: string[];
+  schoolYears?: SchoolYear[];
 };
 
 /**

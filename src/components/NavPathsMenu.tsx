@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { courses } from "../data/courses";
+import { pathGroups } from "../data/pathGroups";
 import { getCourseSlug } from "../data/routeSlugs";
 
 type NavPathsMenuProps = {
@@ -8,7 +8,7 @@ type NavPathsMenuProps = {
   onNavigate: () => void;
 };
 
-const orderedCourses = [...courses].sort((a, b) => a.order - b.order);
+const orderedCourses = [...pathGroups].sort((a, b) => a.order - b.order);
 
 /**
  * Item "Percursos" da barra de navegação, com submenu dos cinco percursos.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { SectionTitle } from "../components/SectionTitle";
 import { ModuleCard } from "../components/ModuleCard";
 import { ProgressBar } from "../components/ProgressBar";
@@ -7,13 +7,15 @@ import { Button } from "../components/Button";
 import { NotFound } from "./NotFound";
 import { courses } from "../data/courses";
 import { getCoursePath } from "../data/coursePaths";
-import { getCourseIdFromSlug } from "../data/routeSlugs";
+import { getPathGroup } from "../data/pathGroups";
+import { getCourseIdFromSlug, getCourseSlug } from "../data/routeSlugs";
 import { useProgress } from "../hooks/useProgress";
 import "../styles/Estilo-paginas/CoursePath.css";
 
 /**
- * Página de um percurso completo (ex.: /percursos/1-ciclo).
- * Mostra o progresso geral e a lista de módulos, cada um com o seu estado.
+ * Página de um percurso (ex.: /percursos/3-ano): progresso geral e lista de
+ * aulas, cada uma com o seu estado. Num ciclo (ex.: /percursos/1-ciclo)
+ * mostra antes a escolha do ano.
  */
 export function CoursePath() {
   const { pathSlug } = useParams<{ pathSlug: string }>();
@@ -26,33 +28,46 @@ export function CoursePath() {
   // Hooks têm de correr sempre, mesmo que depois se decida redirecionar.
   const { getModuleStatus, resetProgress } = useProgress(courseId ?? "desconhecido");
 
-  if (course === undefined || coursePath === undefined || courseId === undefined) {
-    return <NotFound />;
-  }
-
-  // Ciclos escolares: por agora mostram só os anos, à espera da matéria nova.
-  if (course.schoolYears !== undefined) {
+  // Ciclos escolares: mostram os anos. Os anos com aulas ligam ao seu percurso.
+  const group = courseId !== undefined ? getPathGroup(courseId) : undefined;
+  if (group?.schoolYears !== undefined) {
     return (
       <section className="section course-path" aria-labelledby="percurso-title">
         <div className="container">
           <SectionTitle
             id="percurso-title"
             headingLevel="h1"
-            eyebrow={course.level}
-            title={course.title}
+            eyebrow={group.level}
+            title={group.title}
             description="Escolhe o teu ano de escolaridade."
           />
           <ul className="course-path__years">
-            {course.schoolYears.map((year) => (
-              <li key={year} className="course-path__year">
-                <span className="course-path__year-label">{year}</span>
-                <span className="badge badge--soon">Em breve</span>
-              </li>
-            ))}
+            {group.schoolYears.map((year) => {
+              const yearSlug = year.courseId !== undefined ? getCourseSlug(year.courseId) : undefined;
+              return (
+                <li key={year.label}>
+                  {yearSlug !== undefined ? (
+                    <Link to={`/percursos/${yearSlug}`} className="course-path__year course-path__year--link">
+                      <span className="course-path__year-label">{year.label}</span>
+                      <span className="badge badge--available">Disponível</span>
+                    </Link>
+                  ) : (
+                    <div className="course-path__year">
+                      <span className="course-path__year-label">{year.label}</span>
+                      <span className="badge badge--soon">Em breve</span>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
     );
+  }
+
+  if (course === undefined || coursePath === undefined || courseId === undefined) {
+    return <NotFound />;
   }
 
   const orderedModules = [...coursePath.modules].sort((a, b) => a.order - b.order);

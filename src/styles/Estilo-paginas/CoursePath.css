@@ -80,6 +80,7 @@
 }
 
 .course-path__year {
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -94,4 +95,13 @@
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--color-text);
+}
+
+.course-path__year--link {
+  text-decoration: none;
+  transition: var(--transition-theme);
+}
+
+.course-path__year--link:hover {
+  border-color: var(--color-primary);
 }
