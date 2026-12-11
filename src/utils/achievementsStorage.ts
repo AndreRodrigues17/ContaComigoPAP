@@ -33,7 +33,7 @@ function isValidUnlockedAchievement(value: unknown): value is UnlockedAchievemen
 
 /** Validador reutilizado pela validação de importação (accountData). */
 export function isValidUnlockedAchievementList(value: unknown): value is UnlockedAchievement[] {
-  return typeof value === "object" && value !== null && (value as unknown[]).every(isValidUnlockedAchievement);
+  return Array.isArray(value) && value.every(isValidUnlockedAchievement);
 }
 
 function isValidPathCompletions(value: unknown): value is Record<string, string> {

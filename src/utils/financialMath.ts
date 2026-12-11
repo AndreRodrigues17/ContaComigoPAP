@@ -170,7 +170,8 @@ export function calculateCompoundInterest(
   /**
    * Frequência de capitalização dos juros (Fase 7 — Ferramentas):
    * "annual" (padrão, comportamento inalterado desde a Fase 5: os juros de
-   * cada ano incidem sobre o total acumulado no início desse ano) ou
+   * cada ano incidem, no fim do ano, sobre o total acumulado incluindo as
+   * entradas desse ano) ou
    * "monthly" (os juros incidem mês a mês, sobre o total acumulado nesse
    * mês, antes de somar a entrada mensal seguinte — mais preciso quando há
    * entradas mensais regulares).

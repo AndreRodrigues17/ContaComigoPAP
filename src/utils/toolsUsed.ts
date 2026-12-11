@@ -13,7 +13,7 @@ const TOOLS_USED_STORAGE_KEY = "contacomigo:tools-used";
 export const TOOLS_USED_CHANGED_EVENT = "contacomigo:tools-used-changed";
 
 function isValidToolsUsed(value: unknown): value is string[] {
-  return typeof value === "object" && value !== null && Object.values(value).every((entry) => typeof entry === "string");
+  return Array.isArray(value) && value.every((entry) => typeof entry === "string");
 }
 
 /** Validador reutilizado pela validação de importação (accountData). */
