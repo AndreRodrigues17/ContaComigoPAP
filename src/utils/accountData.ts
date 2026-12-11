@@ -1,0 +1,211 @@
+/**
+ * "Os meus dados" (Fase 8): exportação/importação/eliminação de todos os
+ * dados locais do ContaComigo (perfil + progresso de todos os percursos).
+ * Funções puras de validação/transformação, separadas do componente que as
+ * usa (`DataManagement.tsx`) e dos hooks de leitura/escrita.
+ */
+import type { CourseProgress, ExportedData, ModuleProgress, UnlockedAchievement, UserProfile } from "../types";
+import { coursePaths } from "../data/coursePaths";
+import { PROGRESS_CHANGED_EVENT, isValidCourseProgress, progressStorageKey, writeCourseProgress } from "./progressStorage";
+import {
+  ACHIEVEMENTS_CHANGED_EVENT,
+  isValidUnlockedAchievementList,
+  mergeUnlockedAchievements,
+  readUnlockedAchievements,
+} from "./achievementsStorage";
+import { TOOLS_USED_CHANGED_EVENT, isValidToolsUsedList, mergeToolsUsed, readToolsUsed } from "./toolsUsed";
+
+/**
+ * Versão 2 (Fase 9): juntou `achievements` e `toolsUsed` ao ficheiro. Os
+ * ficheiros da versão 1 (Fase 8) continuam a poder ser importados — ficam
+ * com as medalhas e o registo de simuladores vazios.
+ */
+export const EXPORT_VERSION = 2 as const;
+
+/**
+ * Prefixo das chaves de localStorage que "Eliminar todos os dados" deve
+ * apagar: perfil (`contacomigo:profile`) e progresso de cada percurso
+ * (`contacomigo:progress:<id>`). Note-se que a preferência de tema
+ * (`contacomigo-theme`, com hífen, não dois pontos) fica de fora de
+ * propósito — eliminar os dados da conta não deve repor o tema visual.
+ */
+const APP_STORAGE_PREFIX = "contacomigo:";
+
+/** Nome sugerido para o ficheiro de exportação. */
+export const EXPORT_FILE_NAME = "contacomigo-dados.json";
+
+/**
+ * Recolhe o estado atual (perfil + progresso de todos os percursos com
+ * conteúdo) numa estrutura versionada, pronta a ser transformada em JSON.
+ */
+export function buildExportData(profile: UserProfile | null): ExportedData {
+  const progress: Record<string, CourseProgress> = {};
+  for (const coursePath of coursePaths) {
+    try {
+      const raw = window.localStorage.getItem(progressStorageKey(coursePath.courseId));
+      if (raw === null) continue;
+      const parsed: unknown = JSON.parse(raw);
+      if (isValidCourseProgress(parsed, coursePath.courseId)) {
+        progress[coursePath.courseId] = parsed;
+      }
+    } catch {
+      // Ignora percursos com dados corrompidos: a exportação continua com o resto.
+    }
+  }
+
+  return {
+    version: EXPORT_VERSION,
+    exportedAt: new Date().toISOString(),
+    profile,
+    progress,
+    achievements: readUnlockedAchievements(),
+    toolsUsed: readToolsUsed(),
+  };
+}
+
+function isValidModuleProgress(value: unknown): value is ModuleProgress {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.moduleId === "string" &&
+    typeof candidate.activitiesCompleted === "object" &&
+    candidate.activitiesCompleted !== null &&
+    typeof candidate.questionsCorrect === "object" &&
+    candidate.questionsCorrect !== null &&
+    typeof candidate.completed === "boolean" &&
+    (candidate.completedAt === null || typeof candidate.completedAt === "string")
+  );
+}
+
+function isValidImportedCourseProgress(value: unknown, courseId: string): value is CourseProgress {
+  if (!isValidCourseProgress(value, courseId)) return false;
+  const modules = (value as CourseProgress).modules;
+  return Object.values(modules).every((moduleProgress) => isValidModuleProgress(moduleProgress));
+}
+
+function isValidImportedProfile(value: unknown): value is UserProfile {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.name === "string" &&
+    (candidate.preferredPathId === null || typeof candidate.preferredPathId === "string") &&
+    typeof candidate.createdAt === "string" &&
+    typeof candidate.updatedAt === "string"
+  );
+}
+
+export type ImportValidationResult =
+  | { ok: true; data: ExportedData }
+  | { ok: false; error: string };
+
+/**
+ * Valida a estrutura, a versão e os tipos de um ficheiro importado, sem
+ * escrever nada em localStorage. Só depois de `ok: true` é que os dados
+ * devem ser aplicados (feito por `applyImportedData`), para nunca alterar
+ * o estado atual com um ficheiro inválido.
+ */
+export function validateImportedData(raw: unknown): ImportValidationResult {
+  if (typeof raw !== "object" || raw === null) {
+    return { ok: false, error: "O ficheiro não tem o formato esperado (não é um objeto JSON válido)." };
+  }
+  const candidate = raw as Record<string, unknown>;
+
+  // Aceita ficheiros da versão 1 (Fase 8, sem medalhas) e da versão 2
+  // (Fase 9, com medalhas e simuladores utilizados).
+  const fileVersion = candidate.version;
+  if (fileVersion !== 1 && fileVersion !== EXPORT_VERSION) {
+    return { ok: false, error: "Este ficheiro foi criado por uma versão diferente do ContaComigo e não pode ser importado." };
+  }
+  if (typeof candidate.exportedAt !== "string") {
+    return { ok: false, error: "O ficheiro não tem uma data de exportação válida." };
+  }
+  if (candidate.profile !== null && !isValidImportedProfile(candidate.profile)) {
+    return { ok: false, error: "Os dados do perfil no ficheiro não têm o formato esperado." };
+  }
+  if (typeof candidate.progress !== "object" || candidate.progress === null) {
+    return { ok: false, error: "Os dados de progresso no ficheiro não têm o formato esperado." };
+  }
+
+  // Campos da versão 2: obrigatórios e validados; na versão 1 ficam vazios.
+  let achievements: UnlockedAchievement[] = [];
+  let toolsUsed: string[] = [];
+  if (fileVersion === EXPORT_VERSION) {
+    if (!isValidUnlockedAchievementList(candidate.achievements)) {
+      return { ok: false, error: "Os dados de medalhas no ficheiro não têm o formato esperado." };
+    }
+    if (!isValidToolsUsedList(candidate.toolsUsed)) {
+      return { ok: false, error: "Os dados de simuladores utilizados no ficheiro não têm o formato esperado." };
+    }
+    achievements = candidate.achievements;
+    toolsUsed = candidate.toolsUsed;
+  }
+
+  const progressEntries = Object.entries(candidate.progress as Record<string, unknown>);
+  for (const [courseId, courseProgress] of progressEntries) {
+    if (!isValidImportedCourseProgress(courseProgress, courseId)) {
+      return { ok: false, error: `Os dados de progresso do percurso "${courseId}" no ficheiro não têm o formato esperado.` };
+    }
+  }
+
+  return {
+    ok: true,
+    data: {
+      version: EXPORT_VERSION,
+      exportedAt: candidate.exportedAt,
+      profile: candidate.profile as UserProfile | null,
+      progress: candidate.progress as Record<string, CourseProgress>,
+      achievements,
+      toolsUsed,
+    },
+  };
+}
+
+/**
+ * Aplica dados já validados: escreve o progresso de cada percurso em
+ * localStorage (reutilizando `writeCourseProgress`, que também notifica a
+ * aplicação para se atualizar de imediato). A escrita do perfil é feita
+ * por quem chama esta função, através de `useProfile().replaceProfile`,
+ * para não duplicar a lógica de leitura/escrita do perfil aqui.
+ */
+export function applyImportedProgress(data: ExportedData): void {
+  for (const [courseId, courseProgress] of Object.entries(data.progress)) {
+    writeCourseProgress(courseId, courseProgress);
+  }
+  // Medalhas e simuladores (Fase 9): juntar em vez de substituir — as
+  // medalhas já desbloqueadas nunca se perdem numa importação; as que
+  // vinham no ficheiro (e não estavam aqui) são restauradas.
+  mergeUnlockedAchievements(data.achievements);
+  mergeToolsUsed(data.toolsUsed);
+}
+
+/**
+ * Remove só as chaves de localStorage geridas por esta aplicação (prefixo
+ * "contacomigo"), sem nunca tocar noutras chaves que possam existir no
+ * mesmo navegador.
+ */
+export function clearAllAppData(): void {
+  const keysToRemove: string[] = [];
+  try {
+    for (let index = 0; index < window.localStorage.length; index += 1) {
+      const key = window.localStorage.key(index);
+      if (key !== null && key.startsWith(APP_STORAGE_PREFIX)) {
+        keysToRemove.push(key);
+      }
+    }
+    for (const key of keysToRemove) {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    // localStorage indisponível: não há nada persistido para remover.
+  }
+
+  // Notifica a aplicação (progresso, medalhas e simuladores utilizados)
+  // para todos os hooks se atualizarem de imediato após a eliminação.
+  for (const eventName of [PROGRESS_CHANGED_EVENT, ACHIEVEMENTS_CHANGED_EVENT, TOOLS_USED_CHANGED_EVENT]) {
+    try {
+      window.dispatchEvent(new CustomEvent(eventName));
+    } catch {
+      // Ambientes sem CustomEvent (muito improvável): sem atualização ao vivo, sem quebrar nada.
+    }
+  }
+}

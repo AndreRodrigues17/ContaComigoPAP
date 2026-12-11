@@ -1,0 +1,64 @@
+/**
+ * Estilos da página do Assistente (Fase 11): grelha da página, cartão
+ * da conversa (altura com scroll interno) e barra de ações. Mobile-first,
+ * com as variáveis do tema (claro/escuro).
+ */
+.assistente__container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Aviso de storage indisponível, na linha dos avisos das outras páginas. */
+.assistente__storage-warning {
+  background-color: var(--color-error-soft);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Barra com contagem + "Limpar conversa". */
+.assistente__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.assistente__estado {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+/* Cartão da conversa: altura limitada com scroll interno na lista. */
+.assistente__card {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  height: clamp(24rem, 58vh, 40rem);
+}
+
+@supports (height: 1dvh) {
+  .assistente__card {
+    height: clamp(24rem, calc(58dvh - 2rem), 40rem);
+  }
+}
+
+/* Em ecrãs largos, a conversa concentra-se para leitura confortável. */
+@media (min-width: 48rem) {
+  .assistente__card {
+    width: min(46rem, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,65 @@
+/* Lista de simuladores do Dashboard (Fase 10). */
+.tools-status {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .tools-status {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tools-status__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+}
+
+.tools-status__state {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-2);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.6rem;
+}
+
+.tools-status__item--used .tools-status__state {
+  color: var(--color-secondary);
+  background-color: var(--color-secondary-soft);
+}
+
+[data-theme="dark"] .tools-status__item--used .tools-status__state {
+  color: var(--color-secondary-soft);
+}
+
+.tools-status__title {
+  flex: 1;
+  min-width: 0; /* permite encolher no 360px em vez de empurrar a ligação para fora */
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 0.92rem;
+}
+
+.tools-status__link {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--color-primary);
+  text-decoration: underline;
+  padding: 0.45rem 0.3rem;
+}

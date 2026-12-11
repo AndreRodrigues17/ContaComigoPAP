@@ -1,0 +1,89 @@
+.compare-offers-activity__product {
+  font-size: 1.0625rem;
+  margin-bottom: 1.25rem;
+}
+
+.compare-offers-activity__offers {
+  display: grid;
+  gap: 1rem;
+}
+
+.compare-offers-activity__offer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.125rem 1.25rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-theme);
+  min-height: 3.5rem;
+}
+
+.compare-offers-activity__offer:hover:not(:disabled) {
+  border-color: var(--color-primary-border);
+}
+
+.compare-offers-activity__offer:disabled {
+  cursor: not-allowed;
+}
+
+.compare-offers-activity__offer-label {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.compare-offers-activity__discount {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.compare-offers-activity__final-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .compare-offers-activity__final-price {
+  color: var(--color-primary-active);
+}
+
+.compare-offers-activity__offer--selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.compare-offers-activity__offer--best {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.compare-offers-activity__feedback {
+  margin-top: 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.compare-offers-activity__feedback--ok {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.compare-offers-activity__feedback--retry {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+}
+
+@media (min-width: 40rem) {
+  .compare-offers-activity__offers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

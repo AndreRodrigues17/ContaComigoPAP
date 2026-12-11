@@ -1,0 +1,53 @@
+.euro-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 16rem;
+}
+
+.euro-input__label {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.euro-input__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.euro-input__control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 2.25rem 0.625rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  transition: var(--transition-theme);
+}
+
+.euro-input__control:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.euro-input__control--error {
+  border-color: var(--color-error-border);
+  background-color: var(--color-error-soft);
+}
+
+.euro-input__suffix {
+  position: absolute;
+  right: 1rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.euro-input__error {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-error);
+}

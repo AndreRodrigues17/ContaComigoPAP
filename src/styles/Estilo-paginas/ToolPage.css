@@ -1,0 +1,9 @@
+.tool-page__back {
+  display: inline-block;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.tool-page .section-title {
+  margin-bottom: 2rem;
+}

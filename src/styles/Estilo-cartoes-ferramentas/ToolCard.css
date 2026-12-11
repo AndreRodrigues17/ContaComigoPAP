@@ -1,0 +1,61 @@
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-theme), transform 0.2s ease;
+  height: 100%;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary-border);
+}
+
+.tool-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.tool-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-secondary);
+  background-color: var(--color-secondary-soft);
+  border-radius: var(--radius-md);
+}
+
+.tool-card__title {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.tool-card__description {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.tool-card__level {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.tool-card__footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.tool-card__button {
+  width: 100%;
+}

@@ -1,0 +1,58 @@
+.risk-classify-activity__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.risk-classify-activity__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  transition: var(--transition-theme);
+}
+
+.risk-classify-activity__item--correct {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.risk-classify-activity__item--incorrect {
+  border-color: var(--color-error-border);
+  background-color: var(--color-error-soft);
+}
+
+.risk-classify-activity__label {
+  font-weight: 700;
+}
+
+.risk-classify-activity__choices {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.risk-classify-activity__group-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  min-width: 4.5rem;
+}
+
+.risk-classify-activity__feedback {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.risk-classify-activity__item--correct .risk-classify-activity__feedback {
+  color: var(--color-success);
+}
+
+.risk-classify-activity__item--incorrect .risk-classify-activity__feedback {
+  color: var(--color-error);
+}

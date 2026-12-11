@@ -1,0 +1,121 @@
+/* Cartão do percurso atual (Fase 10). */
+.current-path {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 44rem;
+}
+
+.current-path__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.current-path__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+}
+
+.current-path__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.current-path__state {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.7rem;
+  background-color: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+.current-path__state--in-progress {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.current-path__state--completed {
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+}
+
+[data-theme="dark"] .current-path__state--in-progress {
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .current-path__state--completed {
+  color: var(--color-secondary-soft);
+}
+
+.current-path__modules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.current-path__module {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+}
+
+.current-path__module--completed {
+  color: var(--color-text);
+}
+
+.current-path__module--in-progress {
+  color: var(--color-text);
+  font-weight: 600;
+  background-color: var(--color-primary-soft);
+}
+
+[data-theme="dark"] .current-path__module--in-progress {
+  background-color: var(--color-surface-3);
+}
+
+.current-path__module-icon {
+  flex-shrink: 0;
+  width: 1.4rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.current-path__module--completed .current-path__module-icon {
+  color: var(--color-secondary);
+}
+
+.current-path__module--in-progress .current-path__module-icon {
+  color: var(--color-primary);
+}
+
+.current-path .btn {
+  align-self: flex-start;
+}
+
+.current-path__link {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  padding: 0.35rem 0;
+}

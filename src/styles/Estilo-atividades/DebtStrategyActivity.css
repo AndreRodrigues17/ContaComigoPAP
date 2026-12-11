@@ -1,0 +1,88 @@
+.debt-strategy-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.debt-strategy-activity__intro {
+  font-weight: 600;
+}
+
+.debt-strategy-activity__error {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+  font-weight: 600;
+}
+
+.debt-strategy-activity__debts,
+.debt-strategy-activity__comparison {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.debt-strategy-activity__debts th,
+.debt-strategy-activity__debts td,
+.debt-strategy-activity__comparison th,
+.debt-strategy-activity__comparison td {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.debt-strategy-activity__debts th,
+.debt-strategy-activity__comparison th {
+  font-weight: 800;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.debt-strategy-activity__explanation {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.debt-strategy-activity__question {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.debt-strategy-activity__answer-buttons {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.debt-strategy-activity__feedback {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.debt-strategy-activity__feedback--ok {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.debt-strategy-activity__feedback--retry {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+}
+
+@media (max-width: 30rem) {
+  .debt-strategy-activity__debts,
+  .debt-strategy-activity__comparison {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

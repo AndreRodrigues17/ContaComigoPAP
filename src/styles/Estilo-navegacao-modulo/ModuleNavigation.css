@@ -1,0 +1,30 @@
+.module-navigation {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.module-navigation--final {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
+
+.module-navigation__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.module-navigation__text {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.module-navigation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+}

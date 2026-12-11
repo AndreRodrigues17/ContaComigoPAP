@@ -1,0 +1,83 @@
+/* Página Dashboard (Fase 10): grelha de cartões, coerente com o resto da
+   plataforma. Mobile-first: uma coluna; secções com espaçamento comum. */
+.dashboard-page__section {
+  margin-top: 2rem;
+}
+
+.dashboard-page__section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 0.9rem;
+}
+
+.dashboard-page__storage-warning {
+  margin-top: 1rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+}
+
+.dashboard-page__empty {
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+/* Indicadores: 2x2 em mobile, 4 em linha em ecrãs largos. */
+.dashboard-page__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .dashboard-page__stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Percurso atual em destaque e próximos passos com ênfase maior. */
+.dashboard-page__section--continue,
+.dashboard-page__section--next {
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+[data-theme="dark"] .dashboard-page__section--continue .continue-card,
+.dashboard-page__section--next {
+  background-color: var(--color-surface-2);
+}
+
+.dashboard-page__section--next .next-steps--done {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Percursos: 1 coluna em mobile, 2–3 em ecrãs maiores (reutiliza os
+   cartões da página Conta). */
+.dashboard-page__paths-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .dashboard-page__paths-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .dashboard-page__paths-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

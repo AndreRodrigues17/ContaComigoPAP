@@ -1,0 +1,78 @@
+/* Página Conquistas (Fase 9). */
+.conquistas-page__summary {
+  margin-top: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.conquistas-page__count {
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.conquistas-page__count strong {
+  color: var(--color-primary);
+  font-size: 1.3rem;
+}
+
+.conquistas-page__empty {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+
+.conquistas-page__empty a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.conquistas-page__storage-warning {
+  margin-top: 1rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+}
+
+.conquistas-page__certificates {
+  margin-top: 2.5rem;
+}
+
+.conquistas-page__section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.conquistas-page__section-description {
+  color: var(--color-text-muted);
+  margin: 0.4rem 0 1rem;
+  max-width: 46rem;
+}
+
+.conquistas-page__certificates-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .conquistas-page__certificates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .conquistas-page__certificates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

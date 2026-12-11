@@ -1,0 +1,33 @@
+/**
+ * Estilos do aviso de âmbito do Assistente (Fase 11).
+ * Usa as variáveis do tema (claro/escuro) de `variables.css`.
+ */
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.aviso__icone {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-warning);
+}
+
+.aviso__texto {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aviso {
+    transition: border-color 0.2s ease;
+  }
+}

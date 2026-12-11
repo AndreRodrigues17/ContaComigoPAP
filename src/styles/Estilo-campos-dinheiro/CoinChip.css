@@ -1,0 +1,63 @@
+.coin-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition-theme), transform 0.15s ease;
+  color: var(--color-primary-active);
+  background-color: var(--color-primary-soft);
+  border: 2px solid var(--color-primary-border);
+  line-height: 1.15;
+  padding: 0;
+}
+
+.coin-chip:hover:not(:disabled) {
+  background-color: var(--color-primary-border);
+}
+
+.coin-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.coin-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Moedas: círculo com tamanho fixo (largura = altura), texto pequeno
+   a quebrar linha dentro do círculo sem nunca o deformar. */
+.coin-chip--coin {
+  border-radius: 50%;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  padding: 0.5rem;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Notas: retângulo arredondado, mais largo que alto. */
+.coin-chip--note {
+  border-radius: var(--radius-sm);
+  min-width: 5.5rem;
+  min-height: 3.25rem;
+  font-size: 0.9375rem;
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .coin-chip {
+  color: #eef3fc;
+}
+
+@media (min-width: 48rem) {
+  .coin-chip--coin {
+    width: 5.5rem;
+    height: 5.5rem;
+    font-size: 0.875rem;
+  }
+}

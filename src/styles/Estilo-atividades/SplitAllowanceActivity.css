@@ -1,0 +1,48 @@
+.split-allowance-activity__total {
+  font-size: 1.0625rem;
+  margin-bottom: 1.25rem;
+}
+
+.split-allowance-activity__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.split-allowance-activity__part {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.split-allowance-activity__part-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.split-allowance-activity__optional {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.split-allowance-activity__controls {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.split-allowance-activity__status {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+.split-allowance-activity__status--ok {
+  color: var(--color-success);
+}

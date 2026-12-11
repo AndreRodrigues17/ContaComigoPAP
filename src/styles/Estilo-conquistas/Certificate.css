@@ -1,0 +1,134 @@
+/* Documento do certificado (Fase 9).
+   No ecrã é apresentado como uma folha de papel (com fundo fixo claro nos
+   dois temas, como uma antevisão de PDF); na impressão ocupa uma página A4
+   horizontal, sempre em modo claro, sem Navbar, Footer nem botões
+   (ver regras @media print no fim). */
+.certificate {
+  --cert-blue: #1d4ed8;
+  --cert-blue-soft: #dbe7ff;
+  --cert-ink: #1c2b4a;
+  --cert-muted: #55648a;
+  background-color: #fdfdfb;
+  color: var(--cert-ink);
+  border: 2px solid var(--cert-blue);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  text-align: center;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.certificate__brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cert-blue);
+  letter-spacing: 0.02em;
+}
+
+.certificate__brand-accent {
+  color: var(--cert-muted);
+}
+
+.certificate__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+  color: var(--cert-ink);
+}
+
+.certificate__body {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.certificate__line {
+  color: var(--cert-muted);
+  font-size: 1rem;
+}
+
+.certificate__name {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--cert-ink);
+  border-bottom: 2px solid var(--cert-blue-soft);
+  padding: 0.25rem 1.5rem 0.5rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.certificate__path {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cert-blue);
+  background-color: var(--cert-blue-soft);
+  border-radius: 999px;
+  padding: 0.35rem 1.25rem;
+}
+
+.certificate__date {
+  margin-top: 0.5rem;
+  color: var(--cert-muted);
+  font-size: 0.95rem;
+}
+
+.certificate__footer {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--cert-blue-soft);
+  padding-top: 0.9rem;
+  color: var(--cert-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ---------- Impressão: A4 horizontal, modo claro, só o documento ---------- */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  /* Esconde a navegação, o rodapé, os botões e os cabeçalhos da página. */
+  .navbar,
+  .footer,
+  .skip-link,
+  .certificate-page__actions,
+  .certificate-page .section-title {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .layout__main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .certificate-page,
+  .certificate-page .container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    min-height: auto !important;
+  }
+
+  .certificate-page__section {
+    padding: 0 !important;
+  }
+
+  .certificate {
+    box-shadow: none;
+    max-width: none;
+    margin: 0;
+    padding: 1.5rem 2rem;
+  }
+}

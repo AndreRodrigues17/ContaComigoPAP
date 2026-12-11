@@ -1,0 +1,55 @@
+.coins-activity__target {
+  font-size: 1.0625rem;
+  margin-bottom: 1.25rem;
+}
+
+.coins-activity__denominations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.coins-activity__total-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-soft);
+}
+
+.coins-activity__total {
+  font-size: 1rem;
+}
+
+.coins-activity__total--exact {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.coins-activity__buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.coins-activity__picked {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.coins-activity__picked li {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
