@@ -1,0 +1,8 @@
+/* Ícone SVG das medalhas (Fase 9): herda a cor do contexto e escala. */
+.achievement-icon {
+  display: block;
+}
+
+.achievement-icon--locked {
+  opacity: 0.85;
+}

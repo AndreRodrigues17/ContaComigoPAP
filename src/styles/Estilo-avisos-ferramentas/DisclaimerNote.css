@@ -1,0 +1,12 @@
+.disclaimer-note {
+  font-size: 0.875rem;
+  color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+}
+
+[data-theme="dark"] .disclaimer-note {
+  color: var(--color-accent);
+}

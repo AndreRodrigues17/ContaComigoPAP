@@ -1,0 +1,96 @@
+.rent-vs-buy-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rent-vs-buy-activity__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+}
+
+.rent-vs-buy-activity__facts dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.rent-vs-buy-activity__facts dd {
+  font-weight: 700;
+  margin: 0;
+}
+
+.rent-vs-buy-activity__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.rent-vs-buy-activity__table th,
+.rent-vs-buy-activity__table td {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rent-vs-buy-activity__table th {
+  font-weight: 800;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.rent-vs-buy-activity__total {
+  font-weight: 600;
+}
+
+.rent-vs-buy-activity__question {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.rent-vs-buy-activity__answer-buttons {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.rent-vs-buy-activity__feedback {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.rent-vs-buy-activity__feedback--ok {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.rent-vs-buy-activity__feedback--retry {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+}
+
+.rent-vs-buy-activity__note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 30rem) {
+  .rent-vs-buy-activity__table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

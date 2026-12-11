@@ -1,0 +1,56 @@
+.confirm-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgb(9 17 34 / 55%);
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 26rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.confirm-dialog__title {
+  font-size: 1.125rem;
+}
+
+.confirm-dialog__description {
+  color: var(--color-text-muted);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confirm-dialog {
+    animation: confirm-dialog-appear 0.15s ease;
+  }
+}
+
+@keyframes confirm-dialog-appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

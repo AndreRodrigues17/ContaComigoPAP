@@ -1,0 +1,55 @@
+.budget-planner-activity__total {
+  font-size: 1.0625rem;
+  margin-bottom: 1.25rem;
+}
+
+.budget-planner-activity__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 1.5rem 0;
+}
+
+.budget-planner-activity__category {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.budget-planner-activity__category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.budget-planner-activity__limit {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.budget-planner-activity__value--over {
+  color: var(--color-error);
+}
+
+.budget-planner-activity__controls {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.budget-planner-activity__warning {
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.budget-planner-activity__status {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}

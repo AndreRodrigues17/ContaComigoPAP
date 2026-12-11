@@ -1,0 +1,111 @@
+/**
+ * Sistema de temas do ContaComigo (Fase 1).
+ * Todas as cores da plataforma vêm destas variáveis.
+ * O tema ativo é controlado por <html data-theme="light|dark">.
+ */
+
+:root {
+  /* ---------- Tema claro (por omissão) ---------- */
+  --color-bg: #f6f9ff;
+  --color-bg-soft: #eef4ff;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef2f7;
+  --color-surface-3: #e3eaf5;
+
+  --color-text: #12233f;
+  --color-text-muted: #4c5f7d;
+  --color-text-on-primary: #ffffff;
+
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1a45bd;
+  --color-primary-active: #173da6;
+  --color-primary-soft: #dbe7ff;
+  --color-primary-border: #b9cdf7;
+
+  --color-secondary: #0e7490;
+  --color-secondary-soft: #d7f0f8;
+
+  --color-accent: #f59e0b;
+  --color-accent-soft: #fef3d8;
+
+  --color-success: #15803d;
+  --color-success-soft: #dcf3e4;
+
+  --color-border: #d5deeb;
+  --color-border-strong: #b7c4d8;
+
+  --shadow-sm: 0 1px 2px rgb(18 35 63 / 0.08);
+  --shadow-md: 0 4px 14px rgb(18 35 63 / 0.1);
+  --shadow-lg: 0 12px 32px rgb(18 35 63 / 0.14);
+
+  --color-focus-ring: #1d4ed8;
+  --color-header-bg: #ffffff;
+
+  /* Cores de estado adicionais (Fase 2: perguntas e atividades). */
+  --color-error: #b42318;
+  --color-error-soft: #fbe4e1;
+  --color-error-border: #e2a49c;
+  --color-warning: #92600a;
+  --color-warning-soft: #fef3d8;
+  --color-warning-border: #f0c877;
+
+  /* ---------- Medidas e tipografia ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  --container-max: 72rem;
+  --container-padding: 1.25rem;
+
+  --transition-theme: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---------- Tema escuro: paleta própria, não uma inversão ---------- */
+[data-theme="dark"] {
+  --color-bg: #0a1122;
+  --color-bg-soft: #0e1730;
+  --color-surface: #131e3a;
+  --color-surface-2: #1a2749;
+  --color-surface-3: #243459;
+
+  --color-text: #eef3fc;
+  --color-text-muted: #aebcd4;
+  --color-text-on-primary: #ffffff;
+
+  --color-primary: #5b93ff;
+  --color-primary-hover: #749ff5;
+  --color-primary-active: #8fb0f7;
+  --color-primary-soft: #1c2c55;
+  --color-primary-border: #37528f;
+
+  --color-secondary: #38b6d3;
+  --color-secondary-soft: #12384a;
+
+  --color-accent: #f5b83d;
+  --color-accent-soft: #3d2f12;
+
+  --color-success: #4ade80;
+  --color-success-soft: #123f27;
+
+  --color-border: #26355c;
+  --color-border-strong: #3b4d7d;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+
+  --color-focus-ring: #8fb0f7;
+  --color-header-bg: #0e1730;
+
+  --color-error: #f2867a;
+  --color-error-soft: #3a1815;
+  --color-error-border: #6b2c25;
+  --color-warning: #f5b83d;
+  --color-warning-soft: #3d2f12;
+  --color-warning-border: #6b5322;
+}

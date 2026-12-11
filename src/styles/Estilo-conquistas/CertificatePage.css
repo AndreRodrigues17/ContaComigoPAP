@@ -1,0 +1,47 @@
+/* Página do certificado (Fase 9): documento centrado + ações + avisos. */
+.certificate-page .container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.certificate-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.certificate-page__back {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  padding: 0.6rem 0.5rem;
+}
+
+.certificate-page__back:hover {
+  color: var(--color-primary-hover);
+}
+
+.certificate-page__notice {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-text);
+  max-width: 34rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.certificate-page__notice-link {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  padding: 0.5rem;
+}

@@ -1,0 +1,40 @@
+.tool-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.tool-layout__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .tool-layout__columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+.tool-layout__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-layout__results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tool-layout__actions {
+  display: flex;
+  justify-content: flex-start;
+}

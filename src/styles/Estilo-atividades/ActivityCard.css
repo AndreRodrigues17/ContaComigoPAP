@@ -1,0 +1,34 @@
+.activity-card {
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: var(--transition-theme);
+}
+
+.activity-card--completed {
+  border-color: var(--color-success);
+}
+
+.activity-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.activity-card__title {
+  font-size: 1.125rem;
+}
+
+.activity-card__instructions {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.activity-card__body {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}

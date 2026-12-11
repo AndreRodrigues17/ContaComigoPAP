@@ -1,0 +1,90 @@
+.account {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+/* Estilos partilhados entre Account e NotFound (páginas placeholder). */
+.placeholder {
+  text-align: center;
+  max-width: 36rem;
+  margin-inline: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem 1.5rem;
+}
+
+.placeholder__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  margin-bottom: 1.25rem;
+}
+
+[data-theme="dark"] .placeholder__icon {
+  color: var(--color-primary-active);
+}
+
+.placeholder__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #92600a;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.875rem;
+  margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .placeholder__badge {
+  color: var(--color-accent);
+}
+
+.placeholder__title {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.placeholder__code {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .placeholder__code {
+  color: var(--color-primary-active);
+}
+
+.placeholder__text {
+  color: var(--color-text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.placeholder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+  .placeholder {
+    padding: 3rem 2.5rem;
+  }
+
+  .placeholder__title {
+    font-size: 2rem;
+  }
+}

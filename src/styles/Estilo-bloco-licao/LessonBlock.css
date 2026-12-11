@@ -1,0 +1,32 @@
+.lesson-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 42rem;
+}
+
+.lesson-block__paragraph {
+  font-size: 1.0625rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1.125rem;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .lesson-block__paragraph {
+  border-left-color: #4f80ea;
+}
+
+/* Introdução: destaque mais suave, para se distinguir de "Aprender". */
+.lesson-block--intro .lesson-block__paragraph {
+  background-color: var(--color-bg-soft);
+  border-left-color: var(--color-secondary);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .lesson-block--intro .lesson-block__paragraph {
+  border-left-color: var(--color-secondary);
+}

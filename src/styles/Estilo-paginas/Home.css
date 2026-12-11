@@ -1,0 +1,346 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: clip;
+  background-color: var(--color-bg-soft);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero__inner {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3rem 3.5rem;
+  position: relative;
+}
+
+.hero__badge {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-full);
+  padding: 0.375rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+[data-theme="dark"] .hero__badge {
+  color: var(--color-primary-active);
+}
+
+.hero__title {
+  font-size: 2.125rem;
+  margin-bottom: 1rem;
+}
+
+.hero__highlight {
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .hero__highlight {
+  color: var(--color-primary-active);
+}
+
+.hero__subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+/* "Continuar onde ficaste" (Fase 8): discreto, só aparece quando já existe progresso guardado. */
+.hero__continue {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.hero__continue-link {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero__continue-link:hover {
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .hero__continue-link:hover {
+  color: var(--color-primary-active);
+}
+
+/* Visual decorativo do hero (só CSS, sem imagens externas). */
+.hero__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-height: 16rem;
+}
+
+.hero__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem 1.5rem;
+}
+
+.hero__card--main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.hero__card-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.hero__card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .hero__card-value {
+  color: var(--color-primary-active);
+}
+
+.hero__card-bar {
+  display: block;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-3);
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.hero__card-fill {
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+
+.hero__card--small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  align-self: flex-start;
+}
+
+.hero__card--b {
+  align-self: flex-end;
+}
+
+.hero__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hero__dot--success {
+  background-color: var(--color-success);
+}
+
+.hero__dot--accent {
+  background-color: var(--color-accent);
+}
+
+/* ---------- Passos "Como funciona" ---------- */
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  counter-reset: steps;
+}
+
+.steps__item {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  padding-left: 4.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-theme);
+}
+
+.steps__number {
+  position: absolute;
+  left: 1.25rem;
+  top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+/* Azul mais fechado no modo escuro para contraste com o número branco. */
+[data-theme="dark"] .steps__number {
+  background-color: #2f5bd7;
+}
+
+.steps__title {
+  font-size: 1.0625rem;
+  margin-bottom: 0.25rem;
+}
+
+.steps__description {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Grelhas de cartões ---------- */
+.section--alt {
+  background-color: var(--color-bg-soft);
+  border-block: 1px solid var(--color-border);
+}
+
+.cards-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.section__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+/* ---------- Chamada final ---------- */
+.cta {
+  text-align: center;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="dark"] .cta {
+  background-color: #1c2c55;
+  border: 1px solid var(--color-border-strong);
+}
+
+.cta__title {
+  font-size: 1.625rem;
+  margin-bottom: 0.75rem;
+}
+
+.cta__text {
+  max-width: 36rem;
+  margin: 0 auto 1.75rem;
+  opacity: 0.92;
+  font-size: 1.0625rem;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+.cta .btn--primary {
+  background-color: #ffffff;
+  color: var(--color-primary-active);
+}
+
+.cta .btn--primary:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.cta .btn--ghost {
+  color: #ffffff;
+  border: 2px solid rgb(255 255 255 / 0.5);
+}
+
+.cta .btn--ghost:hover {
+  background-color: rgb(255 255 255 / 0.15);
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 48rem) {
+  .hero__title {
+    font-size: 2.75rem;
+  }
+
+  .cards-grid--3,
+  .cards-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 64rem) {
+  .hero__inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding-block: 4.5rem 5rem;
+  }
+
+  .hero__visual {
+    min-height: 20rem;
+    justify-content: center;
+  }
+
+  .cards-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .steps__item {
+    padding-left: 1.5rem;
+    padding-top: 4.5rem;
+  }
+
+  .steps__number {
+    left: 1.5rem;
+    top: 1.5rem;
+  }
+}
+
+/* Ligação discreta para o Dashboard (Fase 10), ao lado do "Continuar onde ficaste". */
+.hero__continue-link--secondary {
+  font-weight: 600;
+}
+
+/* Ligação discreta para o Assistente (Fase 11), sempre visível no hero. */
+.hero__assistente-link {
+  font-weight: 600;
+}

@@ -1,0 +1,65 @@
+/* Cartão de certificado na página Conquistas (Fase 9). */
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.certificate-card--available {
+  border-color: var(--color-primary-border);
+  box-shadow: inset 0 0 0 1px var(--color-primary-border), var(--shadow-sm);
+}
+
+.certificate-card--pending {
+  background-color: var(--color-surface-2);
+}
+
+.certificate-card__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.certificate-card--pending .certificate-card__seal {
+  background-color: var(--color-surface-3);
+  color: var(--color-text-muted);
+  filter: grayscale(1);
+}
+
+.certificate-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.certificate-card__status {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.certificate-card__status--done {
+  color: var(--color-secondary);
+}
+
+[data-theme="dark"] .certificate-card__status--done {
+  color: var(--color-secondary-soft);
+}
+
+.certificate-card__link {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  padding: 0.35rem 0;
+}

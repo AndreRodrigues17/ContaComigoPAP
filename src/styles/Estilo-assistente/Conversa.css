@@ -1,0 +1,269 @@
+/**
+ * Estilos da conversa do Assistente (Fase 11): balões, avatares,
+ * pastilhas de sugestão, campo de escrita e indicador "a escrever".
+ *
+ * Utilizador e assistente distinguem-se por posição (esquerda/direita),
+ * forma (cantos diferentes) e etiqueta visível — nunca só pela cor.
+ * Tudo com as variáveis do tema (claro/escuro).
+ */
+
+/* ---------- Linhas e balões ---------- */
+/* A conversa é o filho flexível do cartão: encolhe para caber na altura
+   fixa e deixa o scroll no interior (sem transbordar o cartão). */
+.conversa {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* essencial: permite o scroll interno funcionar */
+}
+
+.conversa__linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.conversa__linha--utilizador {
+  flex-direction: row-reverse;
+}
+
+.conversa__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.conversa__avatar--assistente {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: 0.875rem 0.875rem 0.125rem 0.875rem;
+}
+
+.conversa__avatar--utilizador {
+  background-color: var(--color-surface-3);
+  color: var(--color-text);
+  border-radius: 0.875rem 0.875rem 0.875rem 0.125rem;
+}
+
+.conversa__balao {
+  max-width: min(80%, 34rem);
+  padding: 0.6rem 0.9rem 0.7rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.conversa__balao--assistente {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 0.2rem;
+}
+
+.conversa__balao--utilizador {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-lg) var(--radius-lg) 0.2rem var(--radius-lg);
+}
+
+.conversa__etiqueta {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.conversa__balao--utilizador .conversa__etiqueta {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.conversa__texto {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.conversa__ligacao {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.conversa__ligacao:hover {
+  color: var(--color-primary-hover);
+}
+
+.conversa__balao--escrever .conversa__texto {
+  color: var(--color-text-muted);
+}
+
+/* Indicador "a escrever": três pontos com animação suave. */
+.conversa__pontos {
+  display: inline-block;
+  letter-spacing: 0.15em;
+  margin-left: 0.15rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .conversa__pontos {
+    animation: conversa-pontos 1.2s ease-in-out infinite;
+  }
+
+  @keyframes conversa-pontos {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- Área de scroll ---------- */
+.conversa__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  min-height: 0; /* permite encolher dentro do cartão flexível */
+  scrollbar-width: thin;
+}
+
+/* ---------- Pastilhas de sugestão ---------- */
+.chips {
+  margin: 0.25rem 0 1rem;
+  padding-left: 2.25rem; /* alinha com o balão do assistente */
+}
+
+.chips__titulo {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.chips__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips__chip {
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-text);
+  border-radius: var(--radius-full);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.chips__chip:hover {
+  background-color: var(--color-surface-3);
+}
+
+/* ---------- Campo de escrita ---------- */
+.conversa__entrada {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  padding: 0.75rem 0.9rem;
+  background-color: var(--color-surface);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.conversa__campo {
+  flex: 1;
+  min-width: 0; /* encolhe sem partir a linha */
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.conversa__campo::placeholder {
+  color: var(--color-text-muted);
+}
+
+.conversa__campo:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+.conversa__contador {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  min-width: 3.4rem;
+  text-align: right;
+}
+
+.conversa__enviar {
+  flex-shrink: 0;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+
+.conversa__enviar:hover:enabled {
+  background-color: var(--color-primary-hover);
+}
+
+.conversa__enviar:active:enabled {
+  background-color: var(--color-primary-active);
+}
+
+.conversa__enviar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.conversa__enviar:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Ecrãs pequenos ---------- */
+@media (max-width: 30rem) {
+  .conversa__balao {
+    max-width: 88%;
+  }
+
+  .chips {
+    padding-left: 0;
+  }
+
+  .conversa__contador {
+    display: none;
+  }
+}

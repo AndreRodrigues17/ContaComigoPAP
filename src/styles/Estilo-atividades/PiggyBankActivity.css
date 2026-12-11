@@ -1,0 +1,29 @@
+.piggy-bank-activity__goal {
+  font-size: 1.0625rem;
+  margin-bottom: 1.25rem;
+}
+
+.piggy-bank-activity__status {
+  margin-top: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .piggy-bank-activity__status {
+  color: var(--color-primary-active);
+}
+
+.piggy-bank-activity__options {
+  margin-top: 1.5rem;
+}
+
+.piggy-bank-activity__options-label {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.piggy-bank-activity__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

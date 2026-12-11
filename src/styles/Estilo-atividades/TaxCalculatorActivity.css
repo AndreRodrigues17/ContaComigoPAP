@@ -1,0 +1,87 @@
+.tax-calculator-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.tax-calculator-activity__part {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.tax-calculator-activity__part-title {
+  font-weight: 700;
+}
+
+.tax-calculator-activity__scenario {
+  color: var(--color-text-muted);
+}
+
+.tax-calculator-activity__guess {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.tax-calculator-activity__feedback {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.tax-calculator-activity__feedback--ok {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.tax-calculator-activity__feedback--retry {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+}
+
+.tax-calculator-activity__table,
+.tax-calculator-activity__brackets {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.tax-calculator-activity__table th,
+.tax-calculator-activity__table td,
+.tax-calculator-activity__brackets th,
+.tax-calculator-activity__brackets td {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tax-calculator-activity__table th,
+.tax-calculator-activity__brackets th {
+  font-weight: 800;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.tax-calculator-activity__note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 30rem) {
+  .tax-calculator-activity__table,
+  .tax-calculator-activity__brackets {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

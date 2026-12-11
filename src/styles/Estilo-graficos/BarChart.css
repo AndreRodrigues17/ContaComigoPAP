@@ -1,0 +1,30 @@
+.bar-chart {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0;
+}
+
+.bar-chart__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+}
+
+.bar-chart__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bar-chart__value {
+  font-size: 0.5rem;
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
+.bar-chart__label {
+  font-size: 0.5rem;
+  font-weight: 600;
+  fill: var(--color-text-muted);
+}

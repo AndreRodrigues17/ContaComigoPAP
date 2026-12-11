@@ -1,0 +1,22 @@
+/**
+ * Mapa entre o `id` de um `Course` (dados) e o "slug" usado nos endereços
+ * das páginas de percurso (ex.: /percursos/1-ciclo).
+ * Só é preciso ter entrada aqui para percursos que já têm conteúdo (Fase 2+).
+ */
+export const COURSE_ROUTE_SLUGS: Record<string, string> = {
+  "primeiro-ciclo": "1-ciclo",
+  "segundo-ciclo": "2-ciclo",
+  "terceiro-ciclo": "3-ciclo",
+  "ensino-secundario": "secundario",
+  adultos: "adultos",
+};
+
+/** Devolve o `courseId` correspondente a um slug de endereço, se existir. */
+export function getCourseIdFromSlug(slug: string): string | undefined {
+  return Object.entries(COURSE_ROUTE_SLUGS).find(([, value]) => value === slug)?.[0];
+}
+
+/** Devolve o slug de endereço de um percurso, se já tiver conteúdo. */
+export function getCourseSlug(courseId: string): string | undefined {
+  return COURSE_ROUTE_SLUGS[courseId];
+}
