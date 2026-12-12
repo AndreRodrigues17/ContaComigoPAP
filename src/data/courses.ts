@@ -119,6 +119,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "decimo-ano",
+    title: "10.º ano",
+    description:
+      "Viver sozinho, faturas da casa, arrendamento, carro ou transportes, cartão de crédito, descoberto, contas e débitos diretos.",
+    level: "Ensino Secundário · 10.º ano",
+    order: 8,
+    status: "available",
+    goals: [
+      "Calcular quanto custa viver por conta própria.",
+      "Ler faturas e comparar fornecedores.",
+      "Conhecer o contrato de arrendamento, a caução e a renda.",
+      "Perceber o custo do cartão de crédito e do descoberto bancário.",
+      "Escolher um banco e controlar os débitos diretos.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:

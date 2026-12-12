@@ -74,7 +74,7 @@ export const pathGroups: Course[] = [
   {
     id: "ensino-secundario",
     schoolYears: [
-      { label: "10.º ano" },
+      { label: "10.º ano", courseId: "decimo-ano" },
       { label: "11.º ano" },
       { label: "12.º ano" },
     ],

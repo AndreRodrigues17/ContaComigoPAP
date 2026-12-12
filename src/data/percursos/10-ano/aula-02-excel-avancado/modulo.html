@@ -1,0 +1,34 @@
+<h2>Introdução</h2>
+<p>No 7.º ano fizeste a tabela de um mês. Mas um ano tem doze meses, centenas de despesas e surpresas em setembro e dezembro. Nesta aula vais pôr o Excel a organizar tudo por categorias.</p>
+
+<h2>Aprender</h2>
+<p>Começa por uma folha chamada "Registo", com uma linha por despesa: na coluna A o mês, na B a categoria e na C o valor. Usa sempre os mesmos nomes. "Casa" e "Renda da casa" são duas categorias diferentes para o Excel.</p>
+<p>Para somar só uma categoria, usa a função SOMA.SE. Escreve =SOMA.SE(B2:B500;"Casa";C2:C500). Quer dizer: procura "Casa" na coluna B e soma os valores ao lado, na C. No Excel em português, as partes separam-se com ponto e vírgula.</p>
+<p>Para somar por categoria e por mês, há a SOMA.SE.S, que aceita duas condições. Primeiro diz-se o que somar e depois as condições: =SOMA.SE.S(C2:C500;B2:B500;"Casa";A2:A500;"Janeiro").</p>
+<p>Com os totais numa folha "Resumo", faz os gráficos. O circular mostra o peso de cada categoria. O de linhas mostra como a despesa muda de mês para mês. O de colunas compara o previsto com o gasto.</p>
+<p>Por fim, usa a formatação condicional: pede ao Excel que pinte de vermelho os meses em que gastaste mais do que o previsto. O problema salta à vista sem leres números.</p>
+
+<h2>Exemplos</h2>
+<article>
+  <h3>O registo da Olga</h3>
+  <p>Em janeiro a Olga escreveu: Casa 400, Comida 90, Comida 60, Transportes 40. A fórmula =SOMA.SE(B2:B5;"Comida";C2:C5) deu 150.</p>
+</article>
+<article>
+  <h3>A soma que dava zero</h3>
+  <p>O Plínio procurava "Transporte", mas no registo tinha escrito "Transportes". O resultado era 0. Uma letra chega para a fórmula não encontrar nada.</p>
+</article>
+<article>
+  <h3>A linha que subia</h3>
+  <p>No gráfico de linhas, a Olga viu a comida fora de casa passar de 40 € em março para 110 € em junho. Mês a mês, não tinha dado por isso.</p>
+</article>
+
+<h2>Resumo</h2>
+<ul>
+  <li>Uma linha por despesa, com mês, categoria e valor.</li>
+  <li>SOMA.SE soma uma categoria; SOMA.SE.S junta mais condições.</li>
+  <li>Circular para o peso, linhas para a evolução, colunas para comparar.</li>
+  <li>Escreve as categorias sempre da mesma maneira.</li>
+</ul>
+
+<h2>Conclusão</h2>
+<p>Excelente! Já tens uma ferramenta para o ano inteiro. Na próxima aula vais aprender a ler as faturas que lá vais registar.</p>
