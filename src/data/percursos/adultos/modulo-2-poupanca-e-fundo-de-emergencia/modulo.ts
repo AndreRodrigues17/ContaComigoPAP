@@ -43,7 +43,7 @@ export const modulo2: Module = buildModule(
           { id: "opt-c", label: "12 000 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 1200 € × 4 meses = 4800 €.",
+        explanation: "1200 € × 4 meses = 4800 €.",
       },
       {
         id: "pergunta-2-2",
@@ -56,7 +56,7 @@ export const modulo2: Module = buildModule(
         ],
         correctOptionId: "opt-a",
         explanation:
-          "Exato! O fundo de emergência pode ser preciso a qualquer momento, por isso a facilidade de acesso é mais importante do que o rendimento.",
+          "O fundo de emergência pode ser preciso a qualquer momento, por isso a facilidade de acesso é mais importante do que o rendimento.",
       },
       {
         id: "pergunta-2-3",
@@ -68,7 +68,7 @@ export const modulo2: Module = buildModule(
         ],
         correctOptionId: "opt-falso",
         explanation:
-          "Certo! Com a inflação, o mesmo valor guardado compra cada vez menos ao longo do tempo, se não render nada.",
+          "Com a inflação, o mesmo valor guardado compra cada vez menos ao longo do tempo, se não render nada.",
       },
     ],
   },
