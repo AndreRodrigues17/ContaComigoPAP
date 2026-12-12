@@ -87,6 +87,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "oitavo-ano",
+    title: "8.º ano",
+    description:
+      "Como funcionam as empresas e os preços, saldos e técnicas de venda, contratos e garantias, cartão de crédito, dívidas e seguros.",
+    level: "3.º Ciclo · 8.º ano",
+    order: 6,
+    status: "available",
+    goals: [
+      "Perceber como uma empresa ganha dinheiro e forma os preços.",
+      "Reconhecer saldos verdadeiros e técnicas de venda.",
+      "Ler um contrato e usar a garantia.",
+      "Saber quanto custam um cartão de crédito e uma compra a prestações.",
+      "Perceber para que servem os seguros e o fundo de emergência.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:
