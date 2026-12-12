@@ -62,7 +62,7 @@ export const aula9: Module = buildModule(
           { id: "opt-c", label: "Depois de pagar" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! A lista faz-se em casa, a ver o que falta.",
+        explanation: "A lista faz-se em casa, a ver o que falta.",
       },
       {
         id: "pergunta-9-2",
@@ -74,7 +74,7 @@ export const aula9: Module = buildModule(
           { id: "opt-c", label: "Comprar com cartão" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! É comprar só porque apeteceu naquele momento, sem ter planeado.",
+        explanation: "É comprar só porque apeteceu naquele momento, sem ter planeado.",
       },
       {
         id: "pergunta-9-3",
@@ -85,7 +85,7 @@ export const aula9: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Estão lá de propósito, para os vermos enquanto esperamos e os comprarmos sem pensar.",
+        explanation: "A frase é falsa. Estão lá de propósito, para os vermos enquanto esperamos e os comprarmos sem pensar.",
       },
     ],
   },

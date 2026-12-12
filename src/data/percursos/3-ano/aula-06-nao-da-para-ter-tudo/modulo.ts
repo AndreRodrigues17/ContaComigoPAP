@@ -40,7 +40,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "Não dá para comprar nenhum" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Os dois juntos custam 4 €, e só tens 3 €. Tens de escolher um.",
+        explanation: "Os dois juntos custam 4 €, e só tens 3 €. Tens de escolher um.",
       },
       {
         id: "pergunta-6-2",
@@ -52,7 +52,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "Fica de graça" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Podes deixá-la para outra vez ou começar a juntar dinheiro para ela.",
+        explanation: "Podes deixá-la para outra vez ou começar a juntar dinheiro para ela.",
       },
       {
         id: "pergunta-6-3",
@@ -63,7 +63,7 @@ export const aula6: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Toda a gente tem de fazer escolhas com o dinheiro que tem.",
+        explanation: "A frase é verdadeira. Toda a gente tem de fazer escolhas com o dinheiro que tem.",
       },
     ],
   },

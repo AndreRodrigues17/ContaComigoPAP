@@ -40,7 +40,7 @@ export const aula4: Module = buildModule(
           { id: "opt-c", label: "Um levantamento no multibanco" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Uma transferência recebida faz o saldo subir.",
+        explanation: "Uma transferência recebida faz o saldo subir.",
       },
       {
         id: "pergunta-4-2",
@@ -52,7 +52,7 @@ export const aula4: Module = buildModule(
           { id: "opt-c", label: "55 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Muito bem! 10 € + 30 € − 15 € = 25 €.",
+        explanation: "10 € + 30 € − 15 € = 25 €.",
       },
       {
         id: "pergunta-4-3",
@@ -63,7 +63,7 @@ export const aula4: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Pode ser um engano ou alguém a usar a conta sem autorização.",
+        explanation: "A frase é verdadeira. Pode ser um engano ou alguém a usar a conta sem autorização.",
       },
     ],
   },

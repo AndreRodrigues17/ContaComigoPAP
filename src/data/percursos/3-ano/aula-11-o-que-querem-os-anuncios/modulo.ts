@@ -44,7 +44,7 @@ export const aula11: Module = buildModule(
           { id: "opt-c", label: "Dar brinquedos de graça" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Os anúncios são feitos pelas empresas para venderem os seus produtos.",
+        explanation: "Os anúncios são feitos pelas empresas para venderem os seus produtos.",
       },
       {
         id: "pergunta-11-2",
@@ -55,7 +55,7 @@ export const aula11: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Muitas vezes usam efeitos especiais para os brinquedos parecerem maiores ou mais rápidos.",
+        explanation: "A frase é falsa. Muitas vezes usam efeitos especiais para os brinquedos parecerem maiores ou mais rápidos.",
       },
       {
         id: "pergunta-11-3",
@@ -67,7 +67,7 @@ export const aula11: Module = buildModule(
           { id: "opt-c", label: "Ver o anúncio mais vezes" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Pensar com calma ajuda a não cair nos truques do anúncio.",
+        explanation: "Pensar com calma ajuda a não cair nos truques do anúncio.",
       },
     ],
   },

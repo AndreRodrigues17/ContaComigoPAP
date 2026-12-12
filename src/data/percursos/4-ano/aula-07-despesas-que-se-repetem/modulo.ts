@@ -43,7 +43,7 @@ export const aula7: Module = buildModule(
           { id: "opt-c", label: "A conta da luz" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! A mensalidade custa o mesmo todos os meses.",
+        explanation: "A mensalidade custa o mesmo todos os meses.",
       },
       {
         id: "pergunta-7-2",
@@ -54,7 +54,7 @@ export const aula7: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! É uma despesa variável: no inverno usa-se mais luz e aquecimento.",
+        explanation: "A frase é verdadeira. É uma despesa variável: no inverno usa-se mais luz e aquecimento.",
       },
       {
         id: "pergunta-7-3",
@@ -65,7 +65,7 @@ export const aula7: Module = buildModule(
           { id: "opt-b", label: "As variáveis" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Gastar menos luz ou comprar com lista baixa as despesas variáveis.",
+        explanation: "Gastar menos luz ou comprar com lista baixa as despesas variáveis.",
       },
     ],
   },

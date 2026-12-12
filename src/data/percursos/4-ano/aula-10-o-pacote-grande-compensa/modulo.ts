@@ -38,7 +38,7 @@ export const aula10: Module = buildModule(
           { id: "opt-c", label: "2,50 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 2,50 € a dividir por 5 dá 50 cêntimos por sumo.",
+        explanation: "2,50 € a dividir por 5 dá 50 cêntimos por sumo.",
       },
       {
         id: "pergunta-10-2",
@@ -50,7 +50,7 @@ export const aula10: Module = buildModule(
           { id: "opt-c", label: "Custam o mesmo" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! No pacote B, 3,20 € a dividir por 8 dá 40 cêntimos, menos do que 50.",
+        explanation: "No pacote B, 3,20 € a dividir por 8 dá 40 cêntimos, menos do que 50.",
       },
       {
         id: "pergunta-10-3",
@@ -61,7 +61,7 @@ export const aula10: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Se se estraga e vai para o lixo, pagaste por coisas que não usaste.",
+        explanation: "A frase é falsa. Se se estraga e vai para o lixo, pagaste por coisas que não usaste.",
       },
     ],
   },

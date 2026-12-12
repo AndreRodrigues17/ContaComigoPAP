@@ -58,7 +58,7 @@ export const aula11: Module = buildModule(
           { id: "opt-c", label: "24 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Metade de 12 € é 6 €.",
+        explanation: "Metade de 12 € é 6 €.",
       },
       {
         id: "pergunta-11-2",
@@ -70,7 +70,7 @@ export const aula11: Module = buildModule(
           { id: "opt-c", label: "Nunca" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Se só precisavas de uma, acabas por gastar mais do que querias.",
+        explanation: "Se só precisavas de uma, acabas por gastar mais do que querias.",
       },
       {
         id: "pergunta-11-3",
@@ -81,7 +81,7 @@ export const aula11: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Compara sempre o preço final: outro produto sem desconto pode ser mais barato.",
+        explanation: "A frase é falsa. Compara sempre o preço final: outro produto sem desconto pode ser mais barato.",
       },
     ],
   },

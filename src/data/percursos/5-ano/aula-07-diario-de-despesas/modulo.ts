@@ -45,7 +45,7 @@ export const aula7: Module = buildModule(
           { id: "opt-c", label: "13 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 6 € + 3 € + 2 € = 11 €. Foi onde gastou mais.",
+        explanation: "6 € + 3 € + 2 € = 11 €. Foi onde gastou mais.",
       },
       {
         id: "pergunta-7-2",
@@ -57,7 +57,7 @@ export const aula7: Module = buildModule(
           { id: "opt-c", label: "30 €" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Isso mesmo! Pequenos gastos repetidos somam muito.",
+        explanation: "Pequenos gastos repetidos somam muito.",
       },
       {
         id: "pergunta-7-3",
@@ -68,7 +68,7 @@ export const aula7: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Os gastos pequenos são os que mais facilmente se esquecem.",
+        explanation: "A frase é falsa. Os gastos pequenos são os que mais facilmente se esquecem.",
       },
     ],
   },

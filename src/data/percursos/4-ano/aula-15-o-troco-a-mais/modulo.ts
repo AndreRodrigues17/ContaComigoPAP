@@ -43,7 +43,7 @@ export const aula15: Module = buildModule(
           { id: "opt-c", label: "1,40 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! 1 € menos 60 cêntimos dá 40 cêntimos. Se receberes mais, deves avisar.",
+        explanation: "1 € menos 60 cêntimos dá 40 cêntimos. Se receberes mais, deves avisar.",
       },
       {
         id: "pergunta-15-2",
@@ -55,7 +55,7 @@ export const aula15: Module = buildModule(
           { id: "opt-c", label: "Deixo-a no chão" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Assim a carteira pode voltar ao dono.",
+        explanation: "Se a entregares, a carteira pode voltar ao dono.",
       },
       {
         id: "pergunta-15-3",
@@ -66,7 +66,7 @@ export const aula15: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! O dinheiro não é teu, e quem se enganou pode ter de o pagar.",
+        explanation: "A frase é falsa. O dinheiro não é teu, e quem se enganou pode ter de o pagar.",
       },
     ],
   },

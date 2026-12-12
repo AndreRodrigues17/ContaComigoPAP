@@ -44,7 +44,7 @@ export const aula13: Module = buildModule(
           { id: "opt-c", label: "É por acaso" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Quanto mais produtos vês, mais hipóteses há de comprares algo a mais.",
+        explanation: "Quanto mais produtos vês, mais hipóteses há de comprares algo a mais.",
       },
       {
         id: "pergunta-13-2",
@@ -56,7 +56,7 @@ export const aula13: Module = buildModule(
           { id: "opt-c", label: "99 cêntimos" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! 4,99 € é praticamente 5 €.",
+        explanation: "4,99 € é praticamente 5 €.",
       },
       {
         id: "pergunta-13-3",
@@ -67,7 +67,7 @@ export const aula13: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! À altura dos olhos costumam estar os mais caros.",
+        explanation: "A frase é falsa. À altura dos olhos costumam estar os mais caros.",
       },
     ],
   },

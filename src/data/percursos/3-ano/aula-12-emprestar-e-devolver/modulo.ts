@@ -58,7 +58,7 @@ export const aula12: Module = buildModule(
           { id: "opt-c", label: "3 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 2 € menos 1 € dá 1 €. Essa é a tua dívida.",
+        explanation: "2 € menos 1 € dá 1 €. Essa é a tua dívida.",
       },
       {
         id: "pergunta-12-2",
@@ -69,7 +69,7 @@ export const aula12: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Uma coisa emprestada continua a ser de quem a emprestou e tem de voltar para essa pessoa.",
+        explanation: "A frase é falsa. Uma coisa emprestada continua a ser de quem a emprestou e tem de voltar para essa pessoa.",
       },
       {
         id: "pergunta-12-3",
@@ -81,7 +81,7 @@ export const aula12: Module = buildModule(
           { id: "opt-c", label: "Nada, pede-se e pronto" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Só se deve pedir emprestado quando sabemos que conseguimos devolver.",
+        explanation: "Só se deve pedir emprestado quando sabemos que conseguimos devolver.",
       },
     ],
   },

@@ -44,7 +44,7 @@ export const aula13: Module = buildModule(
           { id: "opt-c", label: "Com as mesadas das crianças" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Os impostos que todos pagam servem para os serviços públicos.",
+        explanation: "Os impostos que todos pagam servem para os serviços públicos.",
       },
       {
         id: "pergunta-13-2",
@@ -55,7 +55,7 @@ export const aula13: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! O IVA já está incluído no preço do que compramos.",
+        explanation: "A frase é verdadeira. O IVA já está incluído no preço do que compramos.",
       },
       {
         id: "pergunta-13-3",
@@ -67,7 +67,7 @@ export const aula13: Module = buildModule(
           { id: "opt-c", label: "Porque é de uma só pessoa" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! O que é público foi pago com o dinheiro de todos.",
+        explanation: "O que é público foi pago com o dinheiro de todos.",
       },
     ],
   },

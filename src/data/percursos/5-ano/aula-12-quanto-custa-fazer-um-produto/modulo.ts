@@ -45,7 +45,7 @@ export const aula12: Module = buildModule(
           { id: "opt-c", label: "3 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 0,80 € + 0,20 € = 1 €. O preço de venda tem de ser maior.",
+        explanation: "0,80 € + 0,20 € = 1 €. O preço de venda tem de ser maior.",
       },
       {
         id: "pergunta-12-2",
@@ -57,7 +57,7 @@ export const aula12: Module = buildModule(
           { id: "opt-c", label: "Porque é sempre pior" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! O tempo de quem faz o produto também tem de ser pago.",
+        explanation: "O tempo de quem faz o produto também tem de ser pago.",
       },
       {
         id: "pergunta-12-3",
@@ -68,7 +68,7 @@ export const aula12: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Alguém tem de pagar o camião, o combustível e o motorista.",
+        explanation: "A frase é verdadeira. Alguém tem de pagar o camião, o combustível e o motorista.",
       },
     ],
   },

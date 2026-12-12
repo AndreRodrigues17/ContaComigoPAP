@@ -56,7 +56,7 @@ export const aula11: Module = buildModule(
           { id: "opt-c", label: "O preço de custo dos produtos" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Lucro é o que fica depois de pagar tudo.",
+        explanation: "Lucro é o que fica depois de pagar tudo.",
       },
       {
         id: "pergunta-11-2",
@@ -68,7 +68,7 @@ export const aula11: Module = buildModule(
           { id: "opt-c", label: "16 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Muito bem! 10 € − 6 € = 4 €.",
+        explanation: "10 € − 6 € = 4 €.",
       },
       {
         id: "pergunta-11-3",
@@ -79,7 +79,7 @@ export const aula11: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Gasta mais do que ganha, e isso é prejuízo.",
+        explanation: "A frase é verdadeira. Gasta mais do que ganha, e isso é prejuízo.",
       },
     ],
   },

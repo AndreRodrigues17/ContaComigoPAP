@@ -55,7 +55,7 @@ export const aula9: Module = buildModule(
           { id: "opt-c", label: "Só poupar quando se é adulto" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Primeiro guarda-se a parte da poupança, depois gasta-se o resto.",
+        explanation: "Primeiro guarda-se a parte da poupança, depois gasta-se o resto.",
       },
       {
         id: "pergunta-9-2",
@@ -67,7 +67,7 @@ export const aula9: Module = buildModule(
           { id: "opt-c", label: "12 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 10 € menos 2 € dá 8 € para gastar.",
+        explanation: "10 € menos 2 € dá 8 € para gastar.",
       },
       {
         id: "pergunta-9-3",
@@ -78,7 +78,7 @@ export const aula9: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Muitas vezes não sobra nada. Poupar primeiro garante que guardas sempre alguma coisa.",
+        explanation: "A frase é falsa. Muitas vezes não sobra nada. Poupar primeiro garante que guardas sempre alguma coisa.",
       },
     ],
   },

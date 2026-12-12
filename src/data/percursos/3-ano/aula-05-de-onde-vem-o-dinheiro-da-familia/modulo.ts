@@ -58,7 +58,7 @@ export const aula5: Module = buildModule(
           { id: "opt-c", label: "Das prendas de aniversário" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O dinheiro vem do trabalho. O multibanco só entrega dinheiro que já foi ganho antes.",
+        explanation: "O dinheiro vem do trabalho. O multibanco só entrega dinheiro que já foi ganho antes.",
       },
       {
         id: "pergunta-5-2",
@@ -70,7 +70,7 @@ export const aula5: Module = buildModule(
           { id: "opt-c", label: "Prémio" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! O salário é o dinheiro recebido pelo trabalho, normalmente uma vez por mês.",
+        explanation: "O salário é o dinheiro recebido pelo trabalho, normalmente uma vez por mês.",
       },
       {
         id: "pergunta-5-3",
@@ -81,7 +81,7 @@ export const aula5: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Ajudar em casa ou ajudar os outros também é trabalho, mesmo sem ser pago.",
+        explanation: "A frase é falsa. Ajudar em casa ou ajudar os outros também é trabalho, mesmo sem ser pago.",
       },
     ],
   },
