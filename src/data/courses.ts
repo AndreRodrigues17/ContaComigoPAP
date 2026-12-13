@@ -23,6 +23,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "quarto-ano",
+    title: "4.º ano",
+    description:
+      "A história do dinheiro, o euro, formas de pagar, as despesas da família, o primeiro orçamento e para que servem os impostos.",
+    level: "1.º Ciclo · 4.º ano",
+    order: 2,
+    status: "available",
+    goals: [
+      "Conhecer a história do dinheiro e o euro.",
+      "Perceber as formas de pagar e o multibanco.",
+      "Conhecer os rendimentos e as despesas da família.",
+      "Fazer um primeiro orçamento e poupar primeiro.",
+      "Perceber para que servem os impostos.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:
