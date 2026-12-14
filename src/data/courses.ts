@@ -39,6 +39,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "quinto-ano",
+    title: "5.º ano",
+    description:
+      "Bancos, contas e juros, o orçamento do mês, objetivos de poupança, como uma loja ganha dinheiro e os teus direitos ao comprar.",
+    level: "2.º Ciclo · 5.º ano",
+    order: 3,
+    status: "available",
+    goals: [
+      "Perceber o que faz um banco e como funciona uma conta.",
+      "Fazer o orçamento do mês e anotar as despesas.",
+      "Definir objetivos de poupança e perceber os juros.",
+      "Perceber como uma loja ganha dinheiro e os seus truques.",
+      "Conhecer os direitos de quem compra.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:
