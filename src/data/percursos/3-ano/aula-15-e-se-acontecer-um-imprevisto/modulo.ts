@@ -58,7 +58,7 @@ export const aula15: Module = buildModule(
           { id: "opt-c", label: "O dia de anos da mãe" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Ninguém estava à espera de que os óculos se partissem.",
+        explanation: "Ninguém estava à espera de que os óculos se partissem.",
       },
       {
         id: "pergunta-15-2",
@@ -69,7 +69,7 @@ export const aula15: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Esse dinheiro fica guardado só para quando acontecer uma surpresa.",
+        explanation: "A frase é falsa. Esse dinheiro fica guardado só para quando acontecer uma surpresa.",
       },
       {
         id: "pergunta-15-3",
@@ -81,7 +81,7 @@ export const aula15: Module = buildModule(
           { id: "opt-c", label: "Não é preciso, os imprevistos nunca acontecem" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Quando o imprevisto acontece, o dinheiro já está lá à tua espera.",
+        explanation: "Quando o imprevisto acontece, o dinheiro já está lá à tua espera.",
       },
     ],
   },

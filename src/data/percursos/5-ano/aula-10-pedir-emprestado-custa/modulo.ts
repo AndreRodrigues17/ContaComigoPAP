@@ -49,7 +49,7 @@ export const aula10: Module = buildModule(
           { id: "opt-c", label: "110 €" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Certo! 10% de 100 € são 10 €, por isso devolves 110 €.",
+        explanation: "10% de 100 € são 10 €, por isso devolves 110 €.",
       },
       {
         id: "pergunta-10-2",
@@ -61,7 +61,7 @@ export const aula10: Module = buildModule(
           { id: "opt-c", label: "2500 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 10 vezes 25 € dá 250 €.",
+        explanation: "10 vezes 25 € dá 250 €.",
       },
       {
         id: "pergunta-10-3",
@@ -72,7 +72,7 @@ export const aula10: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Os juros fazem o total subir.",
+        explanation: "A frase é verdadeira. Os juros fazem o total subir.",
       },
     ],
   },

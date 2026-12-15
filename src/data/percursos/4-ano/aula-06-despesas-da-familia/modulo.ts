@@ -46,7 +46,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "Dinheiro guardado no mealheiro" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Despesa é o dinheiro gasto a pagar alguma coisa.",
+        explanation: "Despesa é o dinheiro gasto a pagar alguma coisa.",
       },
       {
         id: "pergunta-6-2",
@@ -58,7 +58,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "800 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 300 € mais 50 € dá 350 €.",
+        explanation: "300 € mais 50 € dá 350 €.",
       },
       {
         id: "pergunta-6-3",
@@ -69,7 +69,7 @@ export const aula6: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! A luz e a água pagam-se, normalmente todos os meses.",
+        explanation: "A frase é falsa. A luz e a água pagam-se, normalmente todos os meses.",
       },
     ],
   },

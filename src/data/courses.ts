@@ -55,6 +55,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "sexto-ano",
+    title: "6.º ano",
+    description:
+      "Pagamentos digitais, compras online, decidir antes de comprar, juros simples, a inflação, o IVA e a publicidade nas redes e nos jogos.",
+    level: "2.º Ciclo · 6.º ano",
+    order: 4,
+    status: "available",
+    goals: [
+      "Usar meios de pagamento digitais com segurança.",
+      "Comprar online com cuidado.",
+      "Decidir melhor antes de comprar.",
+      "Calcular juros simples e perceber a inflação e o IVA.",
+      "Reconhecer a publicidade nas redes sociais e nos jogos.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:

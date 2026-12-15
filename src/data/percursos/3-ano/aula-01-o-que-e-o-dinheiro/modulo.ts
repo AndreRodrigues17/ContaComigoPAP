@@ -43,7 +43,7 @@ export const aula1: Module = buildModule(
           { id: "opt-c", label: "Guardar dinheiro no mealheiro" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Na troca direta dá-se uma coisa e recebe-se outra, sem dinheiro pelo meio.",
+        explanation: "Na troca direta dá-se uma coisa e recebe-se outra, sem dinheiro pelo meio.",
       },
       {
         id: "pergunta-1-2",
@@ -55,7 +55,7 @@ export const aula1: Module = buildModule(
           { id: "opt-c", label: "Não havia nenhum problema" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Se o padeiro não quisesse peixe, o pescador ficava sem pão.",
+        explanation: "Se o padeiro não quisesse peixe, o pescador ficava sem pão.",
       },
       {
         id: "pergunta-1-3",
@@ -66,7 +66,7 @@ export const aula1: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! O dinheiro não se estraga, por isso podemos guardá-lo e usá-lo depois.",
+        explanation: "A frase é verdadeira. O dinheiro não se estraga, por isso podemos guardá-lo e usá-lo depois.",
       },
     ],
   },

@@ -45,7 +45,7 @@ export const aula2: Module = buildModule(
           { id: "opt-c", label: "2020" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! As moedas e notas de euro chegaram no dia 1 de janeiro de 2002.",
+        explanation: "As moedas e notas de euro chegaram no dia 1 de janeiro de 2002.",
       },
       {
         id: "pergunta-2-2",
@@ -56,7 +56,7 @@ export const aula2: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Todas as moedas de euro valem o mesmo em qualquer país do euro.",
+        explanation: "A frase é verdadeira. Todas as moedas de euro valem o mesmo em qualquer país do euro.",
       },
       {
         id: "pergunta-2-3",
@@ -68,7 +68,7 @@ export const aula2: Module = buildModule(
           { id: "opt-c", label: "Deixa de ser preciso trabalhar" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! E também fica mais fácil comparar preços e fazer negócios entre países.",
+        explanation: "Quem viaja usa os mesmos euros, e também fica mais fácil comparar preços e fazer negócios entre países.",
       },
     ],
   },

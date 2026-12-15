@@ -53,7 +53,7 @@ export const aula16: Module = buildModule(
           { id: "opt-c", label: "110 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 85 € − 25 € = 60 €.",
+        explanation: "85 € − 25 € = 60 €.",
       },
       {
         id: "pergunta-16-2",
@@ -65,7 +65,7 @@ export const aula16: Module = buildModule(
           { id: "opt-c", label: "Deitar as bolachas fora" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! O preço tem de ser um que os clientes aceitem e que continue a dar lucro.",
+        explanation: "O preço tem de ser um que os clientes aceitem e que continue a dar lucro.",
       },
       {
         id: "pergunta-16-3",
@@ -76,7 +76,7 @@ export const aula16: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Se for igual ou menor, não se ganha nada ou perde-se dinheiro.",
+        explanation: "A frase é verdadeira. Se for igual ou menor, não se ganha nada ou perde-se dinheiro.",
       },
     ],
   },

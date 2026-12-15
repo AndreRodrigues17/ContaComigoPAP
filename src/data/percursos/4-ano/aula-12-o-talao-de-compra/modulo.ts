@@ -44,7 +44,7 @@ export const aula12: Module = buildModule(
           { id: "opt-c", label: "Não serve para nada" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O talão é a prova da tua compra.",
+        explanation: "O talão é a prova da tua compra.",
       },
       {
         id: "pergunta-12-2",
@@ -56,7 +56,7 @@ export const aula12: Module = buildModule(
           { id: "opt-c", label: "Deito o talão fora" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Enganos acontecem e o talão ajuda a corrigi-los.",
+        explanation: "Enganos acontecem e o talão ajuda a corrigi-los.",
       },
       {
         id: "pergunta-12-3",
@@ -67,7 +67,7 @@ export const aula12: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Se avariar, o talão ajuda a pedir a reparação ou a troca.",
+        explanation: "A frase é verdadeira. Se avariar, o talão ajuda a pedir a reparação ou a troca.",
       },
     ],
   },

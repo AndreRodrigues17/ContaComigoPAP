@@ -36,7 +36,7 @@ export const aula9: Module = buildModule(
           { id: "opt-c", label: "O nome do cartão do banco" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Os juros juntam-se ao teu dinheiro.",
+        explanation: "Os juros juntam-se ao teu dinheiro.",
       },
       {
         id: "pergunta-9-2",
@@ -48,7 +48,7 @@ export const aula9: Module = buildModule(
           { id: "opt-c", label: "20 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 2 € por cada 100 €, e 200 € são duas vezes 100 €: 4 €.",
+        explanation: "2 € por cada 100 €, e 200 € são duas vezes 100 €: 4 €.",
       },
       {
         id: "pergunta-9-3",
@@ -59,7 +59,7 @@ export const aula9: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Cada ano que passa junta mais juros.",
+        explanation: "A frase é verdadeira. Cada ano que passa junta mais juros.",
       },
     ],
   },

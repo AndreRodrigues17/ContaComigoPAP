@@ -58,7 +58,7 @@ export const aula13: Module = buildModule(
           { id: "opt-c", label: "Pagar um lanche" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O nosso tempo e a nossa ajuda também valem muito.",
+        explanation: "O nosso tempo e a nossa ajuda também valem muito.",
       },
       {
         id: "pergunta-13-2",
@@ -70,7 +70,7 @@ export const aula13: Module = buildModule(
           { id: "opt-c", label: "Emprestar uma coisa por uns dias" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Doar é dar sem pedir nada em troca.",
+        explanation: "Doar é dar sem pedir nada em troca.",
       },
       {
         id: "pergunta-13-3",
@@ -81,7 +81,7 @@ export const aula13: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Uma pequena parte, uma coisa que já não usas ou um pouco do teu tempo também ajudam.",
+        explanation: "A frase é falsa. Uma pequena parte, uma coisa que já não usas ou um pouco do teu tempo também ajudam.",
       },
     ],
   },

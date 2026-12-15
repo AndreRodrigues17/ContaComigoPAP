@@ -43,7 +43,7 @@ export const aula3: Module = buildModule(
           { id: "opt-c", label: "Pagar online" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Numerário é o dinheiro em mão: moedas e notas.",
+        explanation: "Numerário é o dinheiro em mão: moedas e notas.",
       },
       {
         id: "pergunta-3-2",
@@ -55,7 +55,7 @@ export const aula3: Module = buildModule(
           { id: "opt-c", label: "Da loja" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! O cartão usa o dinheiro que está na conta bancária.",
+        explanation: "O cartão usa o dinheiro que está na conta bancária.",
       },
       {
         id: "pergunta-3-3",
@@ -66,7 +66,7 @@ export const aula3: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Por isso é importante ir vendo quanto dinheiro ainda há na conta.",
+        explanation: "A frase é verdadeira. Por isso é importante ir vendo quanto dinheiro ainda há na conta.",
       },
     ],
   },

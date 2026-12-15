@@ -44,7 +44,7 @@ export const aula1: Module = buildModule(
           { id: "opt-c", label: "Ganhar, perder e emprestar" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O dinheiro serve para trocar, medir o valor das coisas e guardar valor.",
+        explanation: "O dinheiro serve para trocar, medir o valor das coisas e guardar valor.",
       },
       {
         id: "pergunta-1-2",
@@ -56,7 +56,7 @@ export const aula1: Module = buildModule(
           { id: "opt-c", label: "300" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 150 a dividir por 2 dá 75. É o dinheiro a medir o valor.",
+        explanation: "150 a dividir por 2 dá 75. É o dinheiro a medir o valor.",
       },
       {
         id: "pergunta-1-3",
@@ -67,7 +67,7 @@ export const aula1: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! É por o dinheiro guardar valor que podemos poupar para mais tarde.",
+        explanation: "A frase é verdadeira. É por o dinheiro guardar valor que podemos poupar para mais tarde.",
       },
     ],
   },

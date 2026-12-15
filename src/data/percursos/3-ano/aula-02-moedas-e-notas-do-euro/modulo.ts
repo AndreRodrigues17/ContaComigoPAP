@@ -53,7 +53,7 @@ export const aula2: Module = buildModule(
           { id: "opt-c", label: "100 cêntimos" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Certo! 1 € são 100 cêntimos.",
+        explanation: "1 € são 100 cêntimos.",
       },
       {
         id: "pergunta-2-2",
@@ -65,7 +65,7 @@ export const aula2: Module = buildModule(
           { id: "opt-c", label: "52 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Muito bem! 2 € e mais 50 cêntimos são 2,50 €.",
+        explanation: "2 € e mais 50 cêntimos são 2,50 €.",
       },
       {
         id: "pergunta-2-3",
@@ -76,7 +76,7 @@ export const aula2: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! O 1 € é sempre uma moeda. A nota mais pequena é a de 5 €.",
+        explanation: "A frase é falsa. O 1 € é sempre uma moeda. A nota mais pequena é a de 5 €.",
       },
     ],
   },

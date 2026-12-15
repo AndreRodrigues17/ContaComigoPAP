@@ -55,7 +55,7 @@ export const aula8: Module = buildModule(
           { id: "opt-c", label: "\"Quero ter muito dinheiro\"" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Diz o quê, quanto custa e até quando.",
+        explanation: "Diz o quê, quanto custa e até quando.",
       },
       {
         id: "pergunta-8-2",
@@ -67,7 +67,7 @@ export const aula8: Module = buildModule(
           { id: "opt-c", label: "6 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 30 € a dividir por 6 meses dá 5 € por mês.",
+        explanation: "30 € a dividir por 6 meses dá 5 € por mês.",
       },
       {
         id: "pergunta-8-3",
@@ -78,7 +78,7 @@ export const aula8: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Longo prazo é mais de um ano.",
+        explanation: "A frase é falsa. Longo prazo é mais de um ano.",
       },
     ],
   },
