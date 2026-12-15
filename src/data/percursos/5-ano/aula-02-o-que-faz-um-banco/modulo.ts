@@ -38,7 +38,7 @@ export const aula2: Module = buildModule(
           { id: "opt-c", label: "Cobrar impostos e construir estradas" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O banco guarda o dinheiro de uns e empresta-o a outros.",
+        explanation: "O banco guarda o dinheiro de uns e empresta-o a outros.",
       },
       {
         id: "pergunta-2-2",
@@ -50,7 +50,7 @@ export const aula2: Module = buildModule(
           { id: "opt-c", label: "Imprimindo notas" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Quem pede emprestado devolve o dinheiro e paga juros.",
+        explanation: "Quem pede emprestado devolve o dinheiro e paga juros.",
       },
       {
         id: "pergunta-2-3",
@@ -61,7 +61,7 @@ export const aula2: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! O depósito continua a ser teu e podes levantá-lo quando quiseres.",
+        explanation: "A frase é falsa. O depósito continua a ser teu e podes levantá-lo quando quiseres.",
       },
     ],
   },

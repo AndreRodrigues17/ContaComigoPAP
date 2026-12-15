@@ -43,7 +43,7 @@ export const aula14: Module = buildModule(
           { id: "opt-c", label: "3 anos" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Certo! Os produtos novos têm 3 anos de garantia contra defeitos.",
+        explanation: "Os produtos novos têm 3 anos de garantia contra defeitos.",
       },
       {
         id: "pergunta-14-2",
@@ -55,7 +55,7 @@ export const aula14: Module = buildModule(
           { id: "opt-c", label: "Nada, não há solução" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Todas as lojas são obrigadas a tê-lo.",
+        explanation: "Todas as lojas são obrigadas a tê-lo.",
       },
       {
         id: "pergunta-14-3",
@@ -66,7 +66,7 @@ export const aula14: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Isso depende da política da loja. Pergunta antes de comprar.",
+        explanation: "A frase é falsa. Isso depende da política da loja. Pergunta antes de comprar.",
       },
     ],
   },

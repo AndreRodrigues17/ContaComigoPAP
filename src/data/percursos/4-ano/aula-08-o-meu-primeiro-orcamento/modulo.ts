@@ -38,7 +38,7 @@ export const aula8: Module = buildModule(
           { id: "opt-c", label: "Um tipo de moeda" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O orçamento decide antes para onde vai o dinheiro.",
+        explanation: "O orçamento decide antes para onde vai o dinheiro.",
       },
       {
         id: "pergunta-8-2",
@@ -50,7 +50,7 @@ export const aula8: Module = buildModule(
           { id: "opt-c", label: "3 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 5 € menos 2 € menos 1 € dá 2 € para o mealheiro.",
+        explanation: "5 € menos 2 € menos 1 € dá 2 € para o mealheiro.",
       },
       {
         id: "pergunta-8-3",
@@ -61,7 +61,7 @@ export const aula8: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Um orçamento vai-se melhorando com o tempo.",
+        explanation: "A frase é verdadeira. Um orçamento vai-se melhorando com o tempo.",
       },
     ],
   },

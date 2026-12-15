@@ -44,7 +44,7 @@ export const aula14: Module = buildModule(
           { id: "opt-c", label: "Não ajuda em nada" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! A água e a luz pagam-se todos os meses: gastar menos é pagar menos.",
+        explanation: "A água e a luz pagam-se todos os meses: gastar menos é pagar menos.",
       },
       {
         id: "pergunta-14-2",
@@ -55,7 +55,7 @@ export const aula14: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! E assim não é preciso gastar dinheiro a comprar outras tão cedo.",
+        explanation: "A frase é verdadeira. E assim não é preciso gastar dinheiro a comprar outras tão cedo.",
       },
       {
         id: "pergunta-14-3",
@@ -67,7 +67,7 @@ export const aula14: Module = buildModule(
           { id: "opt-c", label: "Comprar um frasco novo" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Reutilizar é dar uma nova vida a uma coisa em vez de a deitar fora.",
+        explanation: "Reutilizar é dar uma nova vida a uma coisa em vez de a deitar fora.",
       },
     ],
   },

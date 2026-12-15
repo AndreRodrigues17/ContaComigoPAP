@@ -43,7 +43,7 @@ export const aula14: Module = buildModule(
           { id: "opt-c", label: "Só 1 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! O descuido custou os 35 € de um casaco novo.",
+        explanation: "O descuido custou os 35 € de um casaco novo.",
       },
       {
         id: "pergunta-14-2",
@@ -55,7 +55,7 @@ export const aula14: Module = buildModule(
           { id: "opt-c", label: "35 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 30 € menos 5 € dá 25 € poupados.",
+        explanation: "30 € menos 5 € dá 25 € poupados.",
       },
       {
         id: "pergunta-14-3",
@@ -66,7 +66,7 @@ export const aula14: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Quem as encontrar sabe logo de quem são.",
+        explanation: "A frase é verdadeira. Quem as encontrar sabe logo de quem são.",
       },
     ],
   },

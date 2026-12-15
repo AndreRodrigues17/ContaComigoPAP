@@ -43,7 +43,7 @@ export const aula5: Module = buildModule(
           { id: "opt-c", label: "Com dinheiro que ainda não sabes se vais ter" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! As receitas regulares são as únicas que sabes que vão chegar.",
+        explanation: "As receitas regulares são as únicas que sabes que vão chegar.",
       },
       {
         id: "pergunta-5-2",
@@ -55,7 +55,7 @@ export const aula5: Module = buildModule(
           { id: "opt-c", label: "25 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 4 vezes 5 € dá 20 €.",
+        explanation: "4 vezes 5 € dá 20 €.",
       },
       {
         id: "pergunta-5-3",
@@ -66,7 +66,7 @@ export const aula5: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Como é uma receita a mais, podes guardá-la para um objetivo.",
+        explanation: "A frase é verdadeira. Como é uma receita a mais, podes guardá-la para um objetivo.",
       },
     ],
   },

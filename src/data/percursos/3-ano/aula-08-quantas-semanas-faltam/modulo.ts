@@ -36,7 +36,7 @@ export const aula8: Module = buildModule(
           { id: "opt-c", label: "10 semanas" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 2 € em cada uma de 5 semanas dá 10 €.",
+        explanation: "2 € em cada uma de 5 semanas dá 10 €.",
       },
       {
         id: "pergunta-8-2",
@@ -48,7 +48,7 @@ export const aula8: Module = buildModule(
           { id: "opt-c", label: "Nada muda" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Quanto mais guardas de cada vez, menos semanas precisas.",
+        explanation: "Quanto mais guardas de cada vez, menos semanas precisas.",
       },
       {
         id: "pergunta-8-3",
@@ -59,7 +59,7 @@ export const aula8: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Lembrar o objetivo e quanto já juntaste ajuda a ter paciência.",
+        explanation: "A frase é verdadeira. Lembrar o objetivo e quanto já juntaste ajuda a ter paciência.",
       },
     ],
   },

@@ -39,7 +39,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "43 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! 25 € − 18 € = 7 €, que podes poupar.",
+        explanation: "25 € − 18 € = 7 €, que podes poupar.",
       },
       {
         id: "pergunta-6-2",
@@ -51,7 +51,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "Pedir emprestado todos os meses" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Não se pode planear gastar mais do que se recebe.",
+        explanation: "Não se pode planear gastar mais do que se recebe.",
       },
       {
         id: "pergunta-6-3",
@@ -62,7 +62,7 @@ export const aula6: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! É a regra do \"poupar primeiro\".",
+        explanation: "A frase é verdadeira. É a regra do \"poupar primeiro\".",
       },
     ],
   },

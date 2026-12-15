@@ -43,7 +43,7 @@ export const aula15: Module = buildModule(
           { id: "opt-c", label: "Uma regra da escola" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! E pode levar-nos a gastar sem precisar.",
+        explanation: "Queremos ser aceites, e isso pode levar-nos a gastar sem precisar.",
       },
       {
         id: "pergunta-15-2",
@@ -55,7 +55,7 @@ export const aula15: Module = buildModule(
           { id: "opt-c", label: "Emprestar e nunca falar do assunto" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Assim proteges o teu dinheiro e a amizade.",
+        explanation: "Com um valor pequeno e uma data combinada, proteges o teu dinheiro e a amizade.",
       },
       {
         id: "pergunta-15-3",
@@ -66,7 +66,7 @@ export const aula15: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Os bons amigos gostam de ti pelo que és, não pelo que compras.",
+        explanation: "A frase é falsa. Os bons amigos gostam de ti pelo que és, não pelo que compras.",
       },
     ],
   },

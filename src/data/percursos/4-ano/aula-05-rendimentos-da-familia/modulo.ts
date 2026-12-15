@@ -44,7 +44,7 @@ export const aula5: Module = buildModule(
           { id: "opt-c", label: "Despesa" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Salários, pensões e abonos são todos rendimentos.",
+        explanation: "Salários, pensões e abonos são todos rendimentos.",
       },
       {
         id: "pergunta-5-2",
@@ -56,7 +56,7 @@ export const aula5: Module = buildModule(
           { id: "opt-c", label: "Os bebés" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! A pensão de reforma recebe-se depois de muitos anos de trabalho.",
+        explanation: "A pensão de reforma recebe-se depois de muitos anos de trabalho.",
       },
       {
         id: "pergunta-5-3",
@@ -67,7 +67,7 @@ export const aula5: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Por exemplo, dois salários e o abono de família.",
+        explanation: "A frase é verdadeira. Por exemplo, dois salários e o abono de família.",
       },
     ],
   },

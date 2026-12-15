@@ -44,7 +44,7 @@ export const aula3: Module = buildModule(
           { id: "opt-c", label: "É o nome do banco" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O IBAN é o número da conta. Ao contrário do código do cartão, não é secreto.",
+        explanation: "O IBAN é o número da conta. Ao contrário do código do cartão, não é secreto.",
       },
       {
         id: "pergunta-3-2",
@@ -56,7 +56,7 @@ export const aula3: Module = buildModule(
           { id: "opt-c", label: "60 €" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Muito bem! 40 € mais 20 € dá 60 €.",
+        explanation: "40 € mais 20 € dá 60 €.",
       },
       {
         id: "pergunta-3-3",
@@ -67,7 +67,7 @@ export const aula3: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! No extrato vês o que entrou, o que saiu e quanto sobra.",
+        explanation: "A frase é verdadeira. No extrato vês o que entrou, o que saiu e quanto sobra.",
       },
     ],
   },

@@ -57,7 +57,7 @@ export const aula16: Module = buildModule(
           { id: "opt-c", label: "Escolher as decorações mais caras" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Sem saber o orçamento não se consegue planear.",
+        explanation: "Sem saber o orçamento não se consegue planear.",
       },
       {
         id: "pergunta-16-2",
@@ -69,7 +69,7 @@ export const aula16: Module = buildModule(
           { id: "opt-c", label: "56 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Muito bem! 30 € menos 26 € dá 4 €.",
+        explanation: "30 € menos 26 € dá 4 €.",
       },
       {
         id: "pergunta-16-3",
@@ -80,7 +80,7 @@ export const aula16: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Usar o que já existe e criar à mão poupa dinheiro.",
+        explanation: "A frase é verdadeira. Usar o que já existe e criar à mão poupa dinheiro.",
       },
     ],
   },

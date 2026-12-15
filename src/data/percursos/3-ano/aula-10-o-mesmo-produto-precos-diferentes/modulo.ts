@@ -38,7 +38,7 @@ export const aula10: Module = buildModule(
           { id: "opt-c", label: "2 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! 2 € menos 1,50 € dá 50 cêntimos de poupança.",
+        explanation: "2 € menos 1,50 € dá 50 cêntimos de poupança.",
       },
       {
         id: "pergunta-10-2",
@@ -49,7 +49,7 @@ export const aula10: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Muitas vezes produtos de marcas mais baratas são parecidos e custam menos.",
+        explanation: "A frase é falsa. Muitas vezes produtos de marcas mais baratas são parecidos e custam menos.",
       },
       {
         id: "pergunta-10-3",
@@ -61,7 +61,7 @@ export const aula10: Module = buildModule(
           { id: "opt-c", label: "Porque é proibido comprar barato" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Se se estraga logo, no fim acabas por gastar mais.",
+        explanation: "Se se estraga logo, no fim acabas por gastar mais.",
       },
     ],
   },

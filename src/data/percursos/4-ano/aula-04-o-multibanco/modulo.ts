@@ -38,7 +38,7 @@ export const aula4: Module = buildModule(
           { id: "opt-c", label: "70 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! 50 € menos 20 € dá 30 € de saldo.",
+        explanation: "50 € menos 20 € dá 30 € de saldo.",
       },
       {
         id: "pergunta-4-2",
@@ -49,7 +49,7 @@ export const aula4: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! O multibanco só entrega o dinheiro que existe na conta.",
+        explanation: "A frase é falsa. O multibanco só entrega o dinheiro que existe na conta.",
       },
       {
         id: "pergunta-4-3",
@@ -61,7 +61,7 @@ export const aula4: Module = buildModule(
           { id: "opt-c", label: "De um sorteio" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! É o dinheiro que a família ganhou, guardado na conta do banco.",
+        explanation: "É o dinheiro que a família ganhou, guardado na conta do banco.",
       },
     ],
   },

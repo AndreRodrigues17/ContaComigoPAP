@@ -38,7 +38,7 @@ export const aula1: Module = buildModule(
           { id: "opt-c", label: "O cartão" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! As moedas de metal apareceram antes das notas e muito antes dos cartões.",
+        explanation: "As moedas de metal apareceram antes das notas e muito antes dos cartões.",
       },
       {
         id: "pergunta-1-2",
@@ -50,7 +50,7 @@ export const aula1: Module = buildModule(
           { id: "opt-c", label: "O escudo" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Isso mesmo! O escudo foi usado em Portugal até à chegada do euro, em 2002.",
+        explanation: "O escudo foi usado em Portugal até à chegada do euro, em 2002.",
       },
       {
         id: "pergunta-1-3",
@@ -61,7 +61,7 @@ export const aula1: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! O dinheiro no cartão ou no telemóvel é tão verdadeiro como uma moeda: está guardado no banco.",
+        explanation: "A frase é falsa. O dinheiro no cartão ou no telemóvel é tão verdadeiro como uma moeda: está guardado no banco.",
       },
     ],
   },

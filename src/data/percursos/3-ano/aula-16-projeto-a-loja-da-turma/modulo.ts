@@ -54,7 +54,7 @@ export const aula16: Module = buildModule(
           { id: "opt-c", label: "Dá os produtos de graça" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! O vendedor trata do preço, do pagamento e do troco.",
+        explanation: "O vendedor trata do preço, do pagamento e do troco.",
       },
       {
         id: "pergunta-16-2",
@@ -66,7 +66,7 @@ export const aula16: Module = buildModule(
           { id: "opt-c", label: "8 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 5 € menos 3 € dá 2 €, que podes guardar.",
+        explanation: "5 € menos 3 € dá 2 €, que podes guardar.",
       },
       {
         id: "pergunta-16-3",
@@ -77,7 +77,7 @@ export const aula16: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! É assim que se treina para quando o dinheiro for a sério.",
+        explanation: "A frase é verdadeira. É assim que se treina para quando o dinheiro for a sério.",
       },
     ],
   },

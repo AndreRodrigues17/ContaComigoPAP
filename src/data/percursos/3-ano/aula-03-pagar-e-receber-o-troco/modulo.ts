@@ -48,7 +48,7 @@ export const aula3: Module = buildModule(
           { id: "opt-c", label: "1,60 €" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! 1 € são 100 cêntimos, e 100 menos 60 dá 40 cêntimos.",
+        explanation: "1 € são 100 cêntimos, e 100 menos 60 dá 40 cêntimos.",
       },
       {
         id: "pergunta-3-2",
@@ -59,7 +59,7 @@ export const aula3: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Só há troco quando pagas mais do que o preço.",
+        explanation: "A frase é verdadeira. Só há troco quando pagas mais do que o preço.",
       },
       {
         id: "pergunta-3-3",
@@ -71,7 +71,7 @@ export const aula3: Module = buildModule(
           { id: "opt-c", label: "Não é preciso confirmar" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Isso mesmo! Qualquer pessoa se pode enganar, e é mais fácil corrigir logo na loja.",
+        explanation: "Qualquer pessoa se pode enganar, e é mais fácil corrigir logo na loja.",
       },
     ],
   },

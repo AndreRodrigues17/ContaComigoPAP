@@ -35,7 +35,7 @@ export const aula7: Module = buildModule(
           { id: "opt-c", label: "Pedir dinheiro emprestado" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Poupar é guardar dinheiro agora para o usar mais tarde.",
+        explanation: "Poupar é guardar dinheiro agora para o usar mais tarde.",
       },
       {
         id: "pergunta-7-2",
@@ -47,7 +47,7 @@ export const aula7: Module = buildModule(
           { id: "opt-c", label: "10 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Muito bem! 1 € vezes 5 semanas dá 5 €.",
+        explanation: "1 € vezes 5 semanas dá 5 €.",
       },
       {
         id: "pergunta-7-3",
@@ -58,7 +58,7 @@ export const aula7: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Verdadeiro! Com um objetivo, é mais fácil resistir a gastar o dinheiro noutra coisa.",
+        explanation: "A frase é verdadeira. Com um objetivo, é mais fácil resistir a gastar o dinheiro noutra coisa.",
       },
     ],
   },

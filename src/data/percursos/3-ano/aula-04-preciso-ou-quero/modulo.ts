@@ -45,7 +45,7 @@ export const aula4: Module = buildModule(
           { id: "opt-c", label: "Um gelado" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! Comer é uma necessidade: precisamos de comida para viver com saúde.",
+        explanation: "Comer é uma necessidade: precisamos de comida para viver com saúde.",
       },
       {
         id: "pergunta-4-2",
@@ -56,7 +56,7 @@ export const aula4: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Falso! Ter desejos é normal. Só temos de tratar primeiro das necessidades.",
+        explanation: "A frase é falsa. Ter desejos é normal. Só temos de tratar primeiro das necessidades.",
       },
       {
         id: "pergunta-4-3",
@@ -67,7 +67,7 @@ export const aula4: Module = buildModule(
           { id: "opt-b", label: "Um desejo" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Isso mesmo! Como já tens uns ténis bons, os novos são um desejo.",
+        explanation: "Como já tens uns ténis bons, os novos são um desejo.",
       },
     ],
   },
