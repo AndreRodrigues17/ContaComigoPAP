@@ -71,12 +71,28 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "setimo-ano",
+    title: "7.º ano",
+    description:
+      "Tipos de rendimento, orçamento em Excel, extrato e tipos de conta, depósito a prazo, juros compostos, câmbio e proteção contra burlas.",
+    level: "3.º Ciclo · 7.º ano",
+    order: 5,
+    status: "available",
+    goals: [
+      "Distinguir tipos de rendimento e de despesa.",
+      "Montar um orçamento em Excel, com fórmulas e gráfico.",
+      "Ler um extrato e conhecer os tipos de conta.",
+      "Perceber depósitos a prazo, TANB, TANL e juros compostos.",
+      "Reconhecer burlas e proteger os dados pessoais.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:
       "Organiza o orçamento familiar, cria um fundo de emergência, protege-te de dívidas e planeia o teu futuro financeiro.",
     level: "Adultos · 18+ anos",
-    order: 5,
+    order: 11,
     status: "available",
     goals: [
       "Organizar um orçamento familiar completo e identificar fugas de dinheiro.",

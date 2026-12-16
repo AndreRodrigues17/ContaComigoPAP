@@ -100,7 +100,7 @@ export const modulo6: Module = buildModule(
           { id: "opt-c", label: "Na prática, não faz diferença nenhuma" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Mais tempo significa mais períodos em que os juros já ganhos também geram novos juros.",
+        explanation: "Mais tempo significa mais períodos em que os juros já ganhos também geram novos juros.",
       },
       {
         id: "pergunta-6-2",
@@ -111,7 +111,7 @@ export const modulo6: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Exato! A inflação reduz o poder de compra, por isso o valor real costuma ser menor do que o nominal.",
+        explanation: "A inflação reduz o poder de compra, por isso o valor real costuma ser menor do que o nominal.",
       },
       {
         id: "pergunta-6-3",
@@ -123,7 +123,7 @@ export const modulo6: Module = buildModule(
           { id: "opt-c", label: "Porque as comissões só se pagam uma única vez, no início" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Comissões mais altas reduzem a base que compõe juros, e esse efeito cresce ao longo de décadas.",
+        explanation: "Comissões mais altas reduzem a base que compõe juros, e esse efeito cresce ao longo de décadas.",
       },
       {
         id: "pergunta-6-4",
@@ -135,7 +135,7 @@ export const modulo6: Module = buildModule(
           { id: "opt-c", label: "Sugestão de diversificar entre vários produtos" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Muito bem! Retorno garantido e sem risco ao mesmo tempo é quase sempre um sinal de perigo.",
+        explanation: "Retorno garantido e sem risco ao mesmo tempo é quase sempre um sinal de perigo.",
       },
     ],
   },

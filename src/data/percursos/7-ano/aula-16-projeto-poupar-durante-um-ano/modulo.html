@@ -1,0 +1,34 @@
+<h2>Introdução</h2>
+<p>Chegaste à última aula do 7.º ano. Vais juntar o que aprendeste num projeto: um plano de poupança para 12 meses, feito em Excel, que te mostra se estás a cumprir. Também funciona no Google Sheets ou no LibreOffice.</p>
+
+<h2>Aprender</h2>
+<p>Primeiro, o objetivo: o quê, quanto custa e até quando. Para 240 € em 12 meses, são 240 ÷ 12 = 20 € por mês. Vê no teu orçamento se 20 € cabem. Se não couberem, aumenta o prazo ou escolhe um objetivo mais barato.</p>
+<p>Agora a tabela. Na linha 1 escreve os títulos: A1 "Mês", B1 "Planeado", C1 "Guardado", D1 "Total". Os meses vão de A2 a A13. Em B2 escreve 20 e copia para baixo até B13.</p>
+<p>A coluna Guardado preenche-se no fim de cada mês, com o valor verdadeiro. Na coluna Total, escreve =C2 em D2 e =D2+C3 em D3. Depois arrasta D3 para baixo até D13: o Excel adapta a fórmula a cada linha.</p>
+<p>Na linha 14 põe as somas: =SOMA(B2:B13) em B14 e =SOMA(C2:C13) em C14. Em F1 escreve "Objetivo" e em G1 o valor 240. Em F2 escreve "Falta" e em G2 a fórmula =G1-C14.</p>
+<p>No fim, seleciona a coluna Total e insere um gráfico de linhas, para veres a poupança a subir. Se um mês correr mal, não desistas: divide o que falta pelos meses que ainda tens e muda o plano.</p>
+
+<h2>Exemplos</h2>
+<article>
+  <h3>O plano da Benedita</h3>
+  <p>A Benedita quer uma prancha de 240 €. Planeou 20 € por mês. Em agosto, com o dinheiro dos anos, guardou 50 €, e a coluna Total deu um salto.</p>
+</article>
+<article>
+  <h3>O mês que falhou</h3>
+  <p>O Rúben tinha de guardar 15 € por mês, mas em março não guardou nada. Como faltavam 5 meses, passou a guardar 18 €. Os 15 € ficaram repartidos.</p>
+</article>
+<article>
+  <h3>E os juros?</h3>
+  <p>A Benedita deixou os 240 € um ano num depósito com TANL de 1,5%. Ganhou 240 × 0,015 = 3,60 €. É pouco, mas não lhe custou nada.</p>
+</article>
+
+<h2>Resumo</h2>
+<ul>
+  <li>Objetivo a dividir pelos meses dá quanto guardar por mês.</li>
+  <li>A tabela compara o que planeaste com o que guardaste.</li>
+  <li>O total vai somando: cada linha junta o mês novo ao total anterior.</li>
+  <li>Se falhares um mês, refaz as contas e continua.</li>
+</ul>
+
+<h2>Conclusão</h2>
+<p>Parabéns, terminaste o percurso do 7.º ano! Já sabes fazer um orçamento em Excel, escolher um depósito e fugir às burlas. No 8.º ano vais entrar no mundo das empresas e dos contratos.</p>

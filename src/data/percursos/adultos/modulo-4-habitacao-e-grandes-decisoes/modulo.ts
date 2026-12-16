@@ -63,7 +63,7 @@ export const modulo4: Module = buildModule(
           { id: "opt-c", label: "O nome do seguro obrigatório do crédito habitação" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Quando a Euribor sobe, a prestação de um crédito a taxa variável tende a subir também.",
+        explanation: "Quando a Euribor sobe, a prestação de um crédito a taxa variável tende a subir também.",
       },
       {
         id: "pergunta-4-2",
@@ -75,7 +75,7 @@ export const modulo4: Module = buildModule(
         ],
         correctOptionId: "opt-falso",
         explanation:
-          "Certo! O IMT e o imposto de selo são pagos uma única vez, na compra. O IMI é que é pago todos os anos.",
+          "O IMT e o imposto de selo são pagos uma única vez, na compra. O IMI é que é pago todos os anos.",
       },
       {
         id: "pergunta-4-3",
@@ -87,7 +87,7 @@ export const modulo4: Module = buildModule(
           { id: "opt-c", label: "Nada — se o preço é igual, o custo total também é" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Exato! O custo total de propriedade vai muito além do preço de compra.",
+        explanation: "O custo total de propriedade vai muito além do preço de compra.",
       },
     ],
   },

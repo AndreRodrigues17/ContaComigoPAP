@@ -109,7 +109,7 @@ export const modulo3: Module = buildModule(
           { id: "opt-c", label: "Não costuma ser mais alta, são sempre iguais" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! A TAEG inclui comissões e outros encargos, por isso é o melhor indicador para comparar.",
+        explanation: "A TAEG inclui comissões e outros encargos, por isso é o melhor indicador para comparar.",
       },
       {
         id: "pergunta-3-2",
@@ -120,7 +120,7 @@ export const modulo3: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-verdadeiro",
-        explanation: "Exato! O prazo mais longo costuma significar mais juros pagos ao longo do tempo, mesmo com prestações mais baixas.",
+        explanation: "O prazo mais longo costuma significar mais juros pagos ao longo do tempo, mesmo com prestações mais baixas.",
       },
       {
         id: "pergunta-3-3",
@@ -132,7 +132,7 @@ export const modulo3: Module = buildModule(
           { id: "opt-c", label: "Elimina a necessidade de pagar os valores mínimos" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! Ao atacar primeiro a taxa mais alta, a avalanche costuma poupar mais dinheiro em juros no total.",
+        explanation: "Ao atacar primeiro a taxa mais alta, a avalanche costuma poupar mais dinheiro em juros no total.",
       },
     ],
   },
