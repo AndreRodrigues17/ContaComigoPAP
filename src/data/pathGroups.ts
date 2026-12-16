@@ -53,7 +53,7 @@ export const pathGroups: Course[] = [
   {
     id: "terceiro-ciclo",
     schoolYears: [
-      { label: "7.º ano" },
+      { label: "7.º ano", courseId: "setimo-ano" },
       { label: "8.º ano" },
       { label: "9.º ano" },
     ],
@@ -93,7 +93,8 @@ export const pathGroups: Course[] = [
       "Ter uma primeira noção de risco, diversificação e investimento.",
     ],
   },
-  ...(adultos !== undefined ? [adultos] : []),
+  // Nos cartões, Adultos é o 5.º grupo (a seguir aos quatro ciclos).
+  ...(adultos !== undefined ? [{ ...adultos, order: 5 }] : []),
 ];
 
 /** Devolve o grupo (ciclo ou Adultos) com este id, se existir. */

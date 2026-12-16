@@ -72,7 +72,7 @@ export const modulo1: Module = buildModule(
           { id: "opt-c", label: "Uma reparação inesperada do carro" },
         ],
         correctOptionId: "opt-a",
-        explanation: "Certo! A renda ou prestação mantém-se praticamente igual todos os meses.",
+        explanation: "A renda ou prestação mantém-se praticamente igual todos os meses.",
       },
       {
         id: "pergunta-1-2",
@@ -85,7 +85,7 @@ export const modulo1: Module = buildModule(
           { id: "opt-c", label: "350 €" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Exato! 2000 € − 1750 € = 250 € de saldo, que pode ir, por exemplo, para a poupança.",
+        explanation: "2000 € − 1750 € = 250 € de saldo, que pode ir, por exemplo, para a poupança.",
       },
       {
         id: "pergunta-1-3",
@@ -97,7 +97,7 @@ export const modulo1: Module = buildModule(
         ],
         correctOptionId: "opt-falso",
         explanation:
-          "Certo! São normalmente pequenas despesas repetidas (como subscrições esquecidas) que só pesam quando somadas ao longo do tempo.",
+          "São normalmente pequenas despesas repetidas (como subscrições esquecidas) que só pesam quando somadas ao longo do tempo.",
       },
     ],
   },

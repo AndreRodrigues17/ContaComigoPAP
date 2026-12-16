@@ -75,9 +75,7 @@ export function PriceChangeActivity({ config, completed, onComplete }: PriceChan
 
       {totalChangePercent !== null && (
         <p className="price-change-activity__variation">
-          O cesto {basketGotMoreExpensive ? "ficou" : "ficou menos caro,"}{" "}
-          {basketGotMoreExpensive && "mais caro,"} uma variação de {formatPercent(Math.abs(totalChangePercent))}
-          {basketGotMoreExpensive ? " mais caro." : " mais barato."}
+          O cesto ficou {formatPercent(Math.abs(totalChangePercent))} {basketGotMoreExpensive ? "mais caro" : "mais barato"}.
         </p>
       )}
 

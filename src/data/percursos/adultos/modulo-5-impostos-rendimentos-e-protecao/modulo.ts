@@ -100,7 +100,7 @@ export const modulo5: Module = buildModule(
         ],
         correctOptionId: "opt-a",
         explanation:
-          "Certo! É um adiantamento mensal do IRS anual, ajustado depois com reembolso ou pagamento adicional.",
+          "É um adiantamento mensal do IRS anual, ajustado depois com reembolso ou pagamento adicional.",
       },
       {
         id: "pergunta-5-2",
@@ -111,7 +111,7 @@ export const modulo5: Module = buildModule(
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
-        explanation: "Exato! Nenhuma instituição séria pede o PIN ou a palavra-passe completa por mensagem, telefone ou email.",
+        explanation: "Nenhuma instituição séria pede o PIN ou a palavra-passe completa por mensagem, telefone ou email.",
       },
       {
         id: "pergunta-5-3",
@@ -123,7 +123,7 @@ export const modulo5: Module = buildModule(
           { id: "opt-c", label: "Seguro de saúde" },
         ],
         correctOptionId: "opt-b",
-        explanation: "Certo! O seguro automóvel é obrigatório, cobrindo pelo menos danos a terceiros.",
+        explanation: "O seguro automóvel é obrigatório, cobrindo pelo menos danos a terceiros.",
       },
     ],
   },
