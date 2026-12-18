@@ -103,6 +103,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "nono-ano",
+    title: "9.º ano",
+    description:
+      "Impostos e fatura com NIF, salário bruto e líquido, Banco Central Europeu, ações, obrigações, risco e investimentos-milagre.",
+    level: "3.º Ciclo · 9.º ano",
+    order: 7,
+    status: "available",
+    goals: [
+      "Perceber para que servem os impostos e quem os paga.",
+      "Calcular o IVA e usar a fatura com NIF.",
+      "Distinguir salário bruto e salário líquido.",
+      "Comparar ações, obrigações e Certificados de Aforro.",
+      "Avaliar o risco e reconhecer investimentos-milagre.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:

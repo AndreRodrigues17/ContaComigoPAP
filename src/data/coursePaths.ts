@@ -5,6 +5,7 @@ import { quintoAno } from "./percursos/5-ano/curso";
 import { sextoAno } from "./percursos/6-ano/curso";
 import { setimoAno } from "./percursos/7-ano/curso";
 import { oitavoAno } from "./percursos/8-ano/curso";
+import { nonoAno } from "./percursos/9-ano/curso";
 import { adultos } from "./percursos/adultos/curso";
 
 /**
@@ -19,6 +20,7 @@ export const coursePaths: CoursePath[] = [
   sextoAno,
   setimoAno,
   oitavoAno,
+  nonoAno,
   adultos,
 ];
 
