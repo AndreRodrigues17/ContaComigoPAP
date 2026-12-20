@@ -135,6 +135,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "decimo-primeiro-ano",
+    title: "11.º ano",
+    description:
+      "Tipos de crédito, TAEG e MTIC, crédito à habitação, taxa de esforço, garantias, incumprimento, contratos de trabalho e Segurança Social.",
+    level: "Ensino Secundário · 11.º ano",
+    order: 9,
+    status: "available",
+    goals: [
+      "Comparar créditos pela TAEG e pelo MTIC.",
+      "Simular um crédito à habitação e calcular a taxa de esforço.",
+      "Saber o que fazer quando não se consegue pagar.",
+      "Distinguir contratos de trabalho e recibos verdes.",
+      "Perceber o que se desconta para a Segurança Social e para que serve.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:
