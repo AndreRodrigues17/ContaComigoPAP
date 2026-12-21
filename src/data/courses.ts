@@ -151,6 +151,22 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: "decimo-segundo-ano",
+    title: "12.º ano",
+    description:
+      "IRS do princípio ao fim, impostos da casa e do carro, recibo de vencimento, reforma, fundos, seguros e criar um negócio.",
+    level: "Ensino Secundário · 12.º ano",
+    order: 10,
+    status: "available",
+    goals: [
+      "Perceber como se calcula o IRS e entregar a declaração.",
+      "Saber que impostos se pagam pela casa, pelo carro e pela poupança.",
+      "Ler um recibo de vencimento completo.",
+      "Comparar formas de investir e de preparar a reforma.",
+      "Fazer um plano financeiro para os primeiros anos de vida adulta.",
+    ],
+  },
+  {
     id: "adultos",
     title: "Adultos",
     description:
