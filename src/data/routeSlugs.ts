@@ -13,6 +13,7 @@ export const COURSE_ROUTE_SLUGS: Record<string, string> = {
   "nono-ano": "9-ano",
   "decimo-ano": "10-ano",
   "decimo-primeiro-ano": "11-ano",
+  "decimo-segundo-ano": "12-ano",
   "primeiro-ciclo": "1-ciclo",
   "segundo-ciclo": "2-ciclo",
   "terceiro-ciclo": "3-ciclo",

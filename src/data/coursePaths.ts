@@ -8,6 +8,7 @@ import { oitavoAno } from "./percursos/8-ano/curso";
 import { nonoAno } from "./percursos/9-ano/curso";
 import { decimoAno } from "./percursos/10-ano/curso";
 import { decimoPrimeiroAno } from "./percursos/11-ano/curso";
+import { decimoSegundoAno } from "./percursos/12-ano/curso";
 import { adultos } from "./percursos/adultos/curso";
 
 /**
@@ -25,6 +26,7 @@ export const coursePaths: CoursePath[] = [
   nonoAno,
   decimoAno,
   decimoPrimeiroAno,
+  decimoSegundoAno,
   adultos,
 ];
 
