@@ -1,38 +1,29 @@
 .continue-card {
-  background-color: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
   align-items: flex-start;
+  gap: 0.25rem;
+  background-color: var(--color-primary-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
 }
 
 .continue-card--empty {
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
+  background-color: var(--color-bg-soft);
 }
 
 .continue-card__title {
-  font-size: 1.125rem;
+  font-size: var(--text-2xl);
 }
 
 .continue-card__path {
-  font-weight: 700;
-  color: var(--color-primary);
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
-[data-theme="dark"] .continue-card__path {
-  color: var(--color-primary-active);
-}
-
-.continue-card__module {
-  color: var(--color-text-muted);
-  margin-bottom: 0.5rem;
-}
-
+.continue-card__module,
 .continue-card__text {
   color: var(--color-text-muted);
-  margin-bottom: 0.5rem;
+  max-width: var(--measure);
+  margin-bottom: 0.75rem;
 }

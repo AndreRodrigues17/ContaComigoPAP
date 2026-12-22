@@ -1,11 +1,11 @@
 .bar-chart {
   width: 100%;
-  max-width: 26rem;
+  max-width: 40rem;
   margin: 0;
 }
 
 .bar-chart__title {
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   font-weight: 700;
   margin-bottom: 0.75rem;
   color: var(--color-text);

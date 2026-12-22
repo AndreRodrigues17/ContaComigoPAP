@@ -4,6 +4,7 @@ import { Button } from "../Button";
 import { ProgressBar } from "../ProgressBar";
 import { getCourseSlug } from "../../data/routeSlugs";
 import { formatUnlockedDate } from "../../utils/achievements";
+import { getPathTone } from "../../utils/pathTone";
 import "../../styles/Estilo-conquistas/CertificateCard.css";
 
 type CertificateCardProps = {
@@ -27,8 +28,9 @@ export function CertificateCard({ info, pathSummary }: CertificateCardProps) {
 
   return (
     <article
+      data-tone={getPathTone(info.pathId)}
       className={`certificate-card ${completed ? "certificate-card--available" : "certificate-card--pending"}`}
-      aria-label={`Certificado do percurso ${info.pathTitle} — ${completed ? "disponível" : "por concluir"}`}
+      aria-label={`Certificado do percurso ${info.pathTitle}, ${completed ? "disponível" : "por concluir"}`}
     >
       <span className="certificate-card__seal" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -41,8 +43,7 @@ export function CertificateCard({ info, pathSummary }: CertificateCardProps) {
       {completed ? (
         <>
           <p className="certificate-card__status certificate-card__status--done">
-            Disponível
-            {info.completedAt !== null ? ` — concluído a ${formatUnlockedDate(info.completedAt)}` : ""}
+            Disponível{info.completedAt !== null ? `, concluído em ${formatUnlockedDate(info.completedAt)}` : ""}
           </p>
           <Button to={`/certificado/${info.pathId}`} size="sm">
             Ver certificado
@@ -59,7 +60,7 @@ export function CertificateCard({ info, pathSummary }: CertificateCardProps) {
           />
           {pathSlug !== undefined && (
             <Link to={`/percursos/${pathSlug}`} className="certificate-card__link">
-              Continuar o percurso →
+              {(pathSummary?.completedModules ?? 0) === 0 ? "Começar o percurso →" : "Continuar o percurso →"}
             </Link>
           )}
         </>

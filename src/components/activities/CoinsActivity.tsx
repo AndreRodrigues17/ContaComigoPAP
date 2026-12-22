@@ -52,8 +52,8 @@ export function CoinsActivity({ config, completed, onComplete }: CoinsActivityPr
       <div className="coins-activity__total-row">
         <p aria-live="polite" className={`coins-activity__total ${isExact ? "coins-activity__total--exact" : ""}`}>
           Total: <strong>{formatCents(total)}</strong>
-          {isExact && " — Está certo! 🎉"}
-          {!isExact && total > config.targetCents && " — Passaste a quantia pedida."}
+          {isExact && ". Está certo!"}
+          {!isExact && total > config.targetCents && ". Passaste a quantia pedida."}
         </p>
         <div className="coins-activity__buttons">
           <button type="button" className="btn btn--outline btn--sm" onClick={handleRemoveLast} disabled={completed || pickedCents.length === 0}>

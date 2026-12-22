@@ -66,7 +66,7 @@ export function PriceChangeActivity({ config, completed, onComplete }: PriceChan
       </table>
 
       <BarChart
-        title={`Total do cesto: ${config.yearThen} vs. ${config.yearNow}`}
+        title={`Total do cesto: ${config.yearThen} e ${config.yearNow}`}
         bars={[
           { id: "then", label: String(config.yearThen), value: totalThenCents, displayValue: formatCents(totalThenCents) },
           { id: "now", label: String(config.yearNow), value: totalNowCents, displayValue: formatCents(totalNowCents) },
@@ -116,7 +116,7 @@ export function PriceChangeActivity({ config, completed, onComplete }: PriceChan
         >
           {answerWasCorrect
             ? "Certo! É por isso que o dinheiro parado pode perder poder de compra ao longo do tempo."
-            : "Ainda não é isso — compara os totais na tabela e tenta outra vez."}
+            : "Ainda não é isso. Compara os totais na tabela e tenta outra vez."}
         </p>
       )}
     </div>

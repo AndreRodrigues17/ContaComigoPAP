@@ -42,7 +42,7 @@ export function Certificate({ name, pathTitle, completedAt }: CertificateProps) 
 
       <footer className="certificate__footer">
         <p>
-          Este certificado é um registo educativo de participação no ContaComigo, plataforma local de literacia
+          Este certificado é um registo educativo de participação no ContaComigo, plataforma de literacia
           financeira. Não tem valor oficial nem académico.
         </p>
       </footer>

@@ -12,7 +12,6 @@
   color: var(--cert-ink);
   border: 2px solid var(--cert-blue);
   border-radius: 10px;
-  box-shadow: var(--shadow-lg);
   padding: 2.5rem 2rem;
   max-width: 52rem;
   margin: 0 auto;
@@ -23,9 +22,8 @@
 
 .certificate__brand {
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cert-blue);
-  letter-spacing: 0.02em;
 }
 
 .certificate__brand-accent {
@@ -34,7 +32,7 @@
 
 .certificate__title {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 700;
   margin-top: 0.4rem;
   color: var(--cert-ink);
 }
@@ -54,7 +52,7 @@
 
 .certificate__name {
   font-size: 1.7rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--cert-ink);
   border-bottom: 2px solid var(--cert-blue-soft);
   padding: 0.25rem 1.5rem 0.5rem;

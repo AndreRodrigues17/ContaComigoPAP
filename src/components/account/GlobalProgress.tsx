@@ -16,7 +16,7 @@ export function GlobalProgress({ summary }: GlobalProgressProps) {
       <ProgressBar
         value={summary.completedModules}
         max={summary.totalModules}
-        label="Progresso global na plataforma"
+        label="Progresso total"
         displayText={`${summary.completedModules} de ${summary.totalModules} aulas concluídas (${summary.percentage}%)`}
       />
     </div>

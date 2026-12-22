@@ -1,12 +1,9 @@
 /* Cabeçalho do Dashboard (Fase 10). */
 .dashboard-header__title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--color-text);
+  font-size: var(--text-3xl);
 }
 
 .dashboard-header__name {
-  color: var(--color-primary);
   /* Nomes longos cortam com reticências (nunca partem o layout). */
   display: inline-block;
   max-width: 60vw;
@@ -17,13 +14,18 @@
 }
 
 .dashboard-header__subtitle {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: var(--text-lg);
   color: var(--color-text-muted);
   max-width: 46rem;
 }
 
 .dashboard-header__profile-link {
-  color: var(--color-primary);
-  font-weight: 700;
-  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .dashboard-header__title {
+    font-size: var(--text-4xl);
+  }
 }

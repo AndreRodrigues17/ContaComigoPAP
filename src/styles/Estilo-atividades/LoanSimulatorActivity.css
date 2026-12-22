@@ -19,9 +19,7 @@
 }
 
 .loan-simulator-activity__facts dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
@@ -63,7 +61,7 @@
 .loan-simulator-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .loan-simulator-activity__table th,
@@ -74,11 +72,9 @@
 }
 
 .loan-simulator-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .loan-simulator-activity__totals {
@@ -88,21 +84,15 @@
 }
 
 .loan-simulator-activity__totals dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 .loan-simulator-activity__totals dd {
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
   margin: 0;
   color: var(--color-primary);
-}
-
-[data-theme="dark"] .loan-simulator-activity__totals dd {
-  color: var(--color-primary-active);
 }
 
 .loan-simulator-activity__comparison {
@@ -110,7 +100,7 @@
   border-radius: var(--radius-md);
   background-color: var(--color-bg-soft);
   border: 1px solid var(--color-border);
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   line-height: 1.6;
 }
 

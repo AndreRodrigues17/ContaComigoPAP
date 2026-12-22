@@ -1,14 +1,32 @@
-.course-path__goals {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  max-width: 42rem;
+/* Cabeçalho na cor do percurso, a toda a largura. */
+.course-path__band {
+  background-color: var(--tone);
+  color: var(--tone-text);
+  padding-block: 2.5rem;
+}
+
+.course-path__band .section-title {
+  margin-bottom: 0;
+}
+
+.course-path__band .section-title__eyebrow,
+.course-path__band .section-title__description {
+  color: inherit;
+}
+
+.course-path__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-block: 2rem 4rem;
+}
+
+.course-path__actions {
+  margin-block: 1.25rem 2rem;
 }
 
 .course-path__goals-title {
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   margin-bottom: 0.75rem;
 }
 
@@ -20,88 +38,85 @@
   gap: 0.375rem;
 }
 
-.course-path__progress {
-  max-width: 32rem;
-  margin-bottom: 1.5rem;
-}
-
-.course-path__actions {
-  margin-bottom: 2.5rem;
-}
-
-.course-path__grid {
-  display: grid;
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
-}
-
-.course-path__reset {
-  text-align: center;
+.course-path__modules {
+  align-self: start;
 }
 
 .course-path__reset-confirm {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 1.25rem 1.5rem;
+  gap: 1rem;
+  padding: 1.25rem;
   background-color: var(--color-warning-soft);
   border: 1px solid var(--color-warning-border);
   border-radius: var(--radius-md);
-  max-width: 28rem;
+  max-width: 32rem;
 }
 
 .course-path__reset-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-@media (min-width: 48rem) {
-  .course-path__grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 30rem) {
+  .course-path__actions .btn {
+    width: 100%;
   }
 }
 
+@media (min-width: 48rem) {
+  .course-path__band {
+    padding-block: 3.5rem 3rem;
+  }
+}
+
+/* Desktop: progresso e objetivos acompanham a lista das aulas. */
 @media (min-width: 64rem) {
-  .course-path__grid {
-    grid-template-columns: repeat(3, 1fr);
+  .course-path__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 4rem;
+    padding-block: 3rem 5rem;
+  }
+
+  .course-path__aside {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+
+  .course-path__reset {
+    grid-column: 2;
   }
 }
 
 /* ---------- Escolha do ano (ciclos escolares) ---------- */
 .course-path__years {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  max-width: 48rem;
-  margin: 0 auto;
+  margin-block: 2.5rem 5rem;
+  max-width: 46rem;
 }
 
 .course-path__year {
-  height: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1.5rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.course-path__year-label {
-  font-size: 1.5rem;
-  font-weight: 800;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5rem;
   color: var(--color-text);
 }
 
+.course-path__year-label {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
 .course-path__year--link {
+  font-size: var(--text-2xl);
   text-decoration: none;
   transition: var(--transition-theme);
 }
 
 .course-path__year--link:hover {
-  border-color: var(--color-primary);
+  background-color: var(--color-bg-soft);
+  color: var(--color-primary);
 }

@@ -21,7 +21,7 @@
 .debt-strategy-activity__comparison {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .debt-strategy-activity__debts th,
@@ -35,16 +35,14 @@
 
 .debt-strategy-activity__debts th,
 .debt-strategy-activity__comparison th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .debt-strategy-activity__explanation {
   color: var(--color-text-muted);
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   line-height: 1.6;
 }
 

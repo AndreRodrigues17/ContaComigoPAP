@@ -19,7 +19,7 @@ export const pathGroups: Course[] = [
     title: "1.º Ciclo",
     description:
       "Descobre o que é o dinheiro, aprende a reconhecer moedas e notas e dá os primeiros passos a poupar com o mealheiro.",
-    level: "1.º Ciclo · 6–10 anos",
+    level: "1.º Ciclo · 3.º e 4.º ano",
     order: 1,
     status: "available",
     goals: [
@@ -38,8 +38,8 @@ export const pathGroups: Course[] = [
     ],
     title: "2.º Ciclo",
     description:
-      "Aprende a diferença entre desejos e necessidades, faz a tua primeira semanada render e poupa para os teus objetivos.",
-    level: "2.º Ciclo · 10–12 anos",
+      "Aprende a diferença entre desejos e necessidades, aprende a gerir a semanada e poupa para os teus objetivos.",
+    level: "2.º Ciclo · 5.º e 6.º ano",
     order: 2,
     status: "available",
     goals: [
@@ -60,7 +60,7 @@ export const pathGroups: Course[] = [
     title: "3.º Ciclo",
     description:
       "Cria o teu primeiro orçamento, percebe o que são juros e preços e aprende a fazer escolhas de consumo mais conscientes.",
-    level: "3.º Ciclo · 12–15 anos",
+    level: "3.º Ciclo · 7.º ao 9.º ano",
     order: 3,
     status: "available",
     goals: [
@@ -81,11 +81,11 @@ export const pathGroups: Course[] = [
     title: "Ensino Secundário",
     description:
       "Prepara-te para a vida adulta: contas bancárias, salários, impostos, crédito e as bases para investir com segurança.",
-    level: "Ensino Secundário · 15–18 anos",
+    level: "Ensino Secundário · 10.º ao 12.º ano",
     order: 4,
     status: "available",
     goals: [
-      "Ler um recibo de vencimento e perceber bruto vs. líquido.",
+      "Ler um recibo de vencimento e perceber a diferença entre bruto e líquido.",
       "Organizar um orçamento mensal completo, com fundo de emergência.",
       "Perceber a diferença entre juro simples e juro composto.",
       "Avaliar propostas de crédito e o custo real de uma dívida.",

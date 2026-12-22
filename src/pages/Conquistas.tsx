@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { PageTitle } from "../components/PageTitle";
 import { SectionTitle } from "../components/SectionTitle";
 import { ProgressBar } from "../components/ProgressBar";
 import { AchievementGrid } from "../components/achievements/AchievementGrid";
@@ -27,19 +28,20 @@ export function Conquistas() {
 
   return (
     <section className="section conquistas-page" aria-labelledby="conquistas-title">
+      <PageTitle title="Conquistas" />
       <div className="container">
         <SectionTitle
           id="conquistas-title"
           headingLevel="h1"
           eyebrow="Conquistas"
           title="As tuas medalhas e certificados"
-          description="Cada medalha marca um passo real na tua aprendizagem. Desbloqueia-as ao teu ritmo — aqui ninguém compete com ninguém."
+          description="Ganhas medalhas quando fazes aulas e usas simuladores. Não há pontos nem classificações."
         />
 
         {storageUnavailable && (
           <p className="conquistas-page__storage-warning" role="alert">
-            O armazenamento local está indisponível ou corrompido: as medalhas desta visita funcionam apenas em
-            memória e podem não ficar guardadas.
+            Não conseguimos guardar dados neste navegador. Podes usar o site à mesma, mas o que fizeres hoje pode
+            perder-se quando fechares a página.
           </p>
         )}
 
@@ -55,9 +57,8 @@ export function Conquistas() {
           />
           {unlockedCount === 0 && (
             <p className="conquistas-page__empty" role="status">
-              Ainda não desbloqueaste nenhuma medalha — mas estás a um passo disso! Cria o teu perfil na{" "}
-              <Link to="/conta">Conta</Link> ou começa uma aula em <Link to="/percursos">Percursos</Link> e a
-              primeira medalha é tua.
+              Ainda não tens medalhas. Ganhas a primeira quando começares uma aula em{" "}
+              <Link to="/percursos">Percursos</Link>, usares um simulador ou criares o perfil na <Link to="/conta">Conta</Link>.
             </p>
           )}
         </div>
@@ -69,8 +70,8 @@ export function Conquistas() {
             Certificados
           </h2>
           <p className="conquistas-page__section-description">
-            Ao concluíres um percurso completo, ganhas um certificado que podes ver e guardar em PDF (através da
-            impressão do navegador).
+            Quando concluis todas as aulas de um percurso, ganhas um certificado. Podes imprimi-lo ou guardá-lo em
+            PDF.
           </p>
           <div className="conquistas-page__certificates-grid">
             {orderedCourses.map((course) => (

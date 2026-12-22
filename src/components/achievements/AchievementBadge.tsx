@@ -30,7 +30,7 @@ export function AchievementBadge({ definition, unlockedAt }: AchievementBadgePro
       </span>
       <div className="achievement-badge__body">
         <h3 className="achievement-badge__title">{definition.title}</h3>
-        <p className="achievement-badge__description">{definition.description}</p>
+        {isUnlocked && <p className="achievement-badge__description">{definition.description}</p>}
         <p className={`achievement-badge__state ${isUnlocked ? "" : "achievement-badge__state--locked"}`}>
           {isUnlocked ? (
             <>Desbloqueada em {formatUnlockedDate(unlockedAt)}</>

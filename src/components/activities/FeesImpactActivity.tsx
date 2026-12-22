@@ -98,8 +98,8 @@ export function FeesImpactActivity({ config, completed, onComplete }: FeesImpact
       />
 
       <p className="fees-impact-activity__total">
-        No fim de {config.years} anos: {formatCents(highFee.finalTotalCents)} com a comissão mais alta vs.{" "}
-        <strong>{formatCents(lowFee.finalTotalCents)}</strong> com a comissão mais baixa — uma diferença de{" "}
+        No fim de {config.years} anos: {formatCents(highFee.finalTotalCents)} com a comissão mais alta e{" "}
+        <strong>{formatCents(lowFee.finalTotalCents)}</strong> com a comissão mais baixa. É uma diferença de{" "}
         {formatCents(Math.abs(differenceCents))}, só por causa da comissão.
       </p>
 
@@ -125,8 +125,8 @@ export function FeesImpactActivity({ config, completed, onComplete }: FeesImpact
           }`}
         >
           {answerWasCorrect
-            ? "Certo! Uma diferença de comissão pequena, mantida durante muitos anos, pode significar uma diferença grande no valor final — vale sempre a pena verificar as comissões antes de investir."
-            : "Ainda não é isso — compara os dois valores finais e tenta outra vez."}
+            ? "Certo! Uma diferença de comissão pequena, mantida durante muitos anos, pode tirar muito dinheiro ao valor final. Vê sempre as comissões antes de investir."
+            : "Ainda não é isso. Compara os dois valores finais e tenta outra vez."}
         </p>
       )}
 

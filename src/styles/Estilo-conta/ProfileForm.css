@@ -6,15 +6,9 @@
 }
 
 .profile-form__invite {
-  color: var(--color-text-muted);
   background-color: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
   border-radius: var(--radius-md);
   padding: 0.875rem 1rem;
-}
-
-[data-theme="dark"] .profile-form__invite {
-  color: var(--color-text);
 }
 
 .profile-form__field {
@@ -25,7 +19,7 @@
 
 .profile-form__label {
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .profile-form__input,
@@ -33,7 +27,7 @@
   min-height: 3rem;
   padding: 0.625rem 1rem;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--text-md);
   color: var(--color-text);
   background-color: var(--color-surface);
   border: 2px solid var(--color-border-strong);
@@ -52,7 +46,7 @@
 }
 
 .profile-form__error {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-error);
 }
@@ -65,11 +59,8 @@
 }
 
 .profile-form__status {
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--color-success);
 }
 
-[data-theme="dark"] .profile-form__status {
-  color: #4ade80;
-}

@@ -37,7 +37,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    setStatus({ kind: "success", text: `Dados exportados para "${EXPORT_FILE_NAME}".` });
+    setStatus({ kind: "success", text: `Cópia guardada no ficheiro "${EXPORT_FILE_NAME}".` });
   };
 
   const applyImport = (rawText: string, fileName: string): void => {
@@ -45,7 +45,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
     try {
       parsed = JSON.parse(rawText);
     } catch {
-      setStatus({ kind: "error", text: "Este ficheiro não é um JSON válido. Nada foi alterado." });
+      setStatus({ kind: "error", text: "Este ficheiro não é uma cópia do ContaComigo. Escolhe o ficheiro que descarregaste em Exportar dados. Nada foi alterado." });
       return;
     }
 
@@ -59,7 +59,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
       applyImportedProgress(result.data);
       onReplaceProfile(result.data.profile);
       onDataChanged();
-      setStatus({ kind: "success", text: "Dados importados com sucesso." });
+      setStatus({ kind: "success", text: "Dados importados. O teu perfil e o teu progresso já estão atualizados." });
       setPendingImport(null);
     };
 
@@ -80,7 +80,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
       applyImport(typeof reader.result === "string" ? reader.result : "", file.name);
     };
     reader.onerror = () => {
-      setStatus({ kind: "error", text: "Não foi possível ler este ficheiro. Nada foi alterado." });
+      setStatus({ kind: "error", text: "Não conseguimos ler este ficheiro. Tenta outra vez ou escolhe outro. Nada foi alterado." });
     };
     reader.readAsText(file);
   };
@@ -90,7 +90,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
     onReplaceProfile(null);
     onDataChanged();
     setConfirmingDelete(false);
-    setStatus({ kind: "success", text: "Todos os dados guardados neste navegador foram eliminados." });
+    setStatus({ kind: "success", text: "Os teus dados foram eliminados deste navegador." });
   };
 
   return (
@@ -138,7 +138,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
       {confirmingDelete && (
         <ConfirmDialog
           title="Eliminar todos os dados?"
-          description="Isto apaga o teu perfil e o progresso de todos os percursos guardados neste navegador. Esta ação não pode ser desfeita."
+          description="O teu perfil, as tuas medalhas e o progresso de todos os percursos vão ser apagados deste navegador. Esta ação não pode ser desfeita."
           confirmLabel="Eliminar tudo"
           onConfirm={handleDeleteConfirmed}
           onCancel={() => setConfirmingDelete(false)}

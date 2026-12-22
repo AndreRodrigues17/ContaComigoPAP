@@ -22,8 +22,7 @@ export function CompletedModulesList({ entries }: CompletedModulesListProps) {
   if (entries.length === 0) {
     return (
       <p className="completed-modules__empty">
-        Ainda não concluíste nenhuma aula. Continua a explorar os percursos — cada aula concluída vai aparecer
-        aqui.
+        Ainda não concluíste nenhuma aula. Quando concluíres uma, aparece aqui.
       </p>
     );
   }

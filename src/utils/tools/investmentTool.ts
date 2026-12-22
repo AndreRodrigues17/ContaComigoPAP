@@ -66,7 +66,7 @@ export function calculateInvestmentTool(
 
   const annualReturnPercent = parsePercent(inputs.annualReturnPercent);
   if (annualReturnPercent === null) {
-    errors.annualReturnPercent = "Escreve uma taxa entre 0 e 1000, por exemplo 6 ou 6,5.";
+    errors.annualReturnPercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 6 ou 6,5.";
   }
 
   const years = parsePositiveInteger(inputs.years, MAX_YEARS);
@@ -76,13 +76,13 @@ export function calculateInvestmentTool(
 
   const annualFeePercent = inputs.annualFeePercent.trim() === "" ? 0 : parsePercent(inputs.annualFeePercent);
   if (annualFeePercent === null) {
-    errors.annualFeePercent = "Escreve uma comissão entre 0 e 1000, por exemplo 0 ou 1,5.";
+    errors.annualFeePercent = "Escreve uma comissão entre 0% e 1000%, por exemplo 0 ou 1,5.";
   }
 
   const annualInflationPercent =
     inputs.annualInflationPercent.trim() === "" ? 0 : parsePercent(inputs.annualInflationPercent);
   if (annualInflationPercent === null) {
-    errors.annualInflationPercent = "Escreve uma taxa entre 0 e 1000, ou deixa em branco para 0.";
+    errors.annualInflationPercent = "Escreve uma taxa entre 0% e 1000%, ou deixa em branco para 0.";
   }
 
   if (

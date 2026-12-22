@@ -103,7 +103,7 @@ export type ImportValidationResult =
  */
 export function validateImportedData(raw: unknown): ImportValidationResult {
   if (typeof raw !== "object" || raw === null) {
-    return { ok: false, error: "O ficheiro não tem o formato esperado (não é um objeto JSON válido)." };
+    return { ok: false, error: "Este ficheiro não é uma cópia do ContaComigo. Escolhe o ficheiro que descarregaste em Exportar dados." };
   }
   const candidate = raw as Record<string, unknown>;
 
@@ -114,13 +114,13 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
     return { ok: false, error: "Este ficheiro foi criado por uma versão diferente do ContaComigo e não pode ser importado." };
   }
   if (typeof candidate.exportedAt !== "string") {
-    return { ok: false, error: "O ficheiro não tem uma data de exportação válida." };
+    return { ok: false, error: "O ficheiro está danificado ou foi alterado. Escolhe outra cópia." };
   }
   if (candidate.profile !== null && !isValidProfile(candidate.profile)) {
-    return { ok: false, error: "Os dados do perfil no ficheiro não têm o formato esperado." };
+    return { ok: false, error: "O perfil que está no ficheiro está danificado. Escolhe outra cópia." };
   }
   if (typeof candidate.progress !== "object" || candidate.progress === null) {
-    return { ok: false, error: "Os dados de progresso no ficheiro não têm o formato esperado." };
+    return { ok: false, error: "O progresso que está no ficheiro está danificado. Escolhe outra cópia." };
   }
 
   // Campos da versão 2: obrigatórios e validados; na versão 1 ficam vazios.
@@ -128,10 +128,10 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
   let toolsUsed: string[] = [];
   if (fileVersion === EXPORT_VERSION) {
     if (!isValidUnlockedAchievementList(candidate.achievements)) {
-      return { ok: false, error: "Os dados de medalhas no ficheiro não têm o formato esperado." };
+      return { ok: false, error: "As medalhas que estão no ficheiro estão danificadas. Escolhe outra cópia." };
     }
     if (!isValidToolsUsedList(candidate.toolsUsed)) {
-      return { ok: false, error: "Os dados de simuladores utilizados no ficheiro não têm o formato esperado." };
+      return { ok: false, error: "Os simuladores que estão no ficheiro estão danificados. Escolhe outra cópia." };
     }
     achievements = candidate.achievements;
     toolsUsed = candidate.toolsUsed;
@@ -140,7 +140,7 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
   const progressEntries = Object.entries(candidate.progress as Record<string, unknown>);
   for (const [courseId, courseProgress] of progressEntries) {
     if (!isValidImportedCourseProgress(courseProgress, courseId)) {
-      return { ok: false, error: `Os dados de progresso do percurso "${courseId}" no ficheiro não têm o formato esperado.` };
+      return { ok: false, error: "O progresso de um dos percursos que está no ficheiro está danificado. Escolhe outra cópia." };
     }
   }
 

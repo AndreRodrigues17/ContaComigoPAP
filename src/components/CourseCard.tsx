@@ -5,57 +5,40 @@ import "../styles/Estilo-cartoes-cursos/CourseCard.css";
 
 type CourseCardProps = {
   course: Course;
+  /** h2 quando o degrau vem logo a seguir ao título da página. */
+  headingLevel?: "h2" | "h3";
 };
 
 /**
- * Cartão de um percurso de aprendizagem.
- * Recebe os dados por props e mostra o estado ("Em breve" / "Disponível").
- * Quando o percurso está disponível, o cartão liga à sua página.
+ * Degrau da escada de percursos: cada percurso tem a cor de uma moeda ou
+ * nota de euro e sobe um degrau com a idade (`data-tone`, de 1 a 5).
+ * Quando o percurso está disponível, o degrau inteiro liga à sua página;
+ * a etiqueta de estado só aparece quando ainda não está ("Em breve").
  */
-export function CourseCard({ course }: CourseCardProps) {
+export function CourseCard({ course, headingLevel = "h3" }: CourseCardProps) {
+  const Heading = headingLevel;
   const isComingSoon = course.status === "coming-soon";
   const slug = getCourseSlug(course.id);
   const href = `/percursos/${slug ?? course.id}`;
 
   return (
-    <article className="course-card" aria-labelledby={`course-${course.id}`}>
-      <div className="course-card__top">
-        <span className="course-card__order" aria-hidden="true">
-          {course.order}
-        </span>
-        <span
-          className={`badge ${
-            isComingSoon ? "badge--soon" : "badge--available"
-          }`}
-        >
-          {isComingSoon ? "Em breve" : "Disponível"}
-        </span>
-      </div>
-      <p className="course-card__level">{course.level}</p>
-      <h3 className="course-card__title" id={`course-${course.id}`}>
+    <article className="course-card" data-tone={course.order} aria-labelledby={`course-${course.id}`}>
+      <Heading className="course-card__title" id={`course-${course.id}`}>
         {course.title}
-      </h3>
+      </Heading>
+      <p className="course-card__level">{course.level}</p>
       <p className="course-card__description">{course.description}</p>
-      <div className="course-card__footer">
-        {isComingSoon ? (
-          <button
-            type="button"
-            className="btn btn--outline btn--sm course-card__button"
-            disabled
-            aria-label={`Percurso ${course.title} disponível em breve`}
-          >
-            Em breve
-          </button>
-        ) : (
-          <Link
-            to={href}
-            className="btn btn--outline btn--sm course-card__button"
-            aria-label={`Começar percurso ${course.title}`}
-          >
-            Começar
-          </Link>
-        )}
-      </div>
+      {isComingSoon ? (
+        <span className="course-card__action">Em breve</span>
+      ) : (
+        <Link
+          to={href}
+          className="course-card__action course-card__link"
+          aria-label={`Começar percurso ${course.title}`}
+        >
+          Começar
+        </Link>
+      )}
     </article>
   );
 }

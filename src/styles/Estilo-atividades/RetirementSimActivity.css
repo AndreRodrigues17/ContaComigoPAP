@@ -28,9 +28,7 @@
 }
 
 .retirement-sim-activity__facts dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
@@ -76,31 +74,25 @@
 }
 
 .retirement-sim-activity__totals dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 .retirement-sim-activity__totals dd {
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
   margin: 0;
   color: var(--color-primary);
 }
 
-[data-theme="dark"] .retirement-sim-activity__totals dd {
-  color: var(--color-primary-active);
-}
-
 .retirement-sim-activity__inflation-note {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   line-height: 1.6;
 }
 
 .retirement-sim-activity__note {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   font-style: italic;
 }

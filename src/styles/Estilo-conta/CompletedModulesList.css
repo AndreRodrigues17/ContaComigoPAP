@@ -9,14 +9,13 @@
 }
 
 .completed-modules__group-title {
-  font-size: 1rem;
+  font-size: var(--text-md);
   margin-bottom: 0.5rem;
 }
 
 .completed-modules__list {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
   padding-left: 1.25rem;
 }
 
@@ -25,5 +24,7 @@
 }
 
 .completed-modules__link {
+  display: inline-block;
+  padding-block: 0.5rem;
   font-weight: 600;
 }

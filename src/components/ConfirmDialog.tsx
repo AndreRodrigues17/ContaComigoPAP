@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "../styles/Estilo-elementos-interface/ConfirmDialog.css";
 
 type ConfirmDialogProps = {
@@ -14,6 +14,9 @@ type ConfirmDialogProps = {
   onConfirm: () => void;
   onCancel: () => void;
 };
+
+/** Tem de acompanhar `.confirm-dialog__backdrop--closing` no CSS. */
+const CLOSE_MS = 120;
 
 /**
  * Diálogo de confirmação genérico e acessível (Fase 8): usado por
@@ -38,6 +41,23 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const [closing, setClosing] = useState(false);
+
+  // Ao cancelar, o diálogo desvanece antes de sair. Quem prefere menos
+  // movimento vê-o fechar logo.
+  const requestCancel = useCallback((): void => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onCancel();
+      return;
+    }
+    setClosing(true);
+  }, [onCancel]);
+
+  useEffect(() => {
+    if (!closing) return;
+    const timer = window.setTimeout(onCancel, CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [closing, onCancel]);
 
   useEffect(() => {
     const triggerElement = document.activeElement as HTMLElement | null;
@@ -53,7 +73,7 @@ export function ConfirmDialog({
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onCancel();
+        requestCancel();
         return;
       }
       if (event.key !== "Tab") return;
@@ -77,10 +97,13 @@ export function ConfirmDialog({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onCancel]);
+  }, [requestCancel]);
 
   return (
-    <div className="confirm-dialog__backdrop" onMouseDown={onCancel}>
+    <div
+      className={`confirm-dialog__backdrop${closing ? " confirm-dialog__backdrop--closing" : ""}`}
+      onMouseDown={requestCancel}
+    >
       <div
         ref={dialogRef}
         className="confirm-dialog"
@@ -97,7 +120,7 @@ export function ConfirmDialog({
           {description}
         </p>
         <div className="confirm-dialog__actions">
-          <button type="button" ref={cancelButtonRef} className="btn btn--outline btn--sm" onClick={onCancel}>
+          <button type="button" ref={cancelButtonRef} className="btn btn--outline btn--sm" onClick={requestCancel}>
             {cancelLabel}
           </button>
           <button type="button" className="btn btn--primary btn--sm" onClick={onConfirm}>

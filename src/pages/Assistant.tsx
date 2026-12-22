@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { Button } from "../components/Button";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { PageTitle } from "../components/PageTitle";
 import { SectionTitle } from "../components/SectionTitle";
 import { AssistantNotice } from "../components/assistant/AssistantNotice";
 import { ChatInput } from "../components/assistant/ChatInput";
@@ -30,20 +31,21 @@ export function Assistant() {
 
   return (
     <section className="section assistente" aria-labelledby="assistente-title">
+      <PageTitle title="Assistente" />
       <div className="container assistente__container">
         <SectionTitle
           id="assistente-title"
           headingLevel="h1"
           eyebrow="Ajuda"
           title="Assistente ContaComigo"
-          description="Pergunta o que quiseres sobre o conteúdo da plataforma — as respostas vêm de uma base escrita para o projeto."
+          description="Faz uma pergunta sobre dinheiro ou sobre o site. As respostas foram escritas para o projeto."
         />
 
         <AssistantNotice />
 
         {storageUnavailable && (
           <p className="assistente__storage-warning" role="alert">
-            O armazenamento local está indisponível: a conversa funciona apenas em memória e não fica guardada.
+            Não conseguimos guardar dados neste navegador. Podes conversar à mesma, mas a conversa perde-se quando fechares a página.
           </p>
         )}
 

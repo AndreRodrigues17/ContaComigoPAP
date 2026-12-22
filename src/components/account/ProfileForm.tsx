@@ -38,7 +38,7 @@ export function ProfileForm({ profile, courses, onSave }: ProfileFormProps) {
     }
     setError(null);
     onSave({ name: name.trim(), preferredPathId: preferredPathId === "" ? null : preferredPathId });
-    setSavedMessage(profile === null ? "Perfil criado. Bem-vindo(a) ao ContaComigo!" : "Perfil atualizado.");
+    setSavedMessage(profile === null ? "Perfil criado. Já podes escolher um percurso." : "Perfil atualizado.");
   };
 
   const orderedCourses = [...courses].sort((a, b) => a.order - b.order);
@@ -47,8 +47,7 @@ export function ProfileForm({ profile, courses, onSave }: ProfileFormProps) {
     <form className="profile-form" onSubmit={handleSubmit} noValidate>
       {profile === null && (
         <p className="profile-form__invite">
-          Ainda não tens um perfil guardado neste navegador. Cria um para veres o teu progresso organizado num só
-          lugar.
+          Ainda não tens um perfil guardado neste navegador. Cria um para o site te tratar pelo nome e para o certificado sair com ele.
         </p>
       )}
 
@@ -102,7 +101,7 @@ export function ProfileForm({ profile, courses, onSave }: ProfileFormProps) {
 
       <div className="profile-form__actions">
         <button type="submit" className="btn btn--primary btn--sm">
-          Guardar
+          Guardar perfil
         </button>
         <p className="profile-form__status" aria-live="polite">
           {savedMessage}

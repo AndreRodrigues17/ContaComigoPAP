@@ -50,7 +50,7 @@
 .tax-calculator-activity__brackets {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .tax-calculator-activity__table th,
@@ -64,15 +64,13 @@
 
 .tax-calculator-activity__table th,
 .tax-calculator-activity__brackets th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .tax-calculator-activity__note {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   font-style: italic;
 }

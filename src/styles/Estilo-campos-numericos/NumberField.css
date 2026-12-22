@@ -6,7 +6,7 @@
 
 .number-field__label {
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .number-field__field {
@@ -20,7 +20,7 @@
   min-height: 3rem;
   padding: 0.625rem 3rem 0.625rem 1rem;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--text-md);
   color: var(--color-text);
   background-color: var(--color-surface);
   border: 2px solid var(--color-border-strong);
@@ -41,18 +41,18 @@
   position: absolute;
   right: 1rem;
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   pointer-events: none;
 }
 
 .number-field__help {
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 .number-field__error {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-error);
 }

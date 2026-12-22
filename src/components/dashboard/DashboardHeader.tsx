@@ -27,10 +27,10 @@ export function DashboardHeader({ profile }: DashboardHeaderProps) {
       </h1>
       <p className="dashboard-header__subtitle">
         {name !== "" ? (
-          <>Aqui está o teu resumo — cada passo que deste conta, e o próximo está a um clique.</>
+          <>Aqui vês o que já fizeste e o que podes fazer a seguir.</>
         ) : (
           <>
-            Este é o teu resumo. Para o personalizar,{" "}
+            Aqui vês o que já fizeste. Para apareceres com o teu nome,{" "}
             <Link to="/conta" className="dashboard-header__profile-link">
               cria o teu perfil na Conta
             </Link>

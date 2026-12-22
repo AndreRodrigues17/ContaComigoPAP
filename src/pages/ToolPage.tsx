@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
+import { PageTitle } from "../components/PageTitle";
 import { SectionTitle } from "../components/SectionTitle";
 import { NotFound } from "./NotFound";
 import { tools } from "../data/tools";
@@ -35,6 +36,7 @@ export function ToolPage() {
 
   return (
     <section className="section tool-page" aria-labelledby="tool-page-title">
+      <PageTitle title={tool.title} />
       <div className="container">
         <Link to="/ferramentas" className="tool-page__back">
           ← Voltar às ferramentas

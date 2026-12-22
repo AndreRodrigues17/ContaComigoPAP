@@ -83,7 +83,7 @@ export function CompoundInterestActivity({ config, completed, onComplete }: Comp
         </div>
         {monthlyContributionCents > 0 && (
           <div>
-            <dt>Entrada mensal</dt>
+            <dt>Reforço mensal</dt>
             <dd>{formatCents(monthlyContributionCents)}</dd>
           </div>
         )}
@@ -126,7 +126,7 @@ export function CompoundInterestActivity({ config, completed, onComplete }: Comp
             <p className="compound-interest-activity__formula-title">A diferença:</p>
             <p className="compound-interest-activity__formula-text">
               No juro simples, os juros incidem sempre sobre o capital inicial. No juro composto, os juros de cada
-              ano passam a fazer parte do capital do ano seguinte — por isso rendem mais, com o tempo a favor.
+              ano passam a fazer parte do capital do ano seguinte. Por isso rendem cada vez mais.
             </p>
             {yearsToDouble !== null && (
               <p className="compound-interest-activity__formula-text">
@@ -137,7 +137,7 @@ export function CompoundInterestActivity({ config, completed, onComplete }: Comp
           </div>
 
           <LineChart
-            title={`Juro simples vs. juro composto ao longo de ${config.years} anos`}
+            title={`Juro simples e juro composto ao longo de ${config.years} anos`}
             xLabels={xLabels}
             series={[
               {
@@ -187,7 +187,7 @@ export function CompoundInterestActivity({ config, completed, onComplete }: Comp
           </table>
 
           <p className="compound-interest-activity__total">
-            No fim do prazo: {formatCents(simple.finalTotalCents)} com juro simples vs.{" "}
+            No fim do prazo: {formatCents(simple.finalTotalCents)} com juro simples e{" "}
             <strong>{formatCents(compound.finalTotalCents)}</strong> com juro composto.
           </p>
 

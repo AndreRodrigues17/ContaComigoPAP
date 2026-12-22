@@ -95,7 +95,7 @@ export function GoalsPlanActivity({ config, completed, onComplete }: GoalsPlanAc
                 >
                   {isCorrectGoal
                     ? "Certo!"
-                    : `Ainda não é isso — precisas de ${formatCents(expectedByGoal[goal.id])} por mês.`}
+                    : `Ainda não é isso. Precisas de ${formatCents(expectedByGoal[goal.id])} por mês.`}
                 </p>
               )}
             </li>

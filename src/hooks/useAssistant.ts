@@ -38,11 +38,11 @@ const TYPING_DELAY_MS = 500;
 
 /** Mensagem fixa para pedidos de aconselhamento — nunca recomendações. */
 const ADVICE_ANSWER =
-  "Não dou conselhos sobre o que fazer com o teu dinheiro — essa decisão é tua e depende da tua situação. O que sei fazer é explicar conceitos: nos percursos e simuladores encontras risco, juros, orçamento e diversificação explicados passo a passo.";
+  "Não dou conselhos sobre o que fazer com o teu dinheiro. Essa decisão é tua e depende da tua situação. Posso explicar-te o que são o risco, os juros, o orçamento ou a diversificação, para decidires com mais informação.";
 
 /** Mensagem honesta quando nenhuma entrada da base corresponde à pergunta. */
 const NO_ANSWER_ANSWER =
-  "Não tenho resposta para isso. As minhas respostas vêm de uma base escrita sobre o conteúdo do ContaComigo — tenta reformular a pergunta ou escolhe uma das sugestões abaixo.";
+  "Não tenho resposta para isso. Tenta perguntar de outra maneira ou escolhe uma das sugestões.";
 
 /** Confirma, de forma defensiva, que os dados lidos são uma conversa válida. */
 function isValidChatMessages(value: unknown): value is ChatMessage[] {

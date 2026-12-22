@@ -53,7 +53,7 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
         {value.length}/{ASSISTANT_MAX_INPUT_LENGTH}
       </span>
       <button className="conversa__enviar" type="submit" disabled={!canSend}>
-        Enviar
+        Perguntar
       </button>
     </form>
   );

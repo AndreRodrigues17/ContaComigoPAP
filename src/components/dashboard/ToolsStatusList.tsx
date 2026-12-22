@@ -28,7 +28,7 @@ export function ToolsStatusList({ tools, toolsStatus }: ToolsStatusListProps) {
               {used ? "Já utilizado" : "Por experimentar"}
             </span>
             <span className="tools-status__title">{tool.title}</span>
-            <Link to={`/ferramentas/${tool.id}`} className="tools-status__link">
+            <Link to={`/ferramentas/${tool.id}`} className="row-link tools-status__link">
               Abrir<span className="visually-hidden"> o simulador {tool.title}</span>
             </Link>
           </li>

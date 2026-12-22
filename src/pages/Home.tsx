@@ -17,36 +17,34 @@ const STEPS = [
     number: "1",
     title: "Escolhe o teu percurso",
     description:
-      "Há um percurso para cada idade: do 1.º Ciclo até aos adultos. Começa no nível certo para ti.",
+      "Há um para cada ano, do 3.º ao 12.º, e um para adultos.",
   },
   {
     number: "2",
     title: "Aprende ao teu ritmo",
     description:
-      "Lições curtas e claras sobre poupança, orçamento, juros e muito mais.",
+      "Faz aulas curtas sobre poupança, orçamento, juros, crédito e impostos.",
   },
   {
     number: "3",
-    title: "Pratica com ferramentas",
+    title: "Faz contas nos simuladores",
     description:
-      "Usa calculadoras e simuladores para aplicar o que aprendeste à tua vida real.",
+      "Muda os valores e vê o que acontece ao resultado.",
   },
   {
     number: "4",
-    title: "Acompanha o progresso",
+    title: "Acompanha o teu progresso",
     description:
-      "Vê a tua evolução e ganha confiança para decidir melhor sobre dinheiro.",
+      "Vê as aulas que já fizeste e as medalhas que ganhaste.",
   },
 ];
 
 /**
- * Homepage do ContaComigo: hero, como funciona, pré-visualização
- * de percursos e ferramentas, e chamada final à ação.
+ * Homepage do ContaComigo: hero, escada dos percursos, como funciona,
+ * pré-visualização das ferramentas e chamada final à ação.
  */
 export function Home() {
-  const previewCourses = [...pathGroups]
-    .sort((a, b) => a.order - b.order)
-    .slice(0, 3);
+  const orderedCourses = [...pathGroups].sort((a, b) => a.order - b.order);
   const previewTools = tools.slice(0, 4);
 
   const { profile } = useProfile();
@@ -72,16 +70,16 @@ export function Home() {
               <span className="hero__highlight">conta comigo.</span>
             </h1>
             <p className="hero__subtitle">
-              O ContaComigo é uma plataforma educativa que te ensina, passo a
-              passo, a poupar, planear e tomar decisões financeiras
-              inteligentes — em qualquer idade.
+              Aulas curtas e simuladores para aprenderes a poupar, a fazer um
+              orçamento e a perceber juros, crédito e impostos. Grátis e sem
+              registo.
             </p>
             <div className="hero__actions">
               <Button to="/percursos" size="lg">
                 Escolher percurso
               </Button>
               <Button to="/ferramentas" variant="outline" size="lg">
-                Explorar ferramentas
+                Ver ferramentas
               </Button>
             </div>
             {continueHref !== null && targetCourse !== undefined && targetModule !== undefined && (
@@ -91,7 +89,7 @@ export function Home() {
                 </Link>
                 {" · "}
                 <Link to="/dashboard" className="hero__continue-link hero__continue-link--secondary">
-                  Ver o teu dashboard
+                  Ver o meu progresso
                 </Link>
               </p>
             )}
@@ -101,19 +99,20 @@ export function Home() {
               </Link>
             </p>
           </div>
-          <div className="hero__visual" aria-hidden="true">
-            <div className="hero__card hero__card--main">
-              <span className="hero__card-label">Poupança do mês</span>
-              <span className="hero__card-value">125,00 €</span>
-              <span className="hero__card-bar">
-                <span className="hero__card-fill" />
+          {/* Folha de contas: exemplo decorativo. */}
+          <div className="hero__sheet" aria-hidden="true">
+            <div className="hero__sheet-row hero__sheet-row--main">
+              <span>Poupança do mês</span>
+              <span className="hero__sheet-value">125,00 €</span>
+              <span className="hero__sheet-bar">
+                <span className="hero__sheet-fill" />
               </span>
             </div>
-            <div className="hero__card hero__card--small hero__card--a">
+            <div className="hero__sheet-row">
               <span className="hero__dot hero__dot--success" />
               <span>Orçamento em dia</span>
             </div>
-            <div className="hero__card hero__card--small hero__card--b">
+            <div className="hero__sheet-row">
               <span className="hero__dot hero__dot--accent" />
               <span>Objetivo: bicicleta</span>
             </div>
@@ -121,16 +120,36 @@ export function Home() {
         </div>
       </section>
 
-      {/* ---------- Como funciona ---------- */}
-      <section className="section" aria-labelledby="como-funciona-title">
+      {/* ---------- Percursos: a escada ---------- */}
+      <section className="section home-paths" aria-labelledby="percursos-title">
         <div className="container">
-          <div id="como-funciona-title">
-            <SectionTitle
-              eyebrow="Como funciona"
-              title="Aprender sobre dinheiro é simples"
-              description="Segue estes quatro passos e constrói, aos poucos, uma relação saudável com o dinheiro."
-            />
+          <SectionTitle
+            id="percursos-title"
+            eyebrow="Percursos"
+            title="Do 3.º ano aos adultos"
+            description="Começa no teu ano. Se quiseres rever alguma coisa, espreita os anteriores."
+          />
+          <div className="path-stairs">
+            {orderedCourses.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
           </div>
+          <div className="section__cta">
+            <Button to="/percursos" variant="outline">
+              Ver todos os percursos
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Como funciona ---------- */}
+      <section className="section section--alt" aria-labelledby="como-funciona-title">
+        <div className="container">
+          <SectionTitle
+            id="como-funciona-title"
+            title="Como funciona"
+            description="Quatro passos, ao teu ritmo."
+          />
           <ol className="steps">
             {STEPS.map((step) => (
               <li key={step.number} className="steps__item">
@@ -145,74 +164,47 @@ export function Home() {
         </div>
       </section>
 
-      {/* ---------- Percursos (pré-visualização) ---------- */}
-      <section
-        className="section section--alt"
-        aria-labelledby="percursos-title"
-      >
-        <div className="container">
-          <div id="percursos-title">
-            <SectionTitle
-              eyebrow="Percursos"
-              title="Um caminho para cada idade"
-              description="Do mealheiro do 1.º Ciclo ao orçamento dos adultos: escolhe o percurso feito para a tua fase da vida."
-            />
-          </div>
-          <div className="cards-grid cards-grid--3">
-            {previewCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-          <div className="section__cta">
-            <Button to="/percursos" variant="outline">
-              Ver todos os percursos
-            </Button>
-          </div>
-        </div>
-      </section>
-
       {/* ---------- Ferramentas (pré-visualização) ---------- */}
-      <section
-        className="section"
-        aria-labelledby="ferramentas-title"
-      >
-        <div className="container">
-          <SectionTitle
-            id="ferramentas-title"
-            eyebrow="Ferramentas"
-            title="Aprende na prática"
-            description="Calculadoras e simuladores simples para experimentares conceitos reais com os teus próprios números."
-          />
-          <div className="cards-grid cards-grid--4">
-            {previewTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
-            ))}
-          </div>
-          <div className="section__cta">
+      <section className="section" aria-labelledby="ferramentas-title">
+        <div className="container split">
+          <div>
+            <SectionTitle
+              id="ferramentas-title"
+              eyebrow="Ferramentas"
+              title="Faz as contas com os teus números"
+              description="Há sete simuladores: poupança, juros, inflação, orçamento, crédito e investimento."
+            />
             <Button to="/ferramentas" variant="outline">
               Ver todas as ferramentas
             </Button>
+          </div>
+          <div className="ledger">
+            {previewTools.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
           </div>
         </div>
       </section>
 
       {/* ---------- Chamada final ---------- */}
-      <section className="section" aria-labelledby="cta-title">
+      <section className="cta" aria-labelledby="cta-title">
         <div className="container">
-          <div className="cta">
-            <h2 className="cta__title" id="cta-title">
-              Começa hoje a tua jornada financeira
-            </h2>
-            <p className="cta__text">
-              Escolhe o teu percurso e descobre como pequenas decisões diárias
-              podem transformar o teu futuro.
-            </p>
+          <div className="cta__inner">
+            <div>
+              <h2 className="cta__title" id="cta-title">
+                Por onde queres começar?
+              </h2>
+              <p className="cta__text">
+                Escolhe o teu ano e faz a primeira aula. Não precisas de criar
+                conta.
+              </p>
+            </div>
             <div className="cta__actions">
               <Button to="/percursos" size="lg">
                 Escolher percurso
               </Button>
               <Button to="/sobre" variant="ghost" size="lg">
-                Saber mais
+                Conhecer o projeto
               </Button>
             </div>
           </div>

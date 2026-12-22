@@ -1,5 +1,5 @@
 .budget-planner-activity__total {
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
   margin-bottom: 1.25rem;
 }
 
@@ -29,7 +29,7 @@
 .budget-planner-activity__limit {
   font-weight: 500;
   color: var(--color-text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
 }
 
 .budget-planner-activity__value--over {
@@ -43,7 +43,7 @@
 
 .budget-planner-activity__warning {
   margin-top: 0.625rem;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-error);
 }

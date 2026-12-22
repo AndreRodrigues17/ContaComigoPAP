@@ -77,7 +77,7 @@ export function BarChart({ title, bars, colorVar = "--color-primary" }: BarChart
           este wrapper em vez de diretamente na tabela. */}
       <div className="visually-hidden">
         <table>
-          <caption>{title} — dados equivalentes ao gráfico</caption>
+          <caption>{title}: os mesmos dados em tabela</caption>
           <thead>
             <tr>
               <th scope="col">Categoria</th>

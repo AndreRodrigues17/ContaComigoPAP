@@ -60,7 +60,7 @@ export function CompoundInterestSimulator() {
           />
           <EuroInput
             id="juros-compostos-entrada-mensal"
-            label="Entrada mensal (opcional)"
+            label="Reforço mensal (opcional)"
             value={inputs.monthlyContribution}
             onChange={(value) => setInputs((current) => ({ ...current, monthlyContribution: value }))}
             errorMessage={!outcome.ok ? outcome.errors.monthlyContribution : undefined}
@@ -99,7 +99,7 @@ export function CompoundInterestSimulator() {
               title="Resultado"
               items={[
                 { id: "final", label: "Valor final", value: formatCents(outcome.result.finalTotalCents), emphasis: true },
-                { id: "investido", label: "Total investido", value: formatCents(outcome.result.totalContributedCents) },
+                { id: "investido", label: "Total que puseste", value: formatCents(outcome.result.totalContributedCents) },
                 { id: "juros", label: "Juros ganhos", value: formatCents(outcome.result.totalInterestCents) },
               ]}
             />
@@ -123,10 +123,10 @@ export function CompoundInterestSimulator() {
             {/* Resumo acumulado no formato "Ano | Dinheiro colocado | Juros
                 ganhos | Total" (só juro composto). */}
             <DataTable
-              caption="Dinheiro colocado, juros ganhos e total, ano a ano com juro composto"
+              caption="Total que puseste, juros ganhos e total, ano a ano com juro composto"
               columns={[
                 { id: "ano", header: "Ano" },
-                { id: "colocado", header: "Dinheiro colocado" },
+                { id: "colocado", header: "Total que puseste" },
                 { id: "ganhos", header: "Juros ganhos" },
                 { id: "total", header: "Total" },
               ]}
@@ -141,7 +141,7 @@ export function CompoundInterestSimulator() {
               caption="Evolução ano a ano com juro composto"
               columns={[
                 { id: "ano", header: "Ano" },
-                { id: "entradas", header: "Entradas no ano" },
+                { id: "entradas", header: "Reforços no ano" },
                 { id: "juros", header: "Juro no ano" },
                 { id: "total", header: "Total acumulado" },
               ]}
@@ -155,7 +155,7 @@ export function CompoundInterestSimulator() {
           </>
         ) : (
           <p className="tool-empty-state" role="status">
-            Preenche os valores à esquerda para veres o resultado.
+            Preenche os valores para veres o resultado.
           </p>
         )
       }
@@ -167,7 +167,7 @@ export function CompoundInterestSimulator() {
               ? `Neste exemplo, a ${formatPercent(outcome.result.ratePercent)} ao ano, ${formatCents(
                   outcome.result.capitalCents,
                 )} tornam-se ${formatCents(outcome.result.finalTotalCents)} ao fim de ${outcome.result.years} anos.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

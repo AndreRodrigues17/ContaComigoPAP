@@ -68,7 +68,7 @@ export function TaxCalculatorActivity({ config, completed, onComplete }: TaxCalc
     <div className="tax-calculator-activity">
       <section className="tax-calculator-activity__part" aria-labelledby="iva-title">
         <h4 id="iva-title" className="tax-calculator-activity__part-title">
-          Parte 1 — Calcular o IVA
+          Parte 1: calcular o IVA
         </h4>
         <p className="tax-calculator-activity__scenario">
           {config.vat.productLabel}: preço sem IVA {formatCents(config.vat.priceWithoutVatCents)}, taxa de IVA{" "}
@@ -125,7 +125,7 @@ export function TaxCalculatorActivity({ config, completed, onComplete }: TaxCalc
 
       <section className="tax-calculator-activity__part" aria-labelledby="irs-title">
         <h4 id="irs-title" className="tax-calculator-activity__part-title">
-          Parte 2 — Calcular o IRS por escalões
+          Parte 2: calcular o IRS por escalões
         </h4>
         <p className="tax-calculator-activity__scenario">
           {config.irs.incomeLabel}: rendimento anual {formatCents(config.irs.incomeCents)}.

@@ -9,8 +9,8 @@ import type { Tool } from "../types";
 export const tools: Tool[] = [
   {
     id: "poupanca",
-    title: "Calculadora de poupança",
-    description: "Descobre quanto poupar por mês ou quanto tempo demoras a atingir o teu objetivo.",
+    title: "Poupança",
+    description: "Calcula quanto tens de poupar por mês ou quanto tempo demoras a chegar ao teu objetivo.",
     status: "available",
     recommendedLevel: "A partir do 2.º Ciclo",
   },
@@ -24,14 +24,14 @@ export const tools: Tool[] = [
   {
     id: "juros-compostos",
     title: "Juros compostos",
-    description: "Vê o poder dos juros compostos ao longo do tempo, com entradas mensais e capitalização anual ou mensal.",
+    description: "Vê como os juros de um ano passam a render no ano seguinte, com ou sem reforços mensais.",
     status: "available",
     recommendedLevel: "A partir do Ensino Secundário",
   },
   {
     id: "inflacao",
     title: "Inflação",
-    description: "Compreende como a inflação reduz o poder de compra do dinheiro ao longo dos anos.",
+    description: "Vê como a inflação reduz o poder de compra do dinheiro ao longo dos anos.",
     status: "available",
     recommendedLevel: "A partir do 3.º Ciclo",
   },
@@ -54,7 +54,7 @@ export const tools: Tool[] = [
   {
     id: "investimento",
     title: "Investimento",
-    description: "Explora o efeito do tempo, das comissões e da inflação num investimento hipotético.",
+    description: "Vê o efeito do tempo, das comissões e da inflação num investimento inventado.",
     status: "available",
     recommendedLevel: "Adultos",
     relatedPathIds: ["adultos"],

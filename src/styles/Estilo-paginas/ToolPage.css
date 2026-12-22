@@ -1,9 +1,17 @@
 .tool-page__back {
-  display: inline-block;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-.tool-page .section-title {
-  margin-bottom: 2rem;
+.tool-page__back:hover {
+  text-decoration: underline;
+}
+
+.tool-page.section {
+  padding-top: 1.5rem;
 }

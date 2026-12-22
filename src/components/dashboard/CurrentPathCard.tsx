@@ -5,6 +5,7 @@ import { getCourseSlug } from "../../data/routeSlugs";
 import { useProgress } from "../../hooks/useProgress";
 import { ProgressBar } from "../ProgressBar";
 import { Button } from "../Button";
+import { getPathTone } from "../../utils/pathTone";
 import "../../styles/Estilo-dashboard/CurrentPathCard.css";
 
 type CurrentPathCardProps = {
@@ -41,10 +42,9 @@ export function CurrentPathCard({ course, summary }: CurrentPathCardProps) {
   const ctaLabel = isActiveCompleted || summary.status !== "completed" ? "Continuar onde ficaste" : "Rever o percurso";
 
   return (
-    <article className={`current-path current-path--${summary.status}`} aria-labelledby="current-path-title">
+    <article className={`current-path current-path--${summary.status}`} data-tone={getPathTone(course.id)} aria-labelledby="current-path-title">
       <div className="current-path__top">
         <div>
-          <p className="current-path__eyebrow">Percurso atual</p>
           <h3 className="current-path__title" id="current-path-title">
             {course.title}
           </h3>

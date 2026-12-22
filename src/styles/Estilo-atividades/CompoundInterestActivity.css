@@ -19,9 +19,7 @@
 }
 
 .compound-interest-activity__facts dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
@@ -82,7 +80,7 @@
 .compound-interest-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .compound-interest-activity__table th,
@@ -93,11 +91,9 @@
 }
 
 .compound-interest-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .compound-interest-activity__total {

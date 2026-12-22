@@ -50,7 +50,7 @@ export function SavingsSimulator() {
                   checked={inputs.mode === "por-prazo"}
                   onChange={() => handleModeChange("por-prazo")}
                 />
-                Tenho um prazo, quero saber quanto poupar por mês
+                Sei o prazo, quero saber quanto poupar por mês
               </label>
               <label className="tool-mode-switch__option">
                 <input
@@ -59,7 +59,7 @@ export function SavingsSimulator() {
                   checked={inputs.mode === "por-mes"}
                   onChange={() => handleModeChange("por-mes")}
                 />
-                Tenho uma entrada mensal, quero saber quanto tempo demora
+                Sei quanto poupo por mês, quero saber quanto tempo demora
               </label>
             </div>
           </fieldset>
@@ -84,7 +84,7 @@ export function SavingsSimulator() {
           {inputs.mode === "por-mes" ? (
             <EuroInput
               id="poupanca-entrada-mensal"
-              label="Entrada mensal"
+              label="Reforço mensal"
               value={inputs.monthlyContribution}
               onChange={(value) => setInputs((current) => ({ ...current, monthlyContribution: value }))}
               errorMessage={!outcome.ok ? outcome.errors.monthlyContribution : undefined}
@@ -151,19 +151,19 @@ export function SavingsSimulator() {
           </>
         ) : (
           <p className="tool-empty-state" role="status">
-            Preenche os valores à esquerda para veres o resultado.
+            Preenche os valores para veres o resultado.
           </p>
         )
       }
       formulaSection={
         <FormulaBox
-          formula="Meses necessários = (Objetivo − Já poupado) ÷ Entrada mensal"
+          formula="Meses necessários = (Objetivo − Já poupado) ÷ Reforço mensal"
           example={
             outcome.ok
               ? `Neste exemplo: (${formatCents(outcome.result.goalCents)} − ${formatCents(
                   outcome.result.alreadySavedCents,
                 )}) ÷ ${formatCents(outcome.result.monthlyContributionCents)} ≈ ${outcome.result.months} meses.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

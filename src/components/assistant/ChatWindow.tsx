@@ -23,7 +23,7 @@ type ChatWindowProps = {
 const WELCOME: ChatMessage = {
   id: "assistente-boas-vindas",
   role: "assistant",
-  text: "Olá! Sou o assistente do ContaComigo. Pergunta-me sobre poupança, orçamento, juros, crédito ou como usar a plataforma.",
+  text: "Olá! Sou o assistente do ContaComigo. Pergunta-me sobre poupança, orçamento, juros, crédito ou sobre como usar o site.",
   createdAt: "",
 };
 
@@ -38,6 +38,8 @@ export function ChatWindow({ messages, isTyping, onPickSuggestion, initialSugges
     const el = scrollRef.current;
     if (!el) return;
     el.scrollTop = el.scrollHeight;
+    // Sem conversa não há nada para mostrar em baixo: a página abre no título.
+    if (messages.length === 0 && !isTyping) return;
     el.closest(".assistente__card")?.scrollIntoView({ block: "end", behavior: "auto" });
   }, [messages, isTyping]);
 
