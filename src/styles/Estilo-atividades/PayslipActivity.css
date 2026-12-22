@@ -48,7 +48,7 @@
 .payslip-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .payslip-activity__table th,
@@ -59,20 +59,14 @@
 }
 
 .payslip-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .payslip-activity__total-row td {
   font-weight: 700;
   color: var(--color-primary);
-}
-
-[data-theme="dark"] .payslip-activity__total-row td {
-  color: var(--color-primary-active);
 }
 
 @media (max-width: 30rem) {

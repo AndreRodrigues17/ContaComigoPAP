@@ -66,7 +66,7 @@ export function calculateInflationTool(
 
     const annualInflationPercent = parsePercent(inputs.annualInflationPercent);
     if (annualInflationPercent === null) {
-      errors.annualInflationPercent = "Escreve uma taxa entre 0 e 1000, por exemplo 3 ou 3,5.";
+      errors.annualInflationPercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 3 ou 3,5.";
     }
 
     const years = parsePositiveInteger(inputs.years, MAX_YEARS);

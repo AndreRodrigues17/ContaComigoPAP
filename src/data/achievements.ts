@@ -50,7 +50,7 @@ function buildAchievementDefinitions(): AchievementDefinition[] {
     {
       id: "perfil-criado",
       title: "Perfil criado",
-      description: "Criaste o teu perfil local no ContaComigo.",
+      description: "Criaste o teu perfil no ContaComigo.",
       condition: "Cria o teu perfil na página Conta.",
       category: "first-steps",
       icon: "user",
@@ -116,7 +116,7 @@ function buildAchievementDefinitions(): AchievementDefinition[] {
     {
       id: "cinco-modulos",
       title: "5 aulas concluídas",
-      description: "Já concluíste 5 aulas — o ritmo está a pegar.",
+      description: "Já concluíste 5 aulas.",
       condition: "Conclui 5 aulas (em qualquer percurso).",
       category: "learning",
       icon: "book",
@@ -125,7 +125,7 @@ function buildAchievementDefinitions(): AchievementDefinition[] {
     {
       id: "quinze-modulos",
       title: "15 aulas concluídas",
-      description: "Grande caminhada: já concluíste 15 aulas.",
+      description: "Já concluíste 15 aulas.",
       condition: "Conclui 15 aulas (em qualquer percurso).",
       category: "learning",
       icon: "star",

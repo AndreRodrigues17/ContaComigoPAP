@@ -1,111 +1,144 @@
 /**
- * Sistema de temas do ContaComigo (Fase 1).
- * Todas as cores da plataforma vêm destas variáveis.
+ * Sistema visual do ContaComigo: "a folha de contas".
+ * Todas as cores, tamanhos e tempos da plataforma vêm destas variáveis.
  * O tema ativo é controlado por <html data-theme="light|dark">.
  */
 
 :root {
-  /* ---------- Tema claro (por omissão) ---------- */
-  --color-bg: #f6f9ff;
-  --color-bg-soft: #eef4ff;
-  --color-surface: #ffffff;
-  --color-surface-2: #eef2f7;
-  --color-surface-3: #e3eaf5;
+  color-scheme: light;
 
-  --color-text: #12233f;
-  --color-text-muted: #4c5f7d;
+  /* ---------- Tema claro (por omissão) ---------- */
+  --color-bg: #ffffff;
+  --color-bg-soft: #f1f4f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f4f9;
+  --color-surface-3: #dfe5ee;
+
+  --color-text: #14213d;
+  --color-text-muted: #4a5872;
   --color-text-on-primary: #ffffff;
 
   --color-primary: #1d4ed8;
-  --color-primary-hover: #1a45bd;
-  --color-primary-active: #173da6;
-  --color-primary-soft: #dbe7ff;
-  --color-primary-border: #b9cdf7;
+  --color-primary-hover: #183fae;
+  --color-primary-active: #14358f;
+  --color-primary-soft: #e6edfd;
+  --color-primary-border: #b3c6f5;
 
-  --color-secondary: #0e7490;
-  --color-secondary-soft: #d7f0f8;
+  --color-secondary: #0b6178;
+  --color-secondary-soft: #dcf0f5;
 
-  --color-accent: #f59e0b;
-  --color-accent-soft: #fef3d8;
+  --color-accent: #b45309;
+  --color-accent-soft: #fdf1d3;
 
-  --color-success: #15803d;
-  --color-success-soft: #dcf3e4;
+  --color-success: #17663a;
+  --color-success-soft: #e3f3e9;
 
-  --color-border: #d5deeb;
-  --color-border-strong: #b7c4d8;
-
-  --shadow-sm: 0 1px 2px rgb(18 35 63 / 0.08);
-  --shadow-md: 0 4px 14px rgb(18 35 63 / 0.1);
-  --shadow-lg: 0 12px 32px rgb(18 35 63 / 0.14);
+  --color-border: #d3dae6;
+  --color-border-strong: #7a879e;
 
   --color-focus-ring: #1d4ed8;
   --color-header-bg: #ffffff;
 
-  /* Cores de estado adicionais (Fase 2: perguntas e atividades). */
-  --color-error: #b42318;
-  --color-error-soft: #fbe4e1;
-  --color-error-border: #e2a49c;
-  --color-warning: #92600a;
-  --color-warning-soft: #fef3d8;
-  --color-warning-border: #f0c877;
+  --color-error: #a8261b;
+  --color-error-soft: #fbe9e7;
+  --color-error-border: #c4574c;
+  --color-warning: #7a4e05;
+  --color-warning-soft: #fdf1d3;
+  --color-warning-border: #d9a640;
 
-  /* ---------- Medidas e tipografia ---------- */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  /* Sombra: só para o que flutua por cima da página (menus, janelas, avisos). */
+  --shadow-md: 0 4px 14px rgb(20 33 61 / 0.16);
+  --shadow-lg: 0 12px 32px rgb(20 33 61 / 0.2);
+
+  /* ---------- Cores dos percursos: o dinheiro que sobe com a idade ----------
+     Iguais nos dois temas. Cada fundo tem a sua cor de texto legível. */
+  --tone-ink: #14213d;
+  --tone-1: #f0c23c; /* 1.º Ciclo: moeda dourada */
+  --tone-2: #c0392f; /* 2.º Ciclo: nota de 10 € */
+  --tone-3: #6fb1de; /* 3.º Ciclo: nota de 20 € */
+  --tone-4: #ee8a34; /* Secundário: nota de 50 € */
+  --tone-5: #2b7a4b; /* Adultos: nota de 100 € */
+
+  /* Outras moedas e notas, usadas nas atividades de contar dinheiro. */
+  --money-copper: #d9925f;
+  --money-silver: #dde2ea;
+  --money-note-5: #c3cad3;
+  --money-note-200: #f3dc6b;
+
+  /* ---------- Tipografia ---------- */
+  --font-family: "Atkinson Hyperlegible Next Variable", system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.75rem;
+
+  /* ---------- Medidas ---------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
   --radius-full: 999px;
-
-  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
 
   --container-max: 72rem;
   --container-padding: 1.25rem;
+  --measure: 65ch;
 
-  --transition-theme: background-color 0.3s ease, color 0.3s ease,
-    border-color 0.3s ease, box-shadow 0.3s ease;
+  /* ---------- Movimento ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 220ms;
+  --transition-theme: background-color var(--dur-fast) linear,
+    color var(--dur-fast) linear, border-color var(--dur-fast) linear;
 }
 
 /* ---------- Tema escuro: paleta própria, não uma inversão ---------- */
 [data-theme="dark"] {
-  --color-bg: #0a1122;
-  --color-bg-soft: #0e1730;
-  --color-surface: #131e3a;
-  --color-surface-2: #1a2749;
-  --color-surface-3: #243459;
+  color-scheme: dark;
 
-  --color-text: #eef3fc;
-  --color-text-muted: #aebcd4;
-  --color-text-on-primary: #ffffff;
+  --color-bg: #0f1729;
+  --color-bg-soft: #18233b;
+  --color-surface: #0f1729;
+  --color-surface-2: #18233b;
+  --color-surface-3: #2a3856;
 
-  --color-primary: #5b93ff;
-  --color-primary-hover: #749ff5;
-  --color-primary-active: #8fb0f7;
-  --color-primary-soft: #1c2c55;
-  --color-primary-border: #37528f;
+  --color-text: #edf1f8;
+  --color-text-muted: #a9b5cb;
+  --color-text-on-primary: #0f1729;
 
-  --color-secondary: #38b6d3;
+  --color-primary: #8fb2ff;
+  --color-primary-hover: #abc5ff;
+  --color-primary-active: #c5d7ff;
+  --color-primary-soft: #1e2e52;
+  --color-primary-border: #42598f;
+
+  --color-secondary: #7fd0e4;
   --color-secondary-soft: #12384a;
 
   --color-accent: #f5b83d;
-  --color-accent-soft: #3d2f12;
+  --color-accent-soft: #3a2d10;
 
-  --color-success: #4ade80;
-  --color-success-soft: #123f27;
+  --color-success: #7fd9a2;
+  --color-success-soft: #143524;
 
-  --color-border: #26355c;
-  --color-border-strong: #3b4d7d;
+  --color-border: #2d3b59;
+  --color-border-strong: #7483a3;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --color-focus-ring: #8fb2ff;
+  --color-header-bg: #0f1729;
+
+  --color-error: #ff9f94;
+  --color-error-soft: #3d1a17;
+  --color-error-border: #b55248;
+  --color-warning: #f3c462;
+  --color-warning-soft: #3a2d10;
+  --color-warning-border: #80632a;
+
   --shadow-md: 0 4px 14px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
-
-  --color-focus-ring: #8fb0f7;
-  --color-header-bg: #0e1730;
-
-  --color-error: #f2867a;
-  --color-error-soft: #3a1815;
-  --color-error-border: #6b2c25;
-  --color-warning: #f5b83d;
-  --color-warning-soft: #3d2f12;
-  --color-warning-border: #6b5322;
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
 }

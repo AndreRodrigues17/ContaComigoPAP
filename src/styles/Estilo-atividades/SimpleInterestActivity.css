@@ -1,5 +1,5 @@
 .simple-interest-activity__scenario {
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
   margin-bottom: 1.25rem;
 }
 
@@ -18,15 +18,15 @@
 }
 
 .simple-interest-activity__facts dt {
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   font-weight: 600;
 }
 
 .simple-interest-activity__facts dd {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 800;
+  font-size: var(--text-lg);
+  font-weight: 700;
 }
 
 .simple-interest-activity__guess {
@@ -73,13 +73,13 @@
 }
 
 .simple-interest-activity__formula-text {
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .simple-interest-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .simple-interest-activity__table th,
@@ -90,15 +90,13 @@
 }
 
 .simple-interest-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .simple-interest-activity__total {
-  font-size: 1rem;
+  font-size: var(--text-md);
 }
 
 @media (max-width: 30rem) {

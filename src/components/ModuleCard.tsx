@@ -28,36 +28,33 @@ const STATUS_BUTTON_LABEL: Record<ModuleStatus, string> = {
 };
 
 /**
- * Cartão de um módulo do percurso, com número, título, descrição e estado.
+ * Linha de uma aula do percurso, com número, título, descrição e estado.
+ * Vive dentro de uma lista `.ledger`; a linha inteira liga à aula.
  * O estado não usa só a cor: o texto do badge também comunica a diferença.
  */
 export function ModuleCard({ module, status, to }: ModuleCardProps) {
   return (
-    <article className="module-card" aria-labelledby={`module-${module.id}`}>
-      <div className="module-card__top">
-        <span className="module-card__order" aria-hidden="true">
-          {module.order}
-        </span>
-        <span className={`badge ${STATUS_BADGE_CLASS[status]}`}>
-          {status === "completed" && (
-            <span aria-hidden="true">✓</span>
-          )}
-          {STATUS_LABEL[status]}
-        </span>
+    <article className={`module-card module-card--${status}`} aria-labelledby={`module-${module.id}`}>
+      <span className="module-card__order" aria-hidden="true">
+        {module.order}
+      </span>
+      <div className="module-card__body">
+        <h3 className="module-card__title" id={`module-${module.id}`}>
+          {module.title}
+        </h3>
+        <p className="module-card__description">{module.description}</p>
       </div>
-      <h3 className="module-card__title" id={`module-${module.id}`}>
-        {module.title}
-      </h3>
-      <p className="module-card__description">{module.description}</p>
-      <div className="module-card__footer">
-        <Link
-          to={to}
-          className="btn btn--outline btn--sm module-card__button"
-          aria-label={`${STATUS_BUTTON_LABEL[status]}: ${module.title}`}
-        >
-          {STATUS_BUTTON_LABEL[status]}
-        </Link>
-      </div>
+      <span className={`badge module-card__status ${STATUS_BADGE_CLASS[status]}`}>
+        {status === "completed" && <span aria-hidden="true">✓</span>}
+        {STATUS_LABEL[status]}
+      </span>
+      <Link
+        to={to}
+        className="row-link module-card__link"
+        aria-label={`${STATUS_BUTTON_LABEL[status]}: ${module.title}`}
+      >
+        {STATUS_BUTTON_LABEL[status]}
+      </Link>
     </article>
   );
 }

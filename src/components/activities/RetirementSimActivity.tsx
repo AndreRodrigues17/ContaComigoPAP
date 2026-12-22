@@ -91,7 +91,7 @@ export function RetirementSimActivity({ config, completed, onComplete }: Retirem
           <dd>{years} anos</dd>
         </div>
         <div>
-          <dt>Entrada mensal</dt>
+          <dt>Reforço mensal</dt>
           <dd>{formatCents(config.monthlyContributionCents)}</dd>
         </div>
         <div>
@@ -159,7 +159,7 @@ export function RetirementSimActivity({ config, completed, onComplete }: Retirem
 
           <dl className="retirement-sim-activity__totals">
             <div>
-              <dt>Total entregue ao longo dos anos</dt>
+              <dt>Total que pôs ao longo dos anos</dt>
               <dd>{formatCents(totalContributedCents)}</dd>
             </div>
             <div>
@@ -181,7 +181,7 @@ export function RetirementSimActivity({ config, completed, onComplete }: Retirem
           {inflationPercent > 0 && (
             <p className="retirement-sim-activity__inflation-note">
               O valor nominal é o número que vais ver na conta. O valor real desconta a inflação esperada, mostrando
-              quanto esse dinheiro valeria hoje, em poder de compra — por isso é sempre menor do que o nominal.
+              quanto esse dinheiro valeria hoje, em poder de compra. Por isso é sempre menor do que o nominal.
             </p>
           )}
 

@@ -1,40 +1,54 @@
 .tool-layout {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .tool-layout__columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
+  gap: 2rem;
   align-items: start;
-}
-
-@media (min-width: 64rem) {
-  .tool-layout__columns {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  }
 }
 
 .tool-layout__form {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-soft);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+/* Todos os campos têm a mesma largura dentro do formulário. */
+.tool-layout__form .euro-input {
+  max-width: none;
 }
 
 .tool-layout__results {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
-.tool-layout__actions {
-  display: flex;
-  justify-content: flex-start;
+@media (min-width: 48rem) {
+  .tool-layout__form {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .tool-layout__columns {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+
+/* Com espaço em altura, os campos ficam à vista ao percorrer as tabelas.
+   O orçamento fica de fora: a lista de despesas pode crescer sem limite. */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .tool-layout__form:not(:has(.tool-expense-list)) {
+    position: sticky;
+    top: 5.5rem;
+  }
 }

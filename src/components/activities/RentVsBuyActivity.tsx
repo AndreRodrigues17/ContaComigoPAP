@@ -83,7 +83,7 @@ export function RentVsBuyActivity({ config, completed, onComplete }: RentVsBuyAc
       </dl>
 
       <LineChart
-        title={`Custo acumulado: arrendar vs. comprar, ao longo de ${config.years} anos`}
+        title={`Custo acumulado de arrendar e de comprar, ao longo de ${config.years} anos`}
         xLabels={xLabels}
         series={[
           {
@@ -113,7 +113,7 @@ export function RentVsBuyActivity({ config, completed, onComplete }: RentVsBuyAc
       />
 
       <table className="rent-vs-buy-activity__table">
-        <caption className="visually-hidden">Custo acumulado ano a ano, arrendar vs. comprar</caption>
+        <caption className="visually-hidden">Custo acumulado ano a ano, de arrendar e de comprar</caption>
         <thead>
           <tr>
             <th scope="col">Ano</th>
@@ -133,8 +133,8 @@ export function RentVsBuyActivity({ config, completed, onComplete }: RentVsBuyAc
       </table>
 
       <p className="rent-vs-buy-activity__total">
-        No fim de {config.years} anos: {formatCents(totalRentCents)} arrendando vs.{" "}
-        <strong>{formatCents(totalBuyCents)}</strong> comprando.
+        No fim de {config.years} anos: {formatCents(totalRentCents)} a arrendar e{" "}
+        <strong>{formatCents(totalBuyCents)}</strong> a comprar.
       </p>
 
       {!completed && (
@@ -159,8 +159,8 @@ export function RentVsBuyActivity({ config, completed, onComplete }: RentVsBuyAc
           }`}
         >
           {answerWasCorrect
-            ? "Certo! Compara os totais na tabela — mas lembra-te de que este resultado muda com o prazo considerado, a taxa de juro e a evolução das rendas."
-            : "Ainda não é isso — compara o valor total acumulado no fim da tabela e tenta outra vez."}
+            ? "Certo! Mas lembra-te de que este resultado muda com o prazo considerado, a taxa de juro e a evolução das rendas."
+            : "Ainda não é isso. Compara o valor total acumulado no fim da tabela e tenta outra vez."}
         </p>
       )}
 

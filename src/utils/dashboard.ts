@@ -129,17 +129,17 @@ function buildContinueStep(
 
 /** Texto "Falta/Faltam concluir N módulos". */
 function modulesHint(remaining: number): string {
-  return remaining === 1 ? "Falta concluir 1 aula" : `Faltam concluir ${remaining} aulas`;
+  return remaining === 1 ? "Falta 1 aula" : `Faltam ${remaining} aulas`;
 }
 
 /** Texto "Falta/Faltam experimentar N simuladores". */
 function toolsHint(remaining: number): string {
-  return remaining === 1 ? "Falta experimentar 1 simulador" : `Faltam experimentar ${remaining} simuladores`;
+  return remaining === 1 ? "Falta 1 simulador" : `Faltam ${remaining} simuladores`;
 }
 
 /** Texto "Falta/Faltam concluir N percursos". */
 function pathsHint(remaining: number): string {
-  return remaining === 1 ? "Falta concluir 1 percurso" : `Faltam concluir ${remaining} percursos`;
+  return remaining === 1 ? "Falta 1 percurso" : `Faltam ${remaining} percursos`;
 }
 
 /** Contagem de módulos concluídos de um percurso, a partir dos dados. */
@@ -197,8 +197,8 @@ export function findNextAchievement(
     if (remaining > 0) {
       const text =
         remaining === 1
-          ? "Falta concluir 1 aula deste percurso"
-          : `Faltam concluir ${remaining} aulas deste percurso`;
+          ? "Falta 1 aula deste percurso"
+          : `Faltam ${remaining} aulas deste percurso`;
       candidates.push({ hint: { achievementId: perPathId, remainingText: text }, remaining });
     }
   }
@@ -236,7 +236,7 @@ export function buildNextSteps(input: {
   if (profile === null) {
     steps.push({
       id: "criar-perfil",
-      text: "Cria o teu perfil para o dashboard te tratar pelo nome.",
+      text: "Cria o teu perfil, para te tratarmos pelo nome.",
       to: "/conta",
     });
   }

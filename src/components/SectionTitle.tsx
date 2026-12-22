@@ -20,7 +20,7 @@ export function SectionTitle({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   headingLevel = "h2",
   id,
 }: SectionTitleProps) {

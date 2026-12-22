@@ -1,6 +1,7 @@
 import { SectionTitle } from "../components/SectionTitle";
 import { CourseCard } from "../components/CourseCard";
 import { pathGroups } from "../data/pathGroups";
+import { PageTitle } from "../components/PageTitle";
 import "../styles/Estilo-paginas/Courses.css";
 
 /**
@@ -11,24 +12,20 @@ export function Courses() {
 
   return (
     <section className="section" aria-labelledby="percursos-page-title">
+      <PageTitle title="Percursos" />
       <div className="container">
         <SectionTitle
           id="percursos-page-title"
           headingLevel="h1"
           eyebrow="Percursos"
           title="Escolhe o teu percurso"
-          description="Cada percurso foi pensado para uma idade e um nível de conhecimento. Encontra o teu e começa a aprender ao teu ritmo."
+          description="Há um para cada ano, do 3.º ao 12.º, e um para adultos. Se quiseres rever, começa num ano anterior."
         />
-        <div className="courses-grid">
+        <div className="path-stairs">
           {orderedCourses.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <CourseCard key={course.id} course={course} headingLevel="h2" />
           ))}
         </div>
-        <p className="page-note">
-          Os cinco percursos já estão disponíveis, do 1.º Ciclo aos Adultos —
-          escolhe o que corresponde à tua fase da vida e começa quando
-          quiseres.
-        </p>
       </div>
     </section>
   );

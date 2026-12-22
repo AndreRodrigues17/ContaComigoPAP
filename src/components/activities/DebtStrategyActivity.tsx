@@ -41,7 +41,7 @@ export function DebtStrategyActivity({ config, completed, onComplete }: DebtStra
         <p className="debt-strategy-activity__error" role="alert">
           {snowball.status === "orcamento-insuficiente" || avalanche.status === "orcamento-insuficiente"
             ? `Este orçamento mensal (${formatCents(config.monthlyBudgetCents)}) não chega sequer para pagar os valores mínimos de todas as dívidas (é preciso, no mínimo, ${formatCents(minimumRequiredCents)}). Não é possível simular o pagamento nestas condições.`
-            : "Com estes valores, o pagamento das dívidas demoraria tempo a mais para ser simulado de forma útil. Tenta com um orçamento mensal maior."}
+            : "Com estes valores, as dívidas demorariam mais de 50 anos a pagar. Experimenta um orçamento mensal maior."}
         </p>
       </div>
     );
@@ -111,9 +111,7 @@ export function DebtStrategyActivity({ config, completed, onComplete }: DebtStra
       </table>
 
       <p className="debt-strategy-activity__explanation">
-        Na bola de neve, paga-se primeiro a dívida com o saldo mais pequeno — dá vitórias rápidas e ajuda a manter a
-        motivação. Na avalanche, paga-se primeiro a dívida com a taxa de juro mais alta — é a opção matematicamente
-        mais barata. As duas são válidas: a melhor é a que a pessoa consegue mesmo manter até ao fim.
+        Na bola de neve, paga-se primeiro a dívida com o saldo mais pequeno. Dá vitórias rápidas e ajuda a não desistir. Na avalanche, paga-se primeiro a dívida com a taxa de juro mais alta. É a que sai mais barata. As duas são válidas: a melhor é a que a pessoa consegue mesmo manter até ao fim.
       </p>
 
       {!completed && (
@@ -140,8 +138,8 @@ export function DebtStrategyActivity({ config, completed, onComplete }: DebtStra
           {answerWasCorrect
             ? `Certo! Neste exemplo, a estratégia "${
                 lessInterestStrategy === "avalanche" ? "avalanche" : "bola de neve"
-              }" paga menos juros no total — compara os valores na tabela.`
-            : "Ainda não é isso — compara o total de juros pagos na tabela e tenta outra vez."}
+              }" paga menos juros no total. Compara os valores na tabela.`
+            : "Ainda não é isso. Compara o total de juros pagos na tabela e tenta outra vez."}
         </p>
       )}
     </div>

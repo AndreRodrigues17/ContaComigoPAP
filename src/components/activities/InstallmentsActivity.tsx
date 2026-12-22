@@ -84,7 +84,7 @@ export function InstallmentsActivity({ config, completed, onComplete }: Installm
         >
           {choice === cheaperChoice ? (
             <>
-              Certo! Pagar a prestações custa mais {formatCents(extraCostCents)} no total do que pagar já — é o
+              Certo! Pagar a prestações custa mais {formatCents(extraCostCents)} no total do que pagar já. É o
               "juro" que se paga pelo crédito.
             </>
           ) : (

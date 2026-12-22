@@ -10,7 +10,8 @@ type CoinChipProps = {
 /**
  * Representação simples (CSS + SVG) de uma moeda ou nota de euro.
  * Moedas (< 1 €) são círculos; notas (>= 5 €) são retângulos.
- * Não reproduz notas reais em detalhe: é apenas uma indicação de valor.
+ * Cada uma tem a cor do dinheiro verdadeiro (`data-cents`), mas não
+ * reproduz o desenho: é apenas uma indicação de valor.
  */
 export function CoinChip({ cents, onClick, disabled }: CoinChipProps) {
   const isNote = cents >= 500;
@@ -19,6 +20,7 @@ export function CoinChip({ cents, onClick, disabled }: CoinChipProps) {
   return (
     <button
       type="button"
+      data-cents={cents}
       className={`coin-chip ${isNote ? "coin-chip--note" : "coin-chip--coin"}`}
       onClick={onClick}
       disabled={disabled}

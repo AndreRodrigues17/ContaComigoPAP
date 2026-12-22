@@ -7,7 +7,7 @@
 .price-change-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .price-change-activity__table th,
@@ -18,20 +18,14 @@
 }
 
 .price-change-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .price-change-activity__total-row td {
   font-weight: 700;
   color: var(--color-primary);
-}
-
-[data-theme="dark"] .price-change-activity__total-row td {
-  color: var(--color-primary-active);
 }
 
 .price-change-activity__variation {

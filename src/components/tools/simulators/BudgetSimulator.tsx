@@ -190,7 +190,7 @@ export function BudgetSimulator() {
 
             <p className="tool-budget-reference">
               Referência ilustrativa 50/30/20: cerca de 50% em despesas fixas essenciais, 30% em despesas
-              variáveis/estilo de vida e 20% em poupança — não é uma regra obrigatória, só um ponto de partida.
+              variáveis/estilo de vida e 20% em poupança. É um ponto de partida, não uma regra.
             </p>
           </>
         ) : (
@@ -207,7 +207,7 @@ export function BudgetSimulator() {
               ? `Neste exemplo: ${formatCents(outcome.result.incomeCents)} − ${formatCents(
                   outcome.result.summary.totalExpensesCents,
                 )} = ${formatCents(outcome.result.summary.balanceCents)} de saldo.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

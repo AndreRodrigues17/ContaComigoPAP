@@ -74,6 +74,7 @@ export function NavPathsMenu({ onNavigate }: NavPathsMenuProps) {
               to={`/percursos/${getCourseSlug(course.id) ?? course.id}`}
               className={({ isActive }) => `navbar__submenu-link ${isActive ? "navbar__submenu-link--active" : ""}`}
               onClick={handleNavigate}
+              data-tone={course.order}
             >
               {course.title}
             </NavLink>

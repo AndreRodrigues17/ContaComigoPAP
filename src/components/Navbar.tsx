@@ -16,7 +16,7 @@ const BASE_NAV_LINKS = [
   { to: "/percursos", label: "Percursos" },
   { to: "/ferramentas", label: "Ferramentas" },
   { to: "/conquistas", label: "Conquistas" },
-  { to: "/dashboard", label: "Dashboard" },
+  { to: "/dashboard", label: "O meu progresso" },
   { to: "/sobre", label: "Sobre" },
   { to: "/assistente", label: "Assistente" },
 ];
@@ -53,7 +53,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <Link
           to="/"
           className="navbar__logo"
-          aria-label="ContaComigo — Início"
           onClick={closeMenu}
         >
           <svg

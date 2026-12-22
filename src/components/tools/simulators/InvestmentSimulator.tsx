@@ -41,7 +41,7 @@ export function InvestmentSimulator() {
           />
           <EuroInput
             id="investimento-entrada-mensal"
-            label="Entrada mensal"
+            label="Reforço mensal"
             value={inputs.monthlyContribution}
             onChange={(value) => setInputs((current) => ({ ...current, monthlyContribution: value }))}
             errorMessage={!outcome.ok ? outcome.errors.monthlyContribution : undefined}
@@ -94,7 +94,7 @@ export function InvestmentSimulator() {
               items={[
                 { id: "final-nominal", label: "Valor final nominal", value: formatCents(outcome.result.finalWithFeesCents), emphasis: true },
                 { id: "final-real", label: "Valor final real (poder de compra de hoje)", value: formatCents(outcome.result.realFinalCents) },
-                { id: "investido", label: "Total investido", value: formatCents(outcome.result.totalContributedCents) },
+                { id: "investido", label: "Total que puseste", value: formatCents(outcome.result.totalContributedCents) },
                 { id: "ganho", label: "Ganho estimado", value: formatCents(outcome.result.gainCents) },
                 { id: "impacto-comissao", label: "Impacto das comissões", value: formatCents(outcome.result.feesImpactCents), tone: "warning" },
               ]}
@@ -134,7 +134,7 @@ export function InvestmentSimulator() {
               caption="Evolução do investimento, ano a ano (com comissões)"
               columns={[
                 { id: "ano", header: "Ano" },
-                { id: "entradas", header: "Entradas no ano" },
+                { id: "entradas", header: "Reforços no ano" },
                 { id: "juros", header: "Retorno no ano" },
                 { id: "total", header: "Total acumulado" },
               ]}
@@ -148,7 +148,7 @@ export function InvestmentSimulator() {
           </>
         ) : (
           <p className="tool-empty-state" role="status">
-            Preenche os valores à esquerda para veres o resultado.
+            Preenche os valores para veres o resultado.
           </p>
         )
       }
@@ -160,7 +160,7 @@ export function InvestmentSimulator() {
               ? `Neste exemplo, uma comissão de ${formatPercent(outcome.result.annualFeePercent)} ao ano reduz o valor final em cerca de ${formatCents(
                   outcome.result.feesImpactCents,
                 )} ao fim de ${outcome.result.years} anos.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

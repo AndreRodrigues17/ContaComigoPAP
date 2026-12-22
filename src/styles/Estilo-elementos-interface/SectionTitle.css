@@ -8,49 +8,25 @@
   text-align: center;
 }
 
-.section-title--left {
-  text-align: left;
-}
-
 .section-title__eyebrow {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  background-color: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
-  border-radius: var(--radius-full);
-  padding: 0.25rem 0.875rem;
-  margin-bottom: 0.875rem;
-}
-
-[data-theme="dark"] .section-title__eyebrow {
-  color: var(--color-primary-active);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
 }
 
 .section-title__title {
-  font-size: 1.75rem;
+  font-size: var(--text-3xl);
   margin-bottom: 0.75rem;
 }
 
 .section-title__description {
   color: var(--color-text-muted);
-  font-size: 1.0625rem;
-}
-
-/* Título principal da página (h1) ligeiramente maior que os de secção. */
-h1.section-title__title {
-  font-size: 2rem;
+  font-size: var(--text-lg);
+  max-width: var(--measure);
 }
 
 @media (min-width: 48rem) {
-  .section-title__title {
-    font-size: 2.25rem;
-  }
-
   h1.section-title__title {
-    font-size: 2.625rem;
+    font-size: var(--text-4xl);
   }
 }

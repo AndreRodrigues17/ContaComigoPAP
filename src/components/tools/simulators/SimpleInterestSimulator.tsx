@@ -82,7 +82,7 @@ export function SimpleInterestSimulator() {
           </>
         ) : (
           <p className="tool-empty-state" role="status">
-            Preenche os valores à esquerda para veres o resultado.
+            Preenche os valores para veres o resultado.
           </p>
         )
       }
@@ -94,7 +94,7 @@ export function SimpleInterestSimulator() {
               ? `Neste exemplo: ${formatCents(outcome.result.capitalCents)} × ${formatPercent(
                   outcome.result.ratePercent,
                 )} × ${outcome.result.years} = ${formatCents(outcome.result.totalInterestCents)} de juros.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

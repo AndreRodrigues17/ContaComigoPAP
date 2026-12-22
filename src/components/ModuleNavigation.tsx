@@ -17,7 +17,7 @@ export function ModuleNavigation({ courseHref, courseTitle, nextModule }: Module
   if (nextModule) {
     return (
       <div className="module-navigation">
-        <p className="module-navigation__text">Pronto para continuar?</p>
+        <p className="module-navigation__text">O que queres fazer agora?</p>
         <div className="module-navigation__actions">
           <Link to={courseHref} className="btn btn--outline">
             Voltar ao percurso
@@ -32,9 +32,9 @@ export function ModuleNavigation({ courseHref, courseTitle, nextModule }: Module
 
   return (
     <div className="module-navigation module-navigation--final">
-      <p className="module-navigation__title">🎉 Completaste o percurso do {courseTitle}!</p>
+      <p className="module-navigation__title">🎉 Chegaste ao fim do percurso {courseTitle}!</p>
       <p className="module-navigation__text">
-        Parabéns por chegares até aqui. Já sabes o essencial para começar a cuidar bem do teu dinheiro.
+        Quando tiveres todas as aulas concluídas, o certificado aparece em Conquistas.
       </p>
       <div className="module-navigation__actions">
         <Link to={courseHref} className="btn btn--primary">

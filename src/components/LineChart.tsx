@@ -255,14 +255,14 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
         ))}
       </ul>
 
-      <p className="line-chart__hint">Passa o rato ou usa as teclas de tabulação sobre o gráfico para ver os valores exatos de cada ponto.</p>
+      <p className="line-chart__hint">Toca num ponto do gráfico, ou passa o rato por cima, para veres o valor. Com o teclado, usa a tecla Tab.</p>
 
       {/* Um <table> não encolhe para 1px mesmo com a classe visually-hidden
           (mantém a largura do conteúdo), por isso a classe é aplicada a
           este wrapper em vez de diretamente na tabela. */}
       <div className="visually-hidden">
         <table>
-          <caption>{title} — dados equivalentes ao gráfico</caption>
+          <caption>{title}: os mesmos dados em tabela</caption>
           <thead>
             <tr>
               <th scope="col">Série</th>

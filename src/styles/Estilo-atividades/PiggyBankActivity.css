@@ -1,5 +1,5 @@
 .piggy-bank-activity__goal {
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
   margin-bottom: 1.25rem;
 }
 
@@ -7,10 +7,6 @@
   margin-top: 0.875rem;
   font-weight: 700;
   color: var(--color-primary);
-}
-
-[data-theme="dark"] .piggy-bank-activity__status {
-  color: var(--color-primary-active);
 }
 
 .piggy-bank-activity__options {

@@ -15,9 +15,7 @@
 }
 
 .rent-vs-buy-activity__facts dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
@@ -29,7 +27,7 @@
 .rent-vs-buy-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .rent-vs-buy-activity__table th,
@@ -40,11 +38,9 @@
 }
 
 .rent-vs-buy-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .rent-vs-buy-activity__total {
@@ -82,7 +78,7 @@
 }
 
 .rent-vs-buy-activity__note {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   font-style: italic;
 }

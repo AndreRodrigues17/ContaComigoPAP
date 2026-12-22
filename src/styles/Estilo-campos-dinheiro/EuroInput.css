@@ -7,7 +7,7 @@
 
 .euro-input__label {
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .euro-input__field {
@@ -21,7 +21,7 @@
   min-height: 3rem;
   padding: 0.625rem 2.25rem 0.625rem 1rem;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--text-md);
   color: var(--color-text);
   background-color: var(--color-surface);
   border: 2px solid var(--color-border-strong);
@@ -47,7 +47,7 @@
 }
 
 .euro-input__error {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-error);
 }

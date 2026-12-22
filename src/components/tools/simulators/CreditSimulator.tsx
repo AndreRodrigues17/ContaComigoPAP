@@ -121,7 +121,7 @@ export function CreditSimulator() {
             </ResultSummary>
 
             <LineChart
-              title="Juros vs. capital amortizado, ano a ano"
+              title="Juros e capital amortizado, ano a ano"
               xLabels={outcome.result.yearByYear.map((row) => `Ano ${row.year}`)}
               series={[
                 {
@@ -170,7 +170,7 @@ export function CreditSimulator() {
           </>
         ) : (
           <p className="tool-empty-state" role="status">
-            Preenche os valores à esquerda para veres o resultado.
+            Preenche os valores para veres o resultado.
           </p>
         )
       }
@@ -182,7 +182,7 @@ export function CreditSimulator() {
               ? `Neste exemplo: ${formatCents(outcome.result.principalCents)} a ${formatPercent(
                   outcome.result.ratePercent,
                 )} ao ano, em ${outcome.result.months} meses, dá uma prestação de ${formatCents(outcome.result.paymentCents)}.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

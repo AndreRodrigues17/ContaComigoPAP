@@ -19,9 +19,7 @@
 }
 
 .fees-impact-activity__facts dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
@@ -65,7 +63,7 @@
 }
 
 .fees-impact-activity__note {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   font-style: italic;
 }

@@ -5,17 +5,15 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  border-top: 2px solid var(--color-text);
 }
 
 .recent-activity__item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 0.625rem;
 }
 
 .recent-activity__icon {
@@ -25,16 +23,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   background-color: var(--color-primary-soft);
   color: var(--color-primary);
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: var(--text-md);
+  font-weight: 700;
 }
 
 .recent-activity__icon--achievement {
   background-color: var(--color-accent-soft);
-  color: var(--color-accent);
+  color: var(--color-warning);
 }
 
 .recent-activity__body {
@@ -53,12 +51,12 @@
 }
 
 .recent-activity__detail {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 .recent-activity__date {
   flex-shrink: 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }

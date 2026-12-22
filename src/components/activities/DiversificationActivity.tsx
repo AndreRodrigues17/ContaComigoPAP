@@ -108,7 +108,7 @@ export function DiversificationActivity({ config, completed, onComplete }: Diver
         >
           {answerWasCorrect
             ? "Certo! Diversificar reduz os extremos: perde-se menos no cenário mau, mas também se ganha menos no cenário bom. É o preço de reduzir o risco."
-            : "Ainda não é isso — compara os valores no cenário mau na tabela e tenta outra vez."}
+            : "Ainda não é isso. Compara os valores no cenário mau na tabela e tenta outra vez."}
         </p>
       )}
 

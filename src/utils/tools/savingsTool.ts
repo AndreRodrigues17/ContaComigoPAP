@@ -89,7 +89,7 @@ export function calculateSavingsTool(inputs: SavingsRawInputs): CalculationOutco
     if (monthsNeeded === null || monthsNeeded > MAX_MONTHS) {
       return {
         ok: false,
-        errors: { monthlyContribution: "Com este valor mensal, o objetivo demoraria tempo a mais a ser simulado. Tenta um valor maior." },
+        errors: { monthlyContribution: "Com este valor, demorarias mais de 50 anos. Experimenta um valor maior." },
       };
     }
     return {

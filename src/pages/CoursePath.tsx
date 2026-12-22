@@ -10,6 +10,8 @@ import { getCoursePath } from "../data/coursePaths";
 import { getPathGroup } from "../data/pathGroups";
 import { getCourseIdFromSlug, getCourseSlug } from "../data/routeSlugs";
 import { useProgress } from "../hooks/useProgress";
+import { PageTitle } from "../components/PageTitle";
+import { getPathTone } from "../utils/pathTone";
 import "../styles/Estilo-paginas/CoursePath.css";
 
 /**
@@ -32,16 +34,21 @@ export function CoursePath() {
   const group = courseId !== undefined ? getPathGroup(courseId) : undefined;
   if (group?.schoolYears !== undefined) {
     return (
-      <section className="section course-path" aria-labelledby="percurso-title">
+      <section className="course-path" data-tone={group.order} aria-labelledby="percurso-title">
+        <PageTitle title={group.title} />
+        <div className="course-path__band">
+          <div className="container">
+            <SectionTitle
+              id="percurso-title"
+              headingLevel="h1"
+              eyebrow={group.level}
+              title={group.title}
+              description="Escolhe o teu ano de escolaridade."
+            />
+          </div>
+        </div>
         <div className="container">
-          <SectionTitle
-            id="percurso-title"
-            headingLevel="h1"
-            eyebrow={group.level}
-            title={group.title}
-            description="Escolhe o teu ano de escolaridade."
-          />
-          <ul className="course-path__years">
+          <ul className="ledger course-path__years">
             {group.schoolYears.map((year) => {
               const yearSlug = year.courseId !== undefined ? getCourseSlug(year.courseId) : undefined;
               return (
@@ -49,7 +56,7 @@ export function CoursePath() {
                   {yearSlug !== undefined ? (
                     <Link to={`/percursos/${yearSlug}`} className="course-path__year course-path__year--link">
                       <span className="course-path__year-label">{year.label}</span>
-                      <span className="badge badge--available">Disponível</span>
+                      <span aria-hidden="true">→</span>
                     </Link>
                   ) : (
                     <div className="course-path__year">
@@ -87,43 +94,50 @@ export function CoursePath() {
   };
 
   return (
-    <section className="section course-path" aria-labelledby="percurso-title">
-      <div className="container">
-        <SectionTitle
-          id="percurso-title"
-          headingLevel="h1"
-          eyebrow={course.level}
-          title={course.title}
-          description={course.description}
-        />
-
-        <div className="course-path__goals">
-          <h2 className="course-path__goals-title">Objetivos deste percurso</h2>
-          <ul className="course-path__goals-list">
-            {course.goals.map((goal) => (
-              <li key={goal}>{goal}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="course-path__progress">
-          <ProgressBar
-            value={completedCount}
-            max={orderedModules.length}
-            label="Progresso geral do percurso"
-            displayText={`${completedCount} de ${orderedModules.length} aulas concluídas`}
+    <section className="course-path" data-tone={getPathTone(courseId)} aria-labelledby="percurso-title">
+      <PageTitle title={course.title} />
+      <div className="course-path__band">
+        <div className="container">
+          <SectionTitle
+            id="percurso-title"
+            headingLevel="h1"
+            eyebrow={course.level}
+            title={course.title}
+            description={course.description}
           />
         </div>
+      </div>
 
-        <div className="course-path__actions">
-          {nextModule !== undefined && (
-            <Button to={`/percursos/${pathSlug}/${nextModule.id}`} size="lg">
-              {completedCount === 0 ? "Começar" : "Continuar"}
-            </Button>
-          )}
+      <div className="container course-path__layout">
+        <div className="course-path__aside">
+          <div className="course-path__progress">
+            <ProgressBar
+              value={completedCount}
+              max={orderedModules.length}
+              label="Progresso do percurso"
+              displayText={`${completedCount} de ${orderedModules.length} aulas concluídas`}
+            />
+          </div>
+
+          <div className="course-path__actions">
+            {nextModule !== undefined && (
+              <Button to={`/percursos/${pathSlug}/${nextModule.id}`} size="lg">
+                {completedCount === 0 ? "Começar o percurso" : "Continuar o percurso"}
+              </Button>
+            )}
+          </div>
+
+          <div className="course-path__goals">
+            <h2 className="course-path__goals-title">Objetivos deste percurso</h2>
+            <ul className="course-path__goals-list">
+              {course.goals.map((goal) => (
+                <li key={goal}>{goal}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className="course-path__grid">
+        <div className="ledger course-path__modules">
           {orderedModules.map((moduleItem) => (
             <ModuleCard
               key={moduleItem.id}
@@ -137,17 +151,17 @@ export function CoursePath() {
         <div className="course-path__reset">
           {!showResetConfirm ? (
             <button type="button" className="btn btn--ghost btn--sm" onClick={handleResetClick}>
-              Reiniciar progresso
+              Apagar progresso
             </button>
           ) : (
-            <div className="course-path__reset-confirm" role="alertdialog" aria-label="Confirmar reinício do progresso">
-              <p>Tens a certeza? Isto apaga o progresso de todas as aulas deste percurso.</p>
+            <div className="course-path__reset-confirm" role="alertdialog" aria-label="Confirmar que queres apagar o progresso">
+              <p>O progresso de todas as aulas deste percurso vai ser apagado e não dá para recuperar.</p>
               <div className="course-path__reset-buttons">
                 <button type="button" className="btn btn--outline btn--sm" onClick={handleResetCancel}>
                   Cancelar
                 </button>
                 <button type="button" className="btn btn--primary btn--sm" onClick={handleResetConfirm}>
-                  Sim, reiniciar
+                  Apagar progresso
                 </button>
               </div>
             </div>

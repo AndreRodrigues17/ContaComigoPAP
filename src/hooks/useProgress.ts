@@ -156,15 +156,15 @@ export function useProgress(courseId: string): UseProgressResult {
       if (pendingActivities > 0) {
         missing.push(
           pendingActivities === 1
-            ? "Falta terminar 1 atividade"
-            : `Faltam terminar ${pendingActivities} atividades`,
+            ? "Falta terminares 1 atividade"
+            : `Falta terminares ${pendingActivities} atividades`,
         );
       }
       if (pendingQuestions > 0) {
         missing.push(
           pendingQuestions === 1
-            ? "Falta responder corretamente a 1 pergunta"
-            : `Faltam responder corretamente a ${pendingQuestions} perguntas`,
+            ? "Falta acertares em 1 pergunta"
+            : `Falta acertares em ${pendingQuestions} perguntas`,
         );
       }
       return missing;

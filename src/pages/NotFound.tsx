@@ -1,4 +1,5 @@
 import { Button } from "../components/Button";
+import { PageTitle } from "../components/PageTitle";
 import "../styles/Estilo-paginas/Account.css";
 
 /**
@@ -6,7 +7,8 @@ import "../styles/Estilo-paginas/Account.css";
  */
 export function NotFound() {
   return (
-    <section className="section account" aria-labelledby="nao-encontrada-title">
+    <section className="section" aria-labelledby="nao-encontrada-title">
+      <PageTitle title="Página não encontrada" />
       <div className="container">
         <div className="placeholder">
           <h1 className="placeholder__title" id="nao-encontrada-title">
@@ -16,8 +18,8 @@ export function NotFound() {
             Página não encontrada
           </h1>
           <p className="placeholder__text">
-            O endereço que procuras não existe ou foi movido. Volta ao início
-            e continua a aprender connosco.
+            A página que procuras não existe ou mudou de sítio. Volta ao início
+            ou escolhe um percurso no menu.
           </p>
           <div className="placeholder__actions">
             <Button to="/">Voltar à página inicial</Button>

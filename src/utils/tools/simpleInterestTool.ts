@@ -42,7 +42,7 @@ export function calculateSimpleInterestTool(
 
   const ratePercent = parsePercent(inputs.ratePercent);
   if (ratePercent === null) {
-    errors.ratePercent = "Escreve uma taxa entre 0 e 1000, por exemplo 5 ou 5,5.";
+    errors.ratePercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 5 ou 5,5.";
   }
 
   const years = parsePositiveInteger(inputs.years, MAX_YEARS);

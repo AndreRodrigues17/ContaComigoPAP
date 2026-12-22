@@ -12,6 +12,7 @@ import { useAchievements } from "../hooks/useAchievements";
 import { courses } from "../data/courses";
 import { tools } from "../data/tools";
 import { joinAchievementsWithDefinitions, getCertificateInfo } from "../utils/achievements";
+import { PageTitle } from "../components/PageTitle";
 import "../styles/Estilo-dashboard/Dashboard.css";
 
 /**
@@ -45,15 +46,16 @@ export function Dashboard() {
 
   return (
     <section className="section dashboard-page" aria-labelledby="dashboard-title">
+      <PageTitle title="O meu progresso" />
       <div className="container">
         <h2 className="visually-hidden" id="dashboard-title">
-          Dashboard
+          O meu progresso
         </h2>
 
         {storageUnavailable && (
           <p className="dashboard-page__storage-warning" role="alert">
-            O armazenamento local está indisponível ou corrompido: os valores desta visita funcionam apenas em
-            memória e podem não ficar guardados.
+            Não conseguimos guardar dados neste navegador. Podes usar o site à mesma, mas o que fizeres hoje pode
+            perder-se quando fechares a página.
           </p>
         )}
 
@@ -63,7 +65,7 @@ export function Dashboard() {
         {/* 2. Continuar */}
         <section className="dashboard-page__section dashboard-page__section--continue" aria-labelledby="dashboard-continue-title">
           <h2 className="visually-hidden" id="dashboard-continue-title">
-            Continuar
+            Continuar a aula
           </h2>
           <ContinueCard summary={globalProgress} />
         </section>
@@ -110,8 +112,8 @@ export function Dashboard() {
             <CurrentPathCard course={currentCourse} summary={currentSummary} />
           ) : (
             <p className="dashboard-page__empty" role="status">
-              Ainda não há um percurso atual — escolhe um em Percursos ou define o teu preferido na Conta, e ele
-              aparece aqui.
+              Ainda não tens um percurso atual. Começa uma aula em Percursos ou escolhe o teu percurso preferido na
+              Conta.
             </p>
           )}
         </section>
@@ -121,7 +123,7 @@ export function Dashboard() {
           <h2 className="dashboard-page__section-title" id="dashboard-paths-title">
             Progresso por percurso
           </h2>
-          <div className="dashboard-page__paths-grid">
+          <div className="ledger">
             {orderedCourses.map((course) => {
               const summary = globalProgress.paths.find((path) => path.pathId === course.id);
               if (summary === undefined) return null;

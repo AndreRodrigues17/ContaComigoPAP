@@ -158,7 +158,7 @@ export function InflationSimulator() {
           />
         ) : (
           <p className="tool-empty-state" role="status">
-            Preenche os valores à esquerda para veres o resultado.
+            Preenche os valores para veres o resultado.
           </p>
         )
       }
@@ -178,7 +178,7 @@ export function InflationSimulator() {
                 : `De ${formatCents(outcome.result.priceThenCents)} para ${formatCents(
                     outcome.result.priceNowCents,
                   )}: variação de ${formatPercent(Math.abs(outcome.result.percentChange))}.`
-              : "Preenche os valores para ver o exemplo com os teus números."
+              : "Preenche os valores para veres o exemplo com os teus números."
           }
         />
       }

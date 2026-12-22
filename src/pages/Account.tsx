@@ -13,6 +13,7 @@ import { useAllProgress, useGlobalProgress } from "../hooks/useGlobalProgress";
 import { courses } from "../data/courses";
 import { coursePaths } from "../data/coursePaths";
 import { listCompletedModules } from "../utils/progressSummary";
+import { PageTitle } from "../components/PageTitle";
 import "../styles/Estilo-conta/Account.css";
 
 /**
@@ -35,6 +36,7 @@ export function Account() {
 
   return (
     <section className="section account-page" aria-labelledby="conta-title">
+      <PageTitle title="Conta" />
       <div className="container account-page__container">
         <header className="account-page__header">
           <SectionTitle
@@ -46,17 +48,16 @@ export function Account() {
             description="Os teus dados ficam guardados apenas neste navegador. Não há login, nem palavra-passe, nem envio para nenhum servidor."
           />
           <p className="account-page__dashboard-link">
-            Vês tudo o que já fizeste num só lugar no{" "}
+            As aulas, as medalhas e os simuladores que já usaste estão em{" "}
             <Link to="/dashboard" className="account-page__dashboard-anchor">
-              Dashboard
+              O meu progresso
             </Link>
             .
           </p>
           {storageUnavailable && (
             <p className="account-page__storage-warning" role="alert">
-              Não foi possível guardar os teus dados neste navegador (o armazenamento local está indisponível ou os
-              dados guardados estão corrompidos). Tudo vai continuar a funcionar nesta visita, mas o perfil pode não
-              ficar guardado depois de fechares a página.
+              Não conseguimos guardar dados neste navegador. Podes usar o site à mesma, mas o que fizeres hoje pode
+              perder-se quando fechares a página.
             </p>
           )}
         </header>
@@ -79,12 +80,12 @@ export function Account() {
 
         <section className="account-page__section" aria-labelledby="progresso-global-title">
           <h2 className="account-page__section-title" id="progresso-global-title">
-            Progresso global
+            Progresso total
           </h2>
           {isPlatformComplete && (
             <p className="account-page__congrats" role="status">
-              🎉 Parabéns! Já concluíste todas as aulas disponíveis no ContaComigo — continua a rever os percursos
-              sempre que precisares.
+              🎉 Parabéns! Já concluíste todas as aulas do ContaComigo. Podes revê-las sempre que
+              quiseres.
             </p>
           )}
           <GlobalProgress summary={globalProgress} />
@@ -94,7 +95,7 @@ export function Account() {
           <h2 className="account-page__section-title" id="progresso-percursos-title">
             Progresso por percurso
           </h2>
-          <div className="account-page__paths-grid">
+          <div className="ledger">
             {orderedCourses.map((course) => {
               const summary = globalProgress.paths.find((path) => path.pathId === course.id);
               if (summary === undefined) return null;
@@ -122,8 +123,8 @@ export function Account() {
             Os meus dados
           </h2>
           <p className="account-page__data-description">
-            Podes exportar uma cópia de segurança, importá-la mais tarde (neste ou noutro navegador) ou eliminar
-            tudo o que está guardado.
+            Podes exportar uma cópia de segurança, importá-la mais tarde, neste ou noutro navegador, ou eliminar
+            tudo. Se limpares os dados do navegador, perdes o progresso: exporta uma cópia de vez em quando.
           </p>
           <DataManagement
             profile={profile}

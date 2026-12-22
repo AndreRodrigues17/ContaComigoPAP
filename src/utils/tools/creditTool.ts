@@ -55,7 +55,7 @@ export function calculateCreditTool(inputs: CreditRawInputs): CalculationOutcome
 
   const ratePercent = parsePercent(inputs.ratePercent);
   if (ratePercent === null) {
-    errors.ratePercent = "Escreve uma taxa entre 0 e 1000, por exemplo 7 ou 7,5 (0 também é válido).";
+    errors.ratePercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 7 ou 7,5 (0 também é válido).";
   }
 
   const termValue = parsePositiveInteger(inputs.term, inputs.termUnit === "anos" ? 50 : MAX_MONTHS);

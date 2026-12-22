@@ -1,5 +1,5 @@
 .savings-goal-activity__goal {
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
   margin-bottom: 1.25rem;
 }
 
@@ -38,7 +38,7 @@
 .savings-goal-activity__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .savings-goal-activity__table th,
@@ -49,20 +49,14 @@
 }
 
 .savings-goal-activity__table th {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-sm);
 }
 
 .savings-goal-activity__table tbody tr:last-child td {
   font-weight: 700;
   color: var(--color-primary);
-}
-
-[data-theme="dark"] .savings-goal-activity__table tbody tr:last-child td {
-  color: var(--color-primary-active);
 }
 
 /* Tabela com scroll horizontal contido, sem afetar o resto do layout. */

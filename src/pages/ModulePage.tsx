@@ -13,6 +13,8 @@ import { tools } from "../data/tools";
 import { getCoursePath } from "../data/coursePaths";
 import { getCourseIdFromSlug } from "../data/routeSlugs";
 import { useProgress } from "../hooks/useProgress";
+import { PageTitle } from "../components/PageTitle";
+import { getPathTone } from "../utils/pathTone";
 import "../styles/Estilo-paginas/ModulePage.css";
 
 /**
@@ -63,7 +65,8 @@ export function ModulePage() {
   };
 
   return (
-    <section className="section module-page" aria-labelledby="module-title">
+    <section className="module-page" data-tone={getPathTone(courseId ?? "")} aria-labelledby="module-title">
+      <PageTitle title={moduleItem.title} />
       <div className="container module-page__container">
         {/* ---------- Cabeçalho ---------- */}
         <header className="module-page__header">
@@ -172,36 +175,37 @@ export function ModulePage() {
 
         {/* ---------- Ferramentas relacionadas (opcional, não afeta o progresso) ---------- */}
         {relatedTools.length > 0 && (
-          <section className="module-page__related-tools" aria-labelledby="ferramentas-relacionadas-title">
+          <section className="module-page__section module-page__related-tools" aria-labelledby="ferramentas-relacionadas-title">
             <h2 className="module-page__section-title" id="ferramentas-relacionadas-title">
               Experimenta também
             </h2>
-            <p className="module-page__related-tools-text">
-              Queres aplicar estes conceitos com os teus próprios números? Estas ferramentas são independentes do
-              percurso e não afetam o teu progresso.
-            </p>
-            <ul className="module-page__related-tools-list">
-              {relatedTools.map((tool) => (
-                <li key={tool.id}>
-                  <Link to={`/ferramentas/${tool.id}`} className="module-page__related-tools-link">
-                    {tool.title} →
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <p className="module-page__related-tools-text">
+                Faz as contas com os teus números. Os simuladores não contam para o progresso.
+              </p>
+              <ul className="module-page__related-tools-list">
+                {relatedTools.map((tool) => (
+                  <li key={tool.id}>
+                    <Link to={`/ferramentas/${tool.id}`} className="module-page__related-tools-link">
+                      {tool.title} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         )}
 
         {/* ---------- Conclusão ---------- */}
-        <section className="module-page__conclusion" aria-labelledby="conclusao-title">
+        <section className="module-page__section module-page__conclusion" aria-labelledby="conclusao-title">
           <h2 className="module-page__section-title" id="conclusao-title">
             Conclusão
           </h2>
 
           {!moduleProgress.completed ? (
-            <>
+            <div>
               <p className="module-page__conclusion-text">
-                Quando terminares as atividades e as perguntas, podes concluir a aula.
+                Para concluíres a aula, faz as atividades e acerta nas perguntas.
               </p>
               {missingSteps.length > 0 && (
                 <ul className="module-page__missing" aria-live="polite">
@@ -218,9 +222,9 @@ export function ModulePage() {
               >
                 Concluir aula
               </button>
-            </>
+            </div>
           ) : (
-            <>
+            <div>
               <p className="module-page__conclusion-text module-page__conclusion-text--done">
                 {moduleItem.conclusion}
               </p>
@@ -233,7 +237,7 @@ export function ModulePage() {
                     : undefined
                 }
               />
-            </>
+            </div>
           )}
         </section>
       </div>
