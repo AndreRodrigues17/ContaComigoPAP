@@ -15,7 +15,7 @@ export const aula13: Module = buildModule(
         id: "atividade-truque-ou-defesa",
         type: "classify",
         title: "Truque ou defesa?",
-        instructions: "Diz se cada coisa é um truque da loja para venderes mais ou uma forma de te defenderes.",
+        instructions: "Diz se cada coisa é um truque da loja para vender mais ou uma forma de te defenderes.",
         config: {
           categories: [
             { id: "truque", label: "Truque da loja" },

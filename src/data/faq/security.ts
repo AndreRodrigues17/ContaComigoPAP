@@ -33,7 +33,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["pin", "cartao", "codigo", "secreto", "proteger"],
     answer:
-      "O PIN é secreto e pessoal: nunca o digas a ninguém, nem a quem se passa por funcionário do banco, e evita guardá-lo junto do cartão. Se suspeitares que alguém o descobriu, muda-o de imediato e comunica ao banco. No ContaComigo, nunca pedimos códigos — cuidado com quem o faça fingindo ser-nos.",
+      "Não digas o PIN a ninguém, nem a quem diz que é do banco, e não o guardes junto do cartão. Se achas que alguém o descobriu, muda-o logo e avisa o banco. O ContaComigo nunca pede códigos: se alguém te pedir um em nosso nome, é burla.",
     link: { label: "Percurso Adultos", to: "/percursos/adultos" },
     relatedIds: ["security-01", "banking-04"],
   },
@@ -49,7 +49,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["password", "palavra", "passe", "segura", "contas"],
     answer:
-      "Uma palavra-passe forte é longa, única por serviço e não óbvia (nada de datas de nascimento). Repetir a mesma password em vários serviços é o erro mais comum: se um for comprometido, todos ficam expostos. Gestores de palavras-passe ajudam a ter versões únicas sem as decorar todas.",
+      "Usa palavras-passe longas, difíceis de adivinhar e diferentes em cada serviço. Se usares a mesma em tudo e alguém a descobrir, fica com acesso a tudo. Um gestor de palavras-passe ajuda-te a não ter de as decorar.",
     link: { label: "Percurso Adultos", to: "/percursos/adultos" },
     relatedIds: ["security-01", "security-05"],
   },
@@ -65,8 +65,8 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["esquema", "facil", "piramidal", "sinais", "burla"],
     answer:
-      "Sinais clássicos: retorno garantido e alto, pressa (oportunidade única), recrutamento de amigos para entrar e dificuldade em explicar de onde vem o lucro. Se a resposta for vaga, desconfia sempre. O percurso secundário dedica exercícios a estes sinais.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Desconfia de ganhos altos e garantidos, de pressa para decidires, de pedidos para trazeres amigos e de quem não sabe explicar de onde vem o lucro.",
+    link: { label: "Aula: Investimentos-milagre (9.º ano)", to: "/percursos/9-ano/investimentos-milagre" },
     relatedIds: ["investing-13", "security-01"],
     popular: true,
   },
@@ -82,7 +82,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "bancarios", "partilhar", "iban", "secreto"],
     answer:
-      "Regra prática: o IBAN serve para receberes pagamentos e pode ser partilhado para esse fim; códigos secretos (PIN, passwords, códigos de confirmação) nunca se partilham com ninguém. Se pedirem códigos alegando ser o banco, é burla — desliga e liga tu para o número oficial.",
+      "O IBAN pode ser partilhado com quem te vai pagar. O PIN, as palavras-passe e os códigos de confirmação nunca se dão a ninguém. Se alguém os pedir em nome do banco, é burla: desliga e liga tu para o número oficial.",
     link: { label: "Percurso Adultos", to: "/percursos/adultos" },
     relatedIds: ["security-01", "banking-07"],
   },
@@ -98,8 +98,8 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["online", "comprar", "internet", "seguranca", "site"],
     answer:
-      "Confirma que o site é confiável (endereço correto, contactos reais, opiniões), prefere métodos de pagamento com proteção e desconfia de preços demasiado bons. Guarda as confirmações de compra. O módulo Comprar com cabeça treina o cepticismo saudável antes de pagar.",
-    link: { label: "Módulo: Comprar com cabeça", to: "/percursos/2-ciclo/comprar-com-cabeca" },
+      "Confirma o endereço do site, vê se tem contactos reais e lê opiniões. Desconfia de preços demasiado baixos, usa um meio de pagamento com proteção e guarda as confirmações.",
+    link: { label: "Aula: Comprar online (6.º ano)", to: "/percursos/6-ano/comprar-online" },
     relatedIds: ["basics-14", "security-01"],
   },
   {
@@ -114,7 +114,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["sms", "chamada", "burla", "banco", "codigo"],
     answer:
-      "Burlas por SMS ou chamada imitam o banco ou serviços conhecidos para te fazerem confirmar códigos ou autorizar pagamentos. Regra de ouro: nunca confirms nada por contacto recebido — desliga e liga tu para o número oficial que encontras no cartão ou no site oficial.",
+      "Burlas por SMS ou chamada imitam o banco ou serviços conhecidos para te fazerem confirmar códigos ou autorizar pagamentos. Regra de ouro: não confirmes nada a quem te contactou. Desliga e liga tu para o número oficial que encontras no cartão ou no site oficial.",
     link: { label: "Percurso Adultos", to: "/percursos/adultos" },
     relatedIds: ["security-01", "security-05"],
   },
@@ -130,7 +130,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["burla", "victima", "fazer", "banco", "denuncia"],
     answer:
-      "Age rápido: comunica logo ao banco (para tentar travar pagamentos), muda as palavras-passe afetadas e guarda todas as provas (mensagens, comprovativos). O percurso adulto recomenda ainda apresentar participação às autoridades competentes. Agir depressa faz diferença no resultado.",
+      "Avisa já o banco, para tentar travar os pagamentos. Muda as palavras-passe, guarda as mensagens e os comprovativos, e faz queixa à polícia.",
     link: { label: "Percurso Adultos", to: "/percursos/adultos" },
     relatedIds: ["security-01", "security-05"],
   },
@@ -162,8 +162,8 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["verificar", "informacao", "fontes", "confiavel", "financas"],
     answer:
-      "Procura a fonte original: quem diz, com que interesse e com que provas. Desconfia de quem lucra com a tua decisão (por exemplo, quem vende um curso e promete retornos). Cruzar com fontes oficiais e independentes é o hábito ensinado no percurso secundário.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Procura a fonte original e vê quem o diz e o que ganha com isso. Desconfia de quem lucra com a tua decisão, como quem vende um curso e promete ganhos. Confirma em fontes oficiais.",
+    link: { label: "Aula: Investimentos-milagre (9.º ano)", to: "/percursos/9-ano/investimentos-milagre" },
     relatedIds: ["security-04", "investing-13"],
   },
   {
@@ -178,7 +178,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "contacomigo", "privacidade", "local", "guardados"],
     answer:
-      "Tudo o que guardas no ContaComigo fica apenas no teu navegador, no teu dispositivo — não há servidores nem contas. Podes exportar os dados para uma cópia ou apagá-los a qualquer momento na página da Conta.",
+      "Tudo o que guardas no ContaComigo fica apenas no teu navegador, no teu dispositivo. Não há servidores nem contas. Na página Conta podes exportar uma cópia ou apagar tudo.",
     link: { label: "Página da Conta", to: "/conta" },
     relatedIds: ["platform-13", "platform-15"],
   },

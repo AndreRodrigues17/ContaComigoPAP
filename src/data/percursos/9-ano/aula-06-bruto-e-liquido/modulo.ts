@@ -67,7 +67,7 @@ export const aula6: Module = buildModule(
           { id: "opt-c", label: "Recebes 120 € de reembolso" },
         ],
         correctOptionId: "opt-c",
-        explanation: "Adiantaste 600 € − 480 € = 120 € a mais, e as Finanças devolvem-nos.",
+        explanation: "Adiantaste 600 € − 480 € = 120 € a mais, e as Finanças devolvem-te esse valor.",
       },
       {
         id: "pergunta-6-3",

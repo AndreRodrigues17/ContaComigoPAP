@@ -17,7 +17,7 @@ export const interestInflationFaq: FaqEntry[] = [
     keywords: ["juros", "taxa", "percentagem", "render", "capital"],
     answer:
       "Juros são um valor extra, calculado como percentagem do capital. Se poupas, recebes juros (o dinheiro rende); se pedes emprestado, pagas juros. É por isso que a mesma taxa pode ser boa notícia numa poupança e má notícia num crédito.",
-    link: { label: "Simulador de Juros Simples", to: "/ferramentas/juros-simples" },
+    link: { label: "Simulador de juros simples", to: "/ferramentas/juros-simples" },
     relatedIds: ["interest-02", "interest-03"],
     popular: true,
   },
@@ -33,8 +33,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["juro", "simples", "calculo", "formula", "capital"],
     answer:
-      "No juro simples, os juros calculam-se sempre sobre o capital inicial e não se juntam a ele. Por exemplo: 100 € a 5% ao ano rendem 5 € todos os anos, sempre 5 €. O simulador de Juros Simples mostra a evolução ano a ano.",
-    link: { label: "Simulador de Juros Simples", to: "/ferramentas/juros-simples" },
+      "No juro simples, os juros calculam-se sempre sobre o capital inicial e não se juntam a ele. Por exemplo: 100 € a 5% ao ano rendem 5 € todos os anos, sempre 5 €. O simulador de juros simples mostra a evolução ano a ano.",
+    link: { label: "Simulador de juros simples", to: "/ferramentas/juros-simples" },
     relatedIds: ["interest-01", "interest-03"],
   },
   {
@@ -49,8 +49,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["juros", "compostos", "capitalizacao", "exponencial", "crescer"],
     answer:
-      "Nos juros compostos, os juros de cada período juntam-se ao capital e passam também a render. O dinheiro cresce cada vez mais depressa, porque rende sobre si mesmo. É considerado o motor da poupança a longo prazo.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+      "Nos juros compostos, os juros de cada período juntam-se ao capital e passam também a render. Por isso o dinheiro cresce cada vez mais depressa.",
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["interest-04", "interest-07"],
     popular: true,
   },
@@ -67,7 +67,7 @@ export const interestInflationFaq: FaqEntry[] = [
     keywords: ["diferenca", "simples", "compostos", "rende", "capital"],
     answer:
       "No juro simples só o capital inicial rende, sempre o mesmo valor por período. No composto, os juros acumulam e o total cresce cada vez mais. Com o mesmo valor e taxa, o composto acaba sempre acima do simples se o prazo for suficiente.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["interest-02", "interest-03"],
   },
   {
@@ -82,14 +82,14 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["capitalizacao", "anual", "periodo", "juros", "total"],
     answer:
-      "Capitalização anual significa que os juros são calculados e somados ao capital uma vez por ano. No ano seguinte, rendem sobre o novo total. No simulador de Juros Compostos, a tabela mostra cada ano com os juros ganhos e o total acumulado.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+      "Capitalização anual significa que os juros são calculados e somados ao capital uma vez por ano. No ano seguinte, rendem sobre o novo total. No simulador de juros compostos, a tabela mostra cada ano com os juros ganhos e o total acumulado.",
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["interest-03", "interest-06"],
   },
   {
     id: "interest-06",
     category: "interest-inflation",
-    question: "Como funcionam os aportes mensais nos juros compostos?",
+    question: "Como funcionam os reforços mensais nos juros compostos?",
     variations: [
       "posso acrescentar dinheiro todos os meses",
       "aportes mensais como contam",
@@ -98,14 +98,14 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["aportes", "mensais", "deposito", "compostos", "acrescentar"],
     answer:
-      "Sim — muitos simuladores permitem aportes regulares. No ContaComigo, cada aporte conta no total a partir do momento em que é feito, e os juros do ano calculam-se sobre tudo o que lá estiver. Experimenta no simulador: um aporte de 10 € ao mês faz diferença ao fim de dez anos.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+      "Cada reforço soma-se ao que já lá está e começa a render a partir daí. Experimenta no simulador: põe 10 € por mês e vê o total ao fim de dez anos.",
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["interest-03", "housing-retirement-07"],
   },
   {
     id: "interest-07",
     category: "interest-inflation",
-    question: "Porque é que quanto mais tempo passo, mais cresce o dinheiro?",
+    question: "Porque é que o dinheiro cresce mais com o tempo?",
     variations: [
       "o tempo influencia os juros compostos",
       "porque comecar cedo e importante",
@@ -114,8 +114,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["tempo", "prazo", "crescer", "exponencial", "cedo"],
     answer:
-      "Nos juros compostos o crescimento é acelerado: os juros de um ano rendem nos anos seguintes. Por isso, começar cedo vale mais do que investir valores maiores mais tarde — o tempo é o ingrediente mais poderoso. O simulador de Juros Compostos deixa-te experimentar prazos diferentes.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+      "Nos juros compostos o crescimento é acelerado: os juros de um ano rendem nos anos seguintes. Por isso, começar cedo com valores pequenos pode render mais do que começar tarde com valores maiores. O simulador de juros compostos deixa-te experimentar prazos diferentes.",
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["interest-03", "housing-retirement-06"],
   },
   {
@@ -130,8 +130,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["inflacao", "precos", "subida", "poder", "compra"],
     answer:
-      "A inflação é a subida geral dos preços ao longo do tempo. Quando os preços sobem, o mesmo dinheiro compra menos coisas — o poder de compra desce. O módulo Inflação e poder de compra mostra o efeito com exemplos práticos.",
-    link: { label: "Módulo: Inflação e poder de compra", to: "/percursos/3-ciclo/inflacao-e-poder-de-compra" },
+      "É a subida geral dos preços ao longo do tempo. Quando os preços sobem, o mesmo dinheiro compra menos coisas: perde poder de compra.",
+    link: { label: "Aula: Porque é que os preços sobem (6.º ano)", to: "/percursos/6-ano/porque-e-que-os-precos-sobem" },
     relatedIds: ["interest-09", "interest-10"],
     popular: true,
   },
@@ -147,8 +147,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["poder", "compra", "inflacao", "valer", "precos"],
     answer:
-      "Poder de compra é aquilo que o teu dinheiro consegue comprar. Com a inflação, o mesmo valor compra menos ao longo dos anos: 100 € hoje não compram o que compravam há dez anos. O simulador de Inflação mostra-te essa perda de valor ao longo do tempo.",
-    link: { label: "Simulador de Inflação", to: "/ferramentas/inflacao" },
+      "Poder de compra é aquilo que o teu dinheiro consegue comprar. Com a inflação, o mesmo valor compra menos ao longo dos anos: 100 € hoje não compram o que compravam há dez anos. O simulador de inflação mostra-te essa perda de valor ao longo do tempo.",
+    link: { label: "Simulador de inflação", to: "/ferramentas/inflacao" },
     relatedIds: ["interest-08", "investing-07"],
   },
   {
@@ -163,8 +163,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["inflacao", "poupanca", "perder", "valor", "juros"],
     answer:
-      "Sim: se a inflação for maior do que os juros que recebes, o dinheiro guarda valor total mas perde poder de compra. Por isso é importante comparar a taxa que rende com a inflação — o simulador de Inflação ajuda a visualizar o efeito.",
-    link: { label: "Simulador de Inflação", to: "/ferramentas/inflacao" },
+      "Sim. Se a inflação for maior do que os juros que recebes, tens o mesmo dinheiro ou mais, mas consegues comprar menos. Compara sempre a taxa da poupança com a inflação.",
+    link: { label: "Simulador de inflação", to: "/ferramentas/inflacao" },
     relatedIds: ["interest-08", "interest-09"],
   },
   {
@@ -179,8 +179,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["paga", "recebe", "juros", "emprestimo", "poupanca"],
     answer:
-      "Regra simples: quem poupa recebe juros (o dinheiro rende) e quem pede emprestado paga juros (o empréstimo custa). Como um banco faz as duas coisas, paga-te menos pelos teus depósitos do que cobra pelos empréstimos — essa diferença é parte do modelo de negócio.",
-    link: { label: "Módulo: Juros, poupar e pedir emprestado", to: "/percursos/3-ciclo/juros-poupar-e-pedir-emprestado" },
+      "Regra simples: quem poupa recebe juros (o dinheiro rende) e quem pede emprestado paga juros (o empréstimo custa). Como um banco faz as duas coisas, paga-te menos pelos teus depósitos do que cobra pelos empréstimos. É assim que ganha uma parte do seu dinheiro.",
+    link: { label: "Aula: Pedir emprestado custa (5.º ano)", to: "/percursos/5-ano/pedir-emprestado-custa" },
     relatedIds: ["interest-01", "credit-04"],
   },
   {
@@ -195,8 +195,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["calcular", "emprestimo", "credito", "custo", "juros"],
     answer:
-      "O custo de um empréstimo depende do valor, da taxa e do prazo: quanto mais tempo ou taxa, mais juros pagas no total. O simulador de Crédito mostra o custo total e a prestação para experimentares valores diferentes sem riscos.",
-    link: { label: "Simulador de Crédito", to: "/ferramentas/credito" },
+      "O custo de um empréstimo depende do valor, da taxa e do prazo: quanto mais tempo ou taxa, mais juros pagas no total. O simulador de crédito mostra o custo total e a prestação para experimentares valores diferentes sem riscos.",
+    link: { label: "Simulador de crédito", to: "/ferramentas/credito" },
     relatedIds: ["credit-04", "credit-02"],
   },
   {
@@ -211,8 +211,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["capital", "inicial", "deposito", "juros", "total"],
     answer:
-      "Capital é o dinheiro base sobre o qual os juros são calculados — o valor inicial que poupas ou pedes emprestado. No simulador de Juros Simples, o capital é o primeiro campo, e os juros crescem a partir dele.",
-    link: { label: "Simulador de Juros Simples", to: "/ferramentas/juros-simples" },
+      "Capital é o dinheiro base sobre o qual os juros são calculados, ou seja, o valor inicial que poupas ou pedes emprestado. No simulador de juros simples, é o primeiro campo.",
+    link: { label: "Simulador de juros simples", to: "/ferramentas/juros-simples" },
     relatedIds: ["interest-01", "interest-02"],
   },
   {
@@ -227,8 +227,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["taxa", "juro", "percentagem", "anual", "capital"],
     answer:
-      "A taxa de juro é a percentagem que diz quanto o dinheiro rende (ou custa) por período, normalmente por ano. Uma taxa de 5% significa 5 € por cada 100 €, por ano. Atenção: se a taxa for mensal, o custo anual é muito maior — confere sempre o período.",
-    link: { label: "Simulador de Juros Simples", to: "/ferramentas/juros-simples" },
+      "A taxa de juro é a percentagem que diz quanto o dinheiro rende (ou custa) por período, normalmente por ano. Uma taxa de 5% significa 5 € por cada 100 €, por ano. Atenção: se a taxa for mensal, o custo anual é muito maior. Confirma sempre o período.",
+    link: { label: "Simulador de juros simples", to: "/ferramentas/juros-simples" },
     relatedIds: ["interest-01", "interest-13"],
   },
   {
@@ -243,8 +243,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["regra", "72", "duplicar", "tempo", "dobrar"],
     answer:
-      "A regra dos 72 é um truque de cálculo rápido: divide 72 pela taxa anual e obténs, aproximadamente, os anos que o dinheiro demora a duplicar. A 6%, cerca de 12 anos. É uma estimativa — o simulador de Juros Compostos mostra os números exatos.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+      "A regra dos 72 é um truque de cálculo rápido: divide 72 pela taxa anual e obténs, aproximadamente, os anos que o dinheiro demora a duplicar. A 6%, cerca de 12 anos. É uma estimativa. Para o valor exato, usa o simulador de juros compostos.",
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["interest-03", "interest-07"],
   },
   {
@@ -259,8 +259,8 @@ export const interestInflationFaq: FaqEntry[] = [
     ],
     keywords: ["poupar", "nao gastar", "compensa", "juros", "habito"],
     answer:
-      "Não gastar e poupar trabalham juntos: não gastar liberta o dinheiro, e poupar dá-lhe um destino e a possibilidade de render. Mesmo com juros modestos, ter uma reserva evita recorrer a crédito em emergências — o que, a prazo, poupa juros pagos.",
-    link: { label: "Módulo: Aprender a poupar", to: "/percursos/1-ciclo/aprender-a-poupar" },
+      "Andam juntos. Quando não gastas, o dinheiro fica livre. Quando o poupas, dás-lhe um destino e pode render. Ter dinheiro de parte evita que peças crédito numa emergência.",
+    link: { label: "Aula: O mealheiro (3.º ano)", to: "/percursos/3-ano/o-mealheiro" },
     relatedIds: ["basics-06", "budget-11"],
   },
 ];

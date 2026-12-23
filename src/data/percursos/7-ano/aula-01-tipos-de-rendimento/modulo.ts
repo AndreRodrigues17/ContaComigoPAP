@@ -30,7 +30,7 @@ export const aula1: Module = buildModule(
             { id: "item-desemprego", label: "Subsídio de desemprego", correctCategoryId: "apoios" },
             { id: "item-eletricista", label: "Pagamento de um cliente a um eletricista por conta própria", correctCategoryId: "trabalho" },
             { id: "item-dividendos", label: "Dividendos de uma empresa", correctCategoryId: "capital" },
-            { id: "item-garagem", label: "60 € por mês pelo aluguer de uma garagem", correctCategoryId: "predial" },
+            { id: "item-garagem", label: "60 € por mês pelo arrendamento de uma garagem", correctCategoryId: "predial" },
             { id: "item-reforma", label: "Pensão de reforma", correctCategoryId: "apoios" },
           ],
         },

@@ -16,8 +16,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["credito", "emprestimo", "dinheiro", "devolver", "juros"],
     answer:
-      "Crédito é receber dinheiro agora e devolver depois, com juros: é um empréstimo. Pode ser útil para objetivos grandes (uma casa), mas custa dinheiro e exige que as prestações caibam no orçamento. O módulo Crédito e dívida explica os fundamentos.",
-    link: { label: "Módulo: Crédito e dívida", to: "/percursos/3-ciclo/credito-e-divida" },
+      "É receber dinheiro agora e devolvê-lo depois, com juros. Pode ajudar numa compra grande, como uma casa, mas fica mais caro e as prestações têm de caber no orçamento.",
+    link: { label: "Aula: Tipos de crédito (11.º ano)", to: "/percursos/11-ano/tipos-de-credito" },
     relatedIds: ["credit-02", "credit-06"],
     popular: true,
   },
@@ -33,8 +33,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["prestacoes", "mensal", "pagar", "parcelas", "prazo"],
     answer:
-      "Prestações são as parcelas em que se divide o pagamento de um crédito: em vez de devolver tudo de uma vez, pagas um valor fixo por mês durante um prazo. A prestação junta uma parte do capital e os juros do período.",
-    link: { label: "Simulador de Crédito", to: "/ferramentas/credito" },
+      "São as partes em que se divide o pagamento de um crédito. Em vez de devolveres tudo de uma vez, pagas um valor por mês. Cada prestação tem uma parte do dinheiro que pediste e os juros desse período.",
+    link: { label: "Simulador de crédito", to: "/ferramentas/credito" },
     relatedIds: ["credit-01", "credit-04"],
   },
   {
@@ -49,8 +49,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["prestacoes", "comprar", "vale", "poupar", "juros"],
     answer:
-      "O ContaComigo não dá conselhos para o teu caso, mas ensina a pensar na questão: compra a prestações antecipa o gosto hoje e compromete o orçamento dos meses seguintes, e pode acrescentar juros ou custos. O módulo Comprar com cabeça treina exatamente estas decisões.",
-    link: { label: "Módulo: Comprar com cabeça", to: "/percursos/2-ciclo/comprar-com-cabeca" },
+      "Depende do caso, e o ContaComigo não te diz o que fazer. Comprar a prestações dá-te a coisa hoje, mas prende uma parte do orçamento dos meses seguintes e pode trazer juros. Compara sempre o total com o preço a pronto.",
+    link: { label: "Aula: Comprar a prestações (8.º ano)", to: "/percursos/8-ano/comprar-a-prestacoes" },
     relatedIds: ["credit-04", "budget-14"],
   },
   {
@@ -65,8 +65,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["custo", "juros", "credito", "emprestimo", "pagar"],
     answer:
-      "Quem empresta deixa de usar esse dinheiro e corre o risco de não ser pago; os juros são o preço desse serviço e desse risco. Quanto maior o risco ou o prazo, maior tende a ser a taxa. O simulador de Crédito mostra o custo total de um empréstimo.",
-    link: { label: "Simulador de Crédito", to: "/ferramentas/credito" },
+      "Quem empresta deixa de usar esse dinheiro e corre o risco de não ser pago; os juros são o preço desse serviço e desse risco. Quanto maior o risco ou o prazo, maior tende a ser a taxa. O simulador de crédito mostra o custo total de um empréstimo.",
+    link: { label: "Simulador de crédito", to: "/ferramentas/credito" },
     relatedIds: ["credit-01", "interest-11"],
   },
   {
@@ -81,8 +81,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["taxa", "esforco", "prestacao", "rendimento", "percentagem"],
     answer:
-      "A taxa de esforço compara as prestações mensais com o rendimento: prestações divididas pelo que recebes. Quando a taxa é alta, o orçamento fica apertado e qualquer imprevisto pode transformar o crédito em dívida difícil. O módulo Crédito, dívida e decisões responsáveis trabalha este conceito.",
-    link: { label: "Módulo: Crédito, dívida e decisões responsáveis", to: "/percursos/secundario/credito-divida-e-decisoes-responsaveis" },
+      "Mostra que parte do que recebes vai para prestações: divides as prestações do mês pelo rendimento. Se for alta, o orçamento fica apertado e um imprevisto pode deixar-te sem conseguir pagar.",
+    link: { label: "Aula: Taxa de esforço (11.º ano)", to: "/percursos/11-ano/taxa-de-esforco" },
     relatedIds: ["credit-01", "credit-06"],
     popular: true,
   },
@@ -98,15 +98,16 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["divida", "dever", "pagar", "credito", "acumular"],
     answer:
-      "Dívida é o dinheiro que deves e ainda não pagaste, normalmente com juros a correr. Uma dívida pequena e controlada pode ser uma ferramenta; dívidas acumuladas, sobretudo com taxas altas, tornam-se difíceis de reverter. O percurso ensina a reconhecer os sinais.",
-    link: { label: "Módulo: Crédito e dívida", to: "/percursos/3-ciclo/credito-e-divida" },
+      "É dinheiro que deves e ainda não pagaste, em geral com juros. Se juntares várias dívidas, sobretudo com taxas altas, fica difícil pagá-las.",
+    link: { label: "Aula: O que é uma dívida (8.º ano)", to: "/percursos/8-ano/o-que-e-uma-divida" },
     relatedIds: ["credit-07", "credit-05"],
   },
   {
     id: "credit-07",
     category: "credit",
-    question: "O que diz o percurso sobre gerir dívidas existentes?",
+    question: "Como pagar várias dívidas?",
     variations: [
+      "o que diz o percurso sobre gerir dividas existentes",
       "como pagar dividas mais rapido",
       "estrategias para sair das dividas",
       "por onde comeco a pagar o que devo",
@@ -114,8 +115,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["dividas", "gerir", "estrategias", "prioridade", "juros"],
     answer:
-      "O percurso secundário apresenta duas estratégias conhecidas: a bola de neve (pagar primeiro as dívidas mais pequenas, para ganhar motivação) e a avalanche (pagar primeiro as de taxa mais alta, para poupar juros). São formas diferentes de ordenar os pagamentos.",
-    link: { label: "Módulo: Crédito, dívida e decisões responsáveis", to: "/percursos/secundario/credito-divida-e-decisoes-responsaveis" },
+      "Há duas estratégias conhecidas. Na bola de neve, pagas primeiro a dívida mais pequena, para ganhares ânimo. Na avalanche, pagas primeiro a que tem a taxa mais alta, para poupares nos juros.",
+    link: { label: "Aula: Crédito, empréstimos e dívidas (Adultos)", to: "/percursos/adultos/credito-emprestimos-e-dividas" },
     relatedIds: ["credit-06", "credit-05"],
   },
   {
@@ -130,8 +131,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["credito", "habitacao", "casa", "prazo", "prestacao"],
     answer:
-      "É um empréstimo de valor elevado, pago a prazos muito longos (várias dezenas de anos), destinado a comprar casa. Por durar tanto, os juros acumulados podem chegar a somas grandes — o módulo Habitação e grandes decisões mostra a dimensão real destes números.",
-    link: { label: "Módulo: Habitação e grandes decisões", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+      "É um empréstimo para comprar casa, de valor alto e pago ao longo de muitos anos. Como dura tanto tempo, o total de juros pode ser muito grande.",
+    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["housing-retirement-01", "credit-04"],
   },
   {
@@ -146,8 +147,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["entrada", "inicial", "credito", "casa", "valor"],
     answer:
-      "A entrada é a parte do preço que pagas logo, do teu bolso; o crédito cobre o resto. Uma entrada maior significa pedir menos emprestado — e por isso pagar menos juros no total. É uma das conclusões do módulo sobre habitação.",
-    link: { label: "Módulo: Habitação e grandes decisões", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+      "É a parte do preço que pagas logo, do teu bolso. O crédito cobre o resto. Se deres uma entrada maior, pedes menos emprestado e pagas menos juros no total.",
+    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["credit-08", "budget-11"],
   },
   {
@@ -162,8 +163,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["familia", "emprestimo", "amigos", "acordos", "confiança"],
     answer:
-      "Empréstimos entre pessoas próximas não têm juros de banco, mas têm outro risco: podem magoar relações se algo correr mal. O percurso sugere tratar qualquer empréstimo com seriedade — combinar prazos por escrito e honrar o combinado.",
-    link: { label: "Módulo: Crédito e dívida", to: "/percursos/3-ciclo/credito-e-divida" },
+      "Podes, mas combina tudo antes: quanto é, quando devolves e como. Escreve o que ficou combinado e cumpre. Um empréstimo que corre mal pode estragar uma relação.",
+    link: { label: "Aula: Dinheiro e amigos (5.º ano)", to: "/percursos/5-ano/dinheiro-e-amigos" },
     relatedIds: ["credit-01", "credit-06"],
   },
   {
@@ -178,8 +179,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["custo", "total", "credito", "juros", "simulador"],
     answer:
-      "O custo total é tudo o que vais pagar: o valor emprestado mais todos os juros e encargos ao longo do prazo. O simulador de Crédito mostra o total e a diferença para o que pediste — costuma surpreender quem vê pela primeira vez.",
-    link: { label: "Simulador de Crédito", to: "/ferramentas/credito" },
+      "O custo total é tudo o que vais pagar: o valor emprestado mais todos os juros e encargos ao longo do prazo. O simulador de crédito mostra o total e a diferença para o que pediste.",
+    link: { label: "Simulador de crédito", to: "/ferramentas/credito" },
     relatedIds: ["credit-04", "credit-02"],
   },
   {
@@ -194,14 +195,14 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["responsavel", "arriscado", "taxa", "esforco", "sinais"],
     answer:
-      "O ContaComigo não decide por ti, mas ensina os critérios: a prestação tem de caber no orçamento sem esmagar a poupança; a taxa de esforço não pode deixar o mês sem margem; e o objetivo tem de valer o custo total. O módulo do secundário monta este raciocínio.",
-    link: { label: "Módulo: Crédito, dívida e decisões responsáveis", to: "/percursos/secundario/credito-divida-e-decisoes-responsaveis" },
+      "Não decidimos por ti, mas há perguntas que ajudam. A prestação cabe no orçamento e ainda deixa margem para poupar? O que vais comprar vale o custo total do crédito, e não só o preço?",
+    link: { label: "Aula: Taxa de esforço (11.º ano)", to: "/percursos/11-ano/taxa-de-esforco" },
     relatedIds: ["credit-05", "credit-11"],
   },
   {
     id: "credit-13",
     category: "credit",
-    question: "O que são empréstimos rápidos e porque pedir atenção?",
+    question: "O que são empréstimos rápidos e porque é preciso cuidado?",
     variations: [
       "credito rapido e seguro",
       "emprestimos rapidos online sao confiaveis",
@@ -210,8 +211,8 @@ export const creditFaq: FaqEntry[] = [
     ],
     keywords: ["rapido", "online", "emprestimo", "juros", "atencao"],
     answer:
-      "Empréstimos rápidos prometem dinheiro imediato, mas costumam cobrar taxas muito altas e penalizações pesadas por atraso — transformam-se em dívidas difíceis de sair. O módulo de crédito do secundário mostra exemplos destes custos escondidos.",
-    link: { label: "Módulo: Crédito, dívida e decisões responsáveis", to: "/percursos/secundario/credito-divida-e-decisoes-responsaveis" },
+      "Prometem dinheiro na hora, mas costumam ter taxas muito altas e penalizações pesadas se te atrasares. É fácil ficares com uma dívida de que custa sair.",
+    link: { label: "Aula: Sobre-endividamento (11.º ano)", to: "/percursos/11-ano/sobre-endividamento" },
     relatedIds: ["credit-04", "security-04"],
   },
   {
@@ -227,7 +228,7 @@ export const creditFaq: FaqEntry[] = [
     keywords: ["spread", "taxa", "credito", "margem", "banco"],
     answer:
       "O spread é a margem que o banco acrescenta à taxa base num crédito: a tua taxa final é a soma dos dois. Como entra no cálculo da prestação, diferenças pequenas de spread mudam o custo total de forma significativa em prazos longos.",
-    link: { label: "Módulo: Habitação e grandes decisões", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["credit-08", "interest-14"],
   },
 ];

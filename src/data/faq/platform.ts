@@ -16,7 +16,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["contacomigo", "plataforma", "conteudos", "encontrar"],
     answer:
-      "O ContaComigo tem percursos de aprendizagem por etapas de vida, sete simuladores financeiros, um dashboard de progresso e conquistas. Tudo a trabalhar conceitos de finanças pessoais, sem aconselhamento e sem marcas reais. Começa pela página de Percursos.",
+      "Há percursos com aulas para cada ano, do 3.º ao 12.º, e para adultos, sete simuladores e conquistas. Em O meu progresso vês o que já fizeste. Começa pela página Percursos.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-03", "platform-06"],
     popular: true,
@@ -33,7 +33,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["comecar", "primeiros", "passos", "percurso", "plataforma"],
     answer:
-      "Vai a Percursos, escolhe a etapa que te corresponde (do 1.º ciclo ao percurso adulto) e entra no primeiro módulo. Depois experimenta os simuladores ligados aos temas que aprenderes. O teu progresso fica guardado no dispositivo, sem precisar de conta.",
+      "Vai a Percursos, escolhe o teu ano ou o percurso Adultos e abre a primeira aula. O progresso fica guardado no teu navegador, sem precisares de conta.",
     link: { label: "Escolher um percurso", to: "/percursos" },
     relatedIds: ["platform-03", "platform-08"],
     popular: true,
@@ -50,7 +50,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["percursos", "modulos", "aprender", "etapas", "trilha"],
     answer:
-      "Os percursos são sequências de módulos organizadas por etapas de vida: 1.º ciclo, 2.º ciclo, 3.º ciclo, secundário e adultos. Cada módulo junta explicação, exercícios interativos e quiz. Podes seguir a tua etapa ou explorar outras.",
+      "Há um percurso para cada ano, do 3.º ao 12.º, e um para adultos. Cada aula tem uma explicação, exemplos, atividades e perguntas. Podes seguir o teu ano ou espreitar outros.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-04", "platform-07"],
   },
@@ -66,7 +66,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["quantos", "percursos", "cinco", "etapas", "lista"],
     answer:
-      "São cinco percursos: 1.º Ciclo, 2.º Ciclo, 3.º Ciclo, Secundário e Adultos — cada um com seis módulos, trinta módulos no total. A página de Percursos mostra todos com o teu progresso em cada um.",
+      "São 11 percursos: um para cada ano, do 3.º ao 12.º, e um para adultos. Cada ano tem 16 aulas e Adultos tem 6. Ao todo, são 166 aulas.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-03", "platform-05"],
   },
@@ -82,14 +82,14 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["idade", "percurso", "ciclo", "escolar", "adulto"],
     answer:
-      "Os três primeiros percursos seguem os ciclos do ensino básico, o secundário acompanha o ensino secundário e o percurso Adultos aborda temas como orçamento familiar, crédito à habitação e reforma. Podes usar qualquer um — a recomendação é seguir o que corresponde à tua etapa.",
+      "Os percursos da escola seguem os anos, do 3.º ao 12.º. O percurso Adultos fala de orçamento familiar, crédito, casa, impostos e reforma. Podes fazer qualquer um.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-03", "platform-04"],
   },
   {
     id: "platform-06",
     category: "platform",
-    question: "Posso repetir módulos ou exercícios?",
+    question: "Posso repetir aulas ou exercícios?",
     variations: [
       "posso repetir um modulo",
       "refazer exercicios e possivel",
@@ -98,7 +98,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["repetir", "refazer", "modulo", "quiz", "vezes"],
     answer:
-      "Sim — os módulos podem ser repetidos quantas vezes quiseres, e refazer um quiz atualiza o resultado. Repetir é parte natural de aprender; o progresso mantém o teu melhor estado. Não há penalização por voltar atrás.",
+      "Sim, quantas vezes quiseres. O que já concluíste continua concluído.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-07", "platform-09"],
   },
@@ -114,7 +114,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["simuladores", "ferramentas", "calcular", "interativo"],
     answer:
-      "Os simuladores são ferramentas interativas para experimentares cenários sem riscos: poupança com objetivo, juros simples e compostos, inflação, orçamento, crédito e investimento. Mudam os números, mudam as consequências — sem gastar nada.",
+      "São calculadoras onde mudas os valores e vês logo o resultado. Há simuladores de poupança, juros simples, juros compostos, inflação, orçamento, crédito e investimento.",
     link: { label: "Ver ferramentas", to: "/ferramentas" },
     relatedIds: ["platform-08", "platform-09"],
   },
@@ -130,7 +130,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["quantos", "simuladores", "sete", "ferramentas", "lista"],
     answer:
-      "São sete: Poupança, Juros simples, Juros compostos, Inflação, Orçamento, Crédito e Investimento. Ficam todas reunidas na página de Ferramentas, com o teu estado de utilização de cada uma.",
+      "São sete: poupança, juros simples, juros compostos, inflação, orçamento, crédito e investimento. Estão todos na página Ferramentas.",
     link: { label: "Ver ferramentas", to: "/ferramentas" },
     relatedIds: ["platform-07", "platform-10"],
   },
@@ -146,7 +146,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["simulador", "poupanca", "objetivo", "mensal", "usar"],
     answer:
-      "Indica o valor do objetivo e o prazo: o simulador calcula quanto precisas de poupar por mês. Se preferires, dá o valor mensal e vê em quanto tempo chegas ao objetivo. É a ponte direta entre o módulo Poupar com objetivos e a prática.",
+      "Escreve o valor do objetivo e o prazo, e o simulador diz-te quanto tens de poupar por mês. Também podes escrever quanto poupas por mês e ver quanto tempo demoras.",
     link: { label: "Abrir Poupança", to: "/ferramentas/poupanca" },
     relatedIds: ["platform-07", "basics-13"],
   },
@@ -162,7 +162,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["progresso", "guardado", "modulo", "completo", "navegador"],
     answer:
-      "O progresso (módulos completos, exercícios feitos, simuladores usados) guarda-se automaticamente no teu navegador, no teu dispositivo. Está visível na página da Conta e no Dashboard. Se apagares os dados, o progresso volta ao início.",
+      "As aulas, as atividades e os simuladores que já usaste ficam guardados no teu navegador. Podes vê-los em Conta e em O meu progresso. Se limpares os dados do navegador, perdes o progresso.",
     link: { label: "Ver a minha conta", to: "/conta" },
     relatedIds: ["platform-13", "platform-16"],
   },
@@ -178,7 +178,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["conquistas", "medalhas", "desbloquear", "marcos", "objetivos"],
     answer:
-      "As conquistas são marcos do teu caminho: completar o primeiro módulo, terminar um percurso, experimentar todos os simuladores. Não há pontos nem rankings — cada medalha marca uma etapa real de aprendizagem e fica registada na página de Conquistas.",
+      "São medalhas que marcam o que já fizeste, como concluir a primeira aula, acabar um percurso ou experimentar todos os simuladores. Não há pontos nem classificações.",
     link: { label: "Ver conquistas", to: "/conquistas" },
     relatedIds: ["platform-12", "platform-13"],
     popular: true,
@@ -195,7 +195,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["ganhar", "medalhas", "desbloquear", "completar", "condicoes"],
     answer:
-      "Cada medalha tem a sua condição: completar cinco módulos, quinze módulos, terminar cada percurso, usar todos os simuladores... A página de Conquistas lista-as com o estado de cada uma. Vais desbloqueando naturalmente ao aprenderes.",
+      "Cada medalha tem a sua condição: concluir 5 aulas, concluir 15, acabar um percurso, usar todos os simuladores. Na página Conquistas vês o que falta para cada uma.",
     link: { label: "Ver conquistas", to: "/conquistas" },
     relatedIds: ["platform-11", "platform-06"],
   },
@@ -211,14 +211,14 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["certificado", "percurso", "imprimir", "completo"],
     answer:
-      "Quando completas um percurso inteiro, ganhas um certificado que podes ver e imprimir na página de Conquistas. É o reconhecimento do percurso completo — cada percurso tem o seu.",
+      "Quando concluis todas as aulas de um percurso, ganhas um certificado. Está na página Conquistas, e podes imprimi-lo ou guardá-lo em PDF.",
     link: { label: "Ver conquistas", to: "/conquistas" },
     relatedIds: ["platform-11", "platform-12"],
   },
   {
     id: "platform-14",
     category: "platform",
-    question: "O que é o Dashboard?",
+    question: "O que é a página O meu progresso?",
     variations: [
       "dashboard e o que",
       "painel de progresso o que mostra",
@@ -227,8 +227,8 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["dashboard", "painel", "resumo", "progresso", "visao"],
     answer:
-      "O Dashboard é o teu painel de resumo: módulos completos, percursos terminados, medalhas e atividade recente, com atalhos para continuar onde ficaste. Fica na barra de navegação, entre Ferramentas e Conquistas.",
-    link: { label: "Abrir Dashboard", to: "/dashboard" },
+      "É a página onde vês as aulas concluídas, os percursos, as medalhas e a atividade recente, com um atalho para continuares onde ficaste. Está no menu, a seguir a Conquistas.",
+    link: { label: "Ver o meu progresso", to: "/dashboard" },
     relatedIds: ["platform-10", "platform-11"],
   },
   {
@@ -243,7 +243,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["exportar", "descarregar", "dados", "copia", "ficheiro"],
     answer:
-      "Sim. Na página da Conta podes exportar um ficheiro com todos os teus dados (perfil, progresso, conquistas), útil para guardar cópia ou mudar de dispositivo. Também podes importar um ficheiro exportado antes, substituindo os dados atuais após confirmação.",
+      "Sim. Na página Conta podes exportar um ficheiro com o teu perfil, o teu progresso e as tuas conquistas. Se mudares de aparelho, importa esse ficheiro lá. Os dados que lá estiverem são substituídos, depois de confirmares.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["platform-16", "platform-10"],
   },
@@ -259,7 +259,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["apagar", "eliminar", "dados", "comecar", "zero"],
     answer:
-      "Na página da Conta, a opção Eliminar todos os dados apaga perfil, progresso, conquistas e históricos do teu navegador, com confirmação prévia. É irreversível — se quiseres guardar algo antes, exporta primeiro o ficheiro de dados.",
+      "Na página Conta, escolhe Eliminar todos os dados e confirma. Apaga o perfil, o progresso e as conquistas, e não dá para recuperar. Se quiseres guardar uma cópia, exporta os dados primeiro.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["platform-15", "platform-10"],
   },
@@ -275,7 +275,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["modo", "escuro", "tema", "dark", "ativo"],
     answer:
-      "O botão de tema está na barra de navegação, com o desenho de uma lua: um toque alterna entre modo claro e escuro. A escolha fica guardada para as próximas visitas, e o assistente também respeita o tema.",
+      "Usa o botão do sol ou da lua, no menu, para mudares entre modo claro e escuro. A escolha fica guardada para a próxima visita.",
     link: { label: "Ver a minha conta", to: "/conta" },
     relatedIds: ["platform-01"],
   },
@@ -291,7 +291,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["conta", "login", "registo", "palavra", "passe"],
     answer:
-      "Não. O ContaComigo não tem logins nem palavras-passe: tudo fica guardado apenas no teu navegador, no teu dispositivo. Isso significa que não há nada para esquecer — mas também que limpar os dados do navegador apaga o progresso (por isso existe a exportação).",
+      "Não. O ContaComigo não tem contas nem palavras-passe: fica tudo guardado no teu navegador. Mas, se limpares os dados do navegador, perdes o progresso. Para o evitares, exporta uma cópia.",
     link: { label: "Ver a minha conta", to: "/conta" },
     relatedIds: ["platform-15", "security-11"],
     popular: true,
@@ -308,7 +308,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["telemovel", "celular", "tablet", "responsivo", "movel"],
     answer:
-      "Sim: todo o ContaComigo, incluindo este assistente, está preparado para telemóvel, tablet e computador — desde ecrãs pequenos a grandes, em modo claro e escuro. Nada precisa de instalar: funciona direto no navegador.",
+      "Sim. Funciona no telemóvel, no tablet e no computador. Não precisas de instalar nada.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["platform-01", "platform-02"],
   },
@@ -324,7 +324,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["assistente", "faq", "perguntas", "serve", "chat"],
     answer:
-      "Este assistente responde a perguntas frequentes sobre finanças pessoais e sobre a própria plataforma, a partir de uma base de respostas escrita — não é IA generativa nem dá conselhos financeiros. Experimenta perguntar sobre juros, orçamento ou como usar os simuladores.",
+      "Responde a perguntas frequentes sobre dinheiro e sobre o ContaComigo, com respostas escritas para o projeto. Não é IA generativa nem dá conselhos financeiros. Experimenta perguntar sobre juros ou orçamento.",
     link: { label: "Ver perguntas sugeridas", to: "/assistente" },
     relatedIds: ["about-05", "platform-02"],
   },

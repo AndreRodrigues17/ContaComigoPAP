@@ -55,7 +55,7 @@ export const aula5: Module = buildModule(
         options: [
           { id: "opt-a", label: "Para pagar o primeiro mês" },
           { id: "opt-b", label: "Para pagar o imposto do senhorio" },
-          { id: "opt-c", label: "Para garantir estragos ou rendas em falta" },
+          { id: "opt-c", label: "Para cobrir estragos ou rendas em falta" },
         ],
         correctOptionId: "opt-c",
         explanation: "Se não houver estragos nem dívidas, deve ser devolvida no fim.",

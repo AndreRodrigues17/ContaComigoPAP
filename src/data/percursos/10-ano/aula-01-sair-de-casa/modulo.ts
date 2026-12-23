@@ -67,7 +67,7 @@ export const aula1: Module = buildModule(
       {
         id: "pergunta-1-2",
         type: "multiple-choice",
-        prompt: "Para entrar num quarto pedem um mês de renda e uma caução igual. A renda é 380 € e gastas 150 € em móveis. Quanto precisas?",
+        prompt: "Para entrar num quarto pedem um mês de renda e uma caução igual. A renda é 380 € e gastas 150 € em móveis. De quanto precisas?",
         options: [
           { id: "opt-a", label: "910 €" },
           { id: "opt-b", label: "530 €" },

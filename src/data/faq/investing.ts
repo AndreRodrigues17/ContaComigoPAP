@@ -16,8 +16,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["investir", "investimento", "aplicar", "retorno", "poupar"],
     answer:
-      "Investir é aplicar dinheiro com a esperança de o ver crescer — mas com a possibilidade real de o ver diminuir. Difere de poupar (guardar com valor estável) porque aceita risco em troca de potencial retorno. O simulador de Investimento demonstra esta relação.",
-    link: { label: "Simulador de Investimento", to: "/ferramentas/investimento" },
+      "É aplicar dinheiro com a esperança de o ver crescer, mas sabendo que também pode diminuir. Quando poupas, o valor mantém-se estável. Quando investes, aceitas risco para poderes ganhar mais. O simulador de investimento mostra o efeito do tempo e das comissões.",
+    link: { label: "Simulador de investimento", to: "/ferramentas/investimento" },
     relatedIds: ["investing-02", "investing-03"],
     popular: true,
   },
@@ -33,8 +33,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["risco", "perder", "volatilidade", "investimento", "incerteza"],
     answer:
-      "Risco é a possibilidade de o resultado ser diferente do esperado — incluindo ganhar menos ou perder parte do dinheiro. Investimentos de risco maior podem dar retornos maiores, mas também perdas maiores. O módulo Risco, investimento e planeamento financeiro desenvolve o conceito.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "É a possibilidade de o resultado ser diferente do que esperavas, incluindo ganhares menos ou perderes dinheiro. Quando o risco é maior, o ganho pode ser maior, e a perda também.",
+    link: { label: "Aula: Risco, rendibilidade e liquidez (9.º ano)", to: "/percursos/9-ano/risco-rendibilidade-e-liquidez" },
     relatedIds: ["investing-03", "investing-05"],
     popular: true,
   },
@@ -50,8 +50,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["risco", "retorno", "relacao", "ganho", "perda"],
     answer:
-      "A regra prática é: para aceitar mais risco, o investidor exige potencial de retorno maior. Nada disto é garantia — risco alto também significa possibilidade real de perda. Desconfia de quem promete retorno alto sem risco: essa combinação não existe.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Em geral, quem aceita mais risco espera ganhar mais. Mas não há garantias: com risco alto, também podes perder muito. Desconfia de quem promete retorno alto sem risco: essa combinação não existe.",
+    link: { label: "Aula: Risco, rendibilidade e liquidez (9.º ano)", to: "/percursos/9-ano/risco-rendibilidade-e-liquidez" },
     relatedIds: ["investing-02", "security-04"],
   },
   {
@@ -66,8 +66,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["diversificar", "espalhar", "cesto", "risco", "carteira"],
     answer:
-      "Diversificar é espalhar o dinheiro por aplicações diferentes, para que uma má sorte numa não arrase tudo — o clássico não pôr todos os ovos no mesmo cesto. É uma das formas mais diretas de gerir risco, explicada no módulo de investimento do secundário.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "É espalhar o dinheiro por aplicações diferentes, para que um mau resultado numa delas não estrague tudo. É a velha ideia de não pôr os ovos todos no mesmo cesto.",
+    link: { label: "Aula: Diversificar (9.º ano)", to: "/percursos/9-ano/diversificar" },
     relatedIds: ["investing-02", "investing-09"],
   },
   {
@@ -82,14 +82,14 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["comissoes", "custos", "taxas", "ganhos", "descontos"],
     answer:
-      "Comissões são custos cobrados por quem gere ou intermedia o investimento. Podem parecer pequenas, mas acumulam ao longo dos anos e comem parte do retorno. O simulador de Investimento inclui uma comissão ajustável para veres o efeito real.",
-    link: { label: "Simulador de Investimento", to: "/ferramentas/investimento" },
+      "Comissões são custos cobrados por quem gere ou intermedia o investimento. Podem parecer pequenas, mas acumulam ao longo dos anos e comem parte do retorno. O simulador de investimento inclui uma comissão ajustável para veres o efeito real.",
+    link: { label: "Simulador de investimento", to: "/ferramentas/investimento" },
     relatedIds: ["investing-01", "banking-09"],
   },
   {
     id: "investing-06",
     category: "investing",
-    question: "De que servem os comissões no simulador de investimento?",
+    question: "Para que serve o campo das comissões no simulador de investimento?",
     variations: [
       "como ajustar comissao no simulador",
       "campo comissoes do simulador investimento",
@@ -98,8 +98,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["simulador", "comissao", "campo", "ajustar", "efeito"],
     answer:
-      "O campo de comissões existe para mostrares o efeito dos custos: usa a mesma taxa com e sem comissão e compara o total final. A diferença ao longo de décadas costuma surpreender — é a lição de que os custos importam.",
-    link: { label: "Simulador de Investimento", to: "/ferramentas/investimento" },
+      "Serve para veres o efeito dos custos. Usa a mesma taxa com e sem comissão e compara o total final.",
+    link: { label: "Simulador de investimento", to: "/ferramentas/investimento" },
     relatedIds: ["investing-05", "investing-01"],
   },
   {
@@ -114,8 +114,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["inflacao", "investimento", "retorno", "real", "protecao"],
     answer:
-      "Sim: o que importa a prazo é o retorno acima da inflação (retorno real). Um investimento que rende 2% com inflação de 3% perde poder de compra, apesar do número crescer. O simulador de Investimento permite comparar o retorno com a inflação.",
-    link: { label: "Simulador de Investimento", to: "/ferramentas/investimento" },
+      "Sim: o que importa a prazo é o retorno acima da inflação (retorno real). Um investimento que rende 2% com inflação de 3% perde poder de compra, apesar do número crescer. O simulador de investimento permite comparar o retorno com a inflação.",
+    link: { label: "Simulador de investimento", to: "/ferramentas/investimento" },
     relatedIds: ["interest-10", "interest-09"],
   },
   {
@@ -130,8 +130,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["acoes", "empresa", "socio", "mercado", "valor"],
     answer:
-      "Uma ação é uma pequena fatia de propriedade de uma empresa: quem a possui é sócio e participa nos resultados (para cima ou para baixo). O valor das ações sobe e desce conforme as expectativas sobre a empresa — por isso são consideradas de risco.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Uma ação é uma pequena fatia de propriedade de uma empresa: quem a possui é sócio e participa nos resultados (para cima ou para baixo). O valor das ações sobe e desce conforme o que se espera da empresa. Por isso são um investimento de risco.",
+    link: { label: "Aula: A bolsa (9.º ano)", to: "/percursos/9-ano/a-bolsa" },
     relatedIds: ["investing-02", "investing-09"],
   },
   {
@@ -147,7 +147,7 @@ export const investingFaq: FaqEntry[] = [
     keywords: ["carteira", "conjunto", "diversificacao", "investimentos"],
     answer:
       "Carteira é o conjunto de tudo o que uma pessoa tem investido: ações, depósitos, fundos e outras aplicações. Uma carteira equilibrada combina riscos diferentes, para que nenhuma parte isolada decida o resultado total.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+    link: { label: "Aula: Diversificar (9.º ano)", to: "/percursos/9-ano/diversificar" },
     relatedIds: ["investing-04", "investing-01"],
   },
   {
@@ -162,8 +162,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["devo", "investir", "conselho", "decisao", "comecar", "seguro"],
     answer:
-      "O ContaComigo não dá conselhos de investimento — essa decisão depende da tua situação, objetivos e tolerância ao risco. O que a plataforma oferece são os conceitos: risco, retorno, diversificação, custos e prazo. Com essas ferramentas, a decisão informada é tua.",
-    link: { label: "Simulador de Investimento", to: "/ferramentas/investimento" },
+      "O ContaComigo não dá conselhos de investimento. A decisão depende da tua situação, dos teus objetivos e do risco que aceitas. Aqui podes aprender o que são o risco, os custos e a diversificação, e decidir com mais informação.",
+    link: { label: "Simulador de investimento", to: "/ferramentas/investimento" },
     relatedIds: ["investing-02", "investing-01"],
   },
   {
@@ -178,8 +178,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["idade", "comecar", "menor", "investir", "adulto"],
     answer:
-      "Muitas formas de investimento exigem maioridade ou acompanhamento de um adulto — as regras exatas mudam com o tempo e por produto. O que nunca é cedo demais é aprender os conceitos: o módulo Risco, investimento e planeamento prepara essa base.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Muitos investimentos só se podem fazer a partir dos 18 anos ou com um adulto, e as regras mudam com o produto. Mas podes aprender já como funcionam.",
+    link: { label: "Aula: A bolsa (9.º ano)", to: "/percursos/9-ano/a-bolsa" },
     relatedIds: ["investing-01", "housing-retirement-06"],
   },
   {
@@ -194,14 +194,14 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["lucro", "prejuizo", "ganhar", "perder", "resultado"],
     answer:
-      "Lucro é quando o valor final fica acima do que aplicaste; prejuízo é o contrário. Nos investimentos com risco, ambos são possíveis — e por isso o prazo e a diversificação importam: dão tempo e espaço para amortecer oscilações.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Lucro é quando o valor final fica acima do que aplicaste; prejuízo é o contrário. Nos investimentos com risco, os dois são possíveis. Ter tempo e diversificar ajuda a aguentar as descidas.",
+    link: { label: "Aula: Risco, rendibilidade e liquidez (9.º ano)", to: "/percursos/9-ano/risco-rendibilidade-e-liquidez" },
     relatedIds: ["investing-02", "investing-04"],
   },
   {
     id: "investing-13",
     category: "investing",
-    question: "Por que promessas de ganhos fáceis são sinais de alerta?",
+    question: "Porque é que devo desconfiar de promessas de ganho fácil?",
     variations: [
       "ganhar dinheiro rapido e possivel",
       "promessas de lucro garantido sao veridicas",
@@ -210,8 +210,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["garantido", "facil", "esquema", "burla", "alerta"],
     answer:
-      "Retorno alto sem risco não existe na economia real — promessas nesse sentido são o sinal mais comum de esquemas e burlas. Antes de acreditar, pergunta: quem paga este retorno e com quê? O módulo de risco e a categoria de segurança desenvolvem estes sinais.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "Porque um ganho alto sem risco não existe, e é isso que muitas burlas prometem. Antes de acreditares, pergunta de onde vem o dinheiro e quem o paga.",
+    link: { label: "Aula: Investimentos-milagre (9.º ano)", to: "/percursos/9-ano/investimentos-milagre" },
     relatedIds: ["security-04", "investing-03"],
   },
   {
@@ -226,8 +226,8 @@ export const investingFaq: FaqEntry[] = [
     ],
     keywords: ["horizonte", "temporal", "prazo", "anos", "aplicar"],
     answer:
-      "Horizonte temporal é o tempo durante o qual o dinheiro fica aplicado, antes de precisares dele. Horizontes longos toleram mais risco (há tempo para recuperar de quedas); horizontes curtos pedem mais segurança. É um dos primeiros critérios ensinados no planeamento.",
-    link: { label: "Módulo: Risco, investimento e planeamento financeiro", to: "/percursos/secundario/risco-investimento-e-planeamento-financeiro" },
+      "É o tempo que o dinheiro fica aplicado antes de precisares dele. Com muitos anos pela frente, podes ter tempo para recuperar de uma queda. Com pouco tempo, convém mais segurança.",
+    link: { label: "Aula: Risco, rendibilidade e liquidez (9.º ano)", to: "/percursos/9-ano/risco-rendibilidade-e-liquidez" },
     relatedIds: ["investing-02", "housing-retirement-06"],
   },
 ];

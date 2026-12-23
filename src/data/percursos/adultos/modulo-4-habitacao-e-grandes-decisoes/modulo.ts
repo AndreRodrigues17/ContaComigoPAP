@@ -68,14 +68,14 @@ export const modulo4: Module = buildModule(
       {
         id: "pergunta-4-2",
         type: "true-false",
-        prompt: "O IMT e o imposto de selo são pagos todos os anos, enquanto a casa for propriedade da pessoa.",
+        prompt: "O IMT e o imposto do selo são pagos todos os anos, enquanto a casa for propriedade da pessoa.",
         options: [
           { id: "opt-verdadeiro", label: "Verdadeiro" },
           { id: "opt-falso", label: "Falso" },
         ],
         correctOptionId: "opt-falso",
         explanation:
-          "O IMT e o imposto de selo são pagos uma única vez, na compra. O IMI é que é pago todos os anos.",
+          "O IMT e o imposto do selo são pagos uma única vez, na compra. O IMI é que é pago todos os anos.",
       },
       {
         id: "pergunta-4-3",
@@ -84,7 +84,7 @@ export const modulo4: Module = buildModule(
         options: [
           { id: "opt-a", label: "Só a cor do carro" },
           { id: "opt-b", label: "Seguro, combustível, manutenção e impostos" },
-          { id: "opt-c", label: "Nada — se o preço é igual, o custo total também é" },
+          { id: "opt-c", label: "Nada: se o preço é igual, o custo total também é" },
         ],
         correctOptionId: "opt-b",
         explanation: "O custo total de propriedade vai muito além do preço de compra.",

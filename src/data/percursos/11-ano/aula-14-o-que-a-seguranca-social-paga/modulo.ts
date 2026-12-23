@@ -37,7 +37,7 @@ export const aula14: Module = buildModule(
         type: "match-pairs",
         title: "Quanto recebem?",
         instructions:
-          "Usa as regras da aula: 65% no desemprego, com o máximo de 1342,83 €, e 55% na doença, sem os 3 primeiros dias. Liga cada caso ao valor.",
+          "Usa as regras da aula: 65% no desemprego, com o máximo de 1342,83 €, e 55% na doença, sem os 3 primeiros dias. Aqui não contes com o limite dos 75% do líquido. Liga cada caso ao valor.",
         config: {
           pairs: [
             { id: "par-desemprego", term: "Desemprego, com 1000 € de referência", definition: "650 €" },
