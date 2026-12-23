@@ -16,8 +16,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["banco", "conta", "guardar", "dinheiro", "servicos"],
     answer:
-      "Um banco é uma instituição que guarda o dinheiro das pessoas em segurança, permite pagamentos e levantamentos, e empresta dinheiro a quem precisa (cobrando juros). O módulo Bancos e contas bancárias do 3.º Ciclo explica os serviços essenciais.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Um banco guarda o dinheiro das pessoas, permite fazer pagamentos e levantamentos, e empresta dinheiro a quem precisa. Quem pede emprestado paga juros.",
+    link: { label: "Aula: O que faz um banco (5.º ano)", to: "/percursos/5-ano/o-que-faz-um-banco" },
     relatedIds: ["banking-02", "banking-03"],
     popular: true,
   },
@@ -33,8 +33,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["conta", "bancaria", "abrir", "guardar", "iban"],
     answer:
-      "Uma conta bancária é onde o teu dinheiro fica registado em segurança, com um número único de identificação. Permite receber salário ou mesada, pagar e levantar dinheiro. Cada conta tem o seu movimento registado, que podes consultar a qualquer momento.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "É onde o teu dinheiro fica registado, com um número que só a tua conta tem. Serve para receberes o salário ou a mesada, pagares e levantares dinheiro. Podes ver todos os movimentos quando quiseres.",
+    link: { label: "Aula: A conta bancária (5.º ano)", to: "/percursos/5-ano/a-conta-bancaria" },
     relatedIds: ["banking-01", "banking-08"],
   },
   {
@@ -49,8 +49,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["cartao", "debito", "credito", "diferenca", "pagamento"],
     answer:
-      "O cartão de débito gasta dinheiro que já é teu: o valor sai da tua conta na hora. O cartão de crédito gasta dinheiro do banco, que pagas depois — se pagares atrasado, acrescentam-se juros. É a diferença entre usar o que tens e pedir emprestado.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Com o cartão de débito gastas dinheiro que já é teu: o valor sai logo da conta. Com o de crédito gastas dinheiro do banco, que pagas depois. Se não pagares tudo no prazo, pagas juros.",
+    link: { label: "Aula: Meios de pagamento (6.º ano)", to: "/percursos/6-ano/meios-de-pagamento" },
     relatedIds: ["banking-04", "credit-03"],
     popular: true,
   },
@@ -66,8 +66,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["cartao", "debito", "conta", "pagar", "saldo"],
     answer:
-      "O cartão de débito está ligado à tua conta bancária: quando pagas ou levantas dinheiro, o valor sai logo do teu saldo. Se o saldo não chegar, o pagamento normalmente não passa — é uma proteção contra gastar mais do que tens.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Está ligado à tua conta: quando pagas ou levantas dinheiro, o valor sai logo do saldo. Se o saldo não chegar, o pagamento normalmente não passa.",
+    link: { label: "Aula: Meios de pagamento (6.º ano)", to: "/percursos/6-ano/meios-de-pagamento" },
     relatedIds: ["banking-03", "security-02"],
   },
   {
@@ -82,14 +82,14 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["cartao", "credito", "emprestimo", "juros", "pagamento"],
     answer:
-      "O cartão de crédito permite pagar com dinheiro emprestado pelo banco: compras hoje e pagas no mês seguinte. Se não pagares tudo nessa altura, o valor em falta rende juros, que costumam ser altos. Por isso exige ainda mais planeamento do que o débito.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Deixa-te pagar com dinheiro emprestado pelo banco: compras hoje e pagas mais tarde, em regra no mês seguinte. Se não pagares tudo nessa altura, pagas juros sobre o que falta, e costumam ser altos.",
+    link: { label: "Aula: O cartão de crédito (8.º ano)", to: "/percursos/8-ano/o-cartao-de-credito" },
     relatedIds: ["banking-03", "credit-04"],
   },
   {
     id: "banking-06",
     category: "banking",
-    question: "O que é um caixa eletrónico?",
+    question: "O que é uma caixa automática (multibanco)?",
     variations: [
       "como levantar dinheiro no multibanco",
       "o que e um caixa eletronico",
@@ -98,8 +98,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["caixa", "eletronico", "levantar", "dinheiro", "cartao"],
     answer:
-      "Um caixa eletrónico é uma máquina que permite levantar dinheiro, consultar o saldo e pagar serviços usando o cartão e o código secreto (PIN). Levantar dinheiro da tua própria conta não custa juros — é o teu dinheiro a sair.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Uma caixa automática (o multibanco) deixa-te levantar dinheiro, ver o saldo e pagar serviços com o cartão e o PIN. Quando levantas dinheiro da tua conta com o cartão de débito, não pagas juros: o dinheiro já é teu.",
+    link: { label: "Aula: O multibanco (4.º ano)", to: "/percursos/4-ano/o-multibanco" },
     relatedIds: ["banking-04", "security-02"],
   },
   {
@@ -114,8 +114,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["iban", "conta", "transferencia", "identificar", "numero"],
     answer:
-      "O IBAN é o número internacional que identifica a tua conta bancária, para que o dinheiro acerte sempre no destino numa transferência. É como o código de morada da tua conta: partilhas-o para receberes, nunca serve para te tirarem dinheiro sozinho.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "O IBAN é o número que identifica a tua conta, para o dinheiro chegar ao sítio certo numa transferência. Podes partilhá-lo com quem te vai pagar. Vai vendo o extrato: se aparecer um débito direto que não autorizaste, fala com o banco.",
+    link: { label: "Aula: A conta bancária (5.º ano)", to: "/percursos/5-ano/a-conta-bancaria" },
     relatedIds: ["banking-02", "security-05"],
   },
   {
@@ -130,8 +130,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["poupar", "banco", "casa", "juros", "seguranca"],
     answer:
-      "Guardar no banco costuma ser mais seguro do que em casa (não se perde nem se rouba tão facilmente) e algumas contas ou depósitos rendem juros — o banco paga-te por lá deixares o dinheiro. O módulo Bancos e contas bancárias compara estas opções.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Podes. No banco o dinheiro costuma estar mais seguro do que em casa, e algumas contas e depósitos pagam juros.",
+    link: { label: "Aula: O banco paga-te? (5.º ano)", to: "/percursos/5-ano/o-banco-paga-te" },
     relatedIds: ["interest-01", "banking-10"],
   },
   {
@@ -146,8 +146,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["comissoes", "custos", "banco", "taxas", "manutencao"],
     answer:
-      "Comissões são valores que alguns bancos cobram por certos serviços, como a manutenção de cartões ou transferências específicas. Devem estar sempre descritas no quadro de serviços. Saber quais existem ajuda a evitar surpresas no extrato.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "São valores que o banco cobra por certos serviços, como a manutenção da conta, o cartão ou algumas transferências. Estão todas no preçário do banco. Se as conheceres antes, evitas surpresas no extrato.",
+    link: { label: "Aula: Comissões (7.º ano)", to: "/percursos/7-ano/comissoes" },
     relatedIds: ["investing-06", "banking-02"],
   },
   {
@@ -162,8 +162,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["seguro", "banco", "dinheiro", "fundo", "protecao"],
     answer:
-      "Os depósitos bancários têm proteção legal: existe um fundo que garante o dinheiro das pessoas até um determinado limite, mesmo se algo correr mal com o banco. É por isso que guardar poupanças no banco é, em regra, mais seguro do que guardá-las em casa.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "Sim. Se um banco tiver problemas, existe um fundo que protege os depósitos até 100 000 € por pessoa em cada banco. Por isso, guardar as poupanças no banco costuma ser mais seguro do que guardá-las em casa.",
+    link: { label: "Aula: O que faz um banco (5.º ano)", to: "/percursos/5-ano/o-que-faz-um-banco" },
     relatedIds: ["banking-08", "security-01"],
   },
   {
@@ -178,14 +178,14 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["transferencia", "conta", "enviar", "iban", "receber"],
     answer:
-      "Uma transferência move dinheiro de uma conta para outra, identificada pelo IBAN. Pode ser ordinária (leva algum horas ou dias) ou imediata (chega em segundos). Confere sempre o IBAN antes de confirmar — transferido é transferido.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "É passar dinheiro de uma conta para outra, com o IBAN. Uma transferência normal pode demorar algumas horas ou dias, e uma imediata chega em segundos. Confirma o IBAN antes de autorizares, porque depois é difícil voltar atrás.",
+    link: { label: "Aula: A conta bancária (5.º ano)", to: "/percursos/5-ano/a-conta-bancaria" },
     relatedIds: ["banking-07", "security-05"],
   },
   {
     id: "banking-12",
     category: "banking",
-    question: "Que critérios devo conhecer sobre escolher serviços bancários?",
+    question: "Como escolher um banco?",
     variations: [
       "como escolher um banco",
       "qual o melhor banco para jovens",
@@ -194,8 +194,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["escolher", "banco", "critérios", "comissoes", "servicos"],
     answer:
-      "O ContaComigo não recomenda bancos específicos — isso depende da tua situação. O que o percurso ensina são os critérios a comparar: comissões, serviços incluídos, facilidade de uso e apoio. Com os critérios claros, a escolha fica mais fácil.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "O ContaComigo não recomenda bancos. Compara as comissões, os serviços incluídos, a facilidade de uso e o apoio que cada um dá, e vê o que combina com a tua situação.",
+    link: { label: "Aula: Escolher um banco (10.º ano)", to: "/percursos/10-ano/escolher-um-banco" },
     relatedIds: ["banking-09", "about-05"],
   },
   {
@@ -210,8 +210,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["conta", "poupanca", "juros", "reservar", "levantar"],
     answer:
-      "Uma conta de poupança é uma conta feita para guardar dinheiro com menos tentação de gastar, e por isso costuma render alguns juros. Tem regras próprias de levantamento ou juros, que devem estar sempre claras antes de aderires.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "É uma conta feita para guardar dinheiro e, por isso, costuma pagar alguns juros. Lê as regras antes de a abrires, sobretudo quando podes levantar o dinheiro.",
+    link: { label: "Aula: Tipos de conta (7.º ano)", to: "/percursos/7-ano/tipos-de-conta" },
     relatedIds: ["banking-08", "interest-01"],
   },
   {
@@ -226,8 +226,8 @@ export const bankingFaq: FaqEntry[] = [
     ],
     keywords: ["extrato", "movimentos", "conta", "consultar", "historico"],
     answer:
-      "O extrato é a lista dos movimentos da tua conta: entradas, saídas, comissões e juros. Servir para conferir se tudo está certo e perceber para onde vai o dinheiro. Compará-lo com o teu orçamento é um hábito saudável.",
-    link: { label: "Módulo: Bancos e contas bancárias", to: "/percursos/3-ciclo/bancos-e-contas-bancarias" },
+      "É a lista dos movimentos da tua conta: entradas, saídas, comissões e juros. Serve para confirmares se está tudo certo e para veres para onde vai o dinheiro.",
+    link: { label: "Aula: O extrato bancário (7.º ano)", to: "/percursos/7-ano/o-extrato-bancario" },
     relatedIds: ["budget-15", "banking-09"],
   },
 ];

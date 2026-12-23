@@ -35,7 +35,7 @@ export const aula2: Module = buildModule(
         id: "atividade-formar-quantia",
         type: "coins",
         title: "Junta 2,85 €",
-        instructions: "Clica nas moedas até teres exatamente 2,85 €. Podes usar cada moeda as vezes que quiseres.",
+        instructions: "Escolhe moedas até teres exatamente 2,85 €. Podes usar cada moeda as vezes que quiseres.",
         config: {
           targetCents: 285,
           denominationsCents: [1, 2, 5, 10, 20, 50, 100, 200],

@@ -29,7 +29,7 @@ export const aula8: Module = buildModule(
       {
         id: "pergunta-8-1",
         type: "multiple-choice",
-        prompt: "Queres uns patins de 10 € e guardas 2 € por semana. Quantas semanas precisas?",
+        prompt: "Queres uns patins de 10 € e guardas 2 € por semana. De quantas semanas precisas?",
         options: [
           { id: "opt-a", label: "2 semanas" },
           { id: "opt-b", label: "5 semanas" },

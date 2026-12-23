@@ -16,8 +16,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["arrendar", "comprar", "casa", "habitacao", "melhor"],
     answer:
-      "Não há resposta única — depende de rendimento, estabilidade, planos e custos de cada opção, e por isso o ContaComigo não decide por ti. O que o percurso faz é pôr-te a comparar os dois cenários com números: renda contínua versus entrada, crédito e despesas fixas de casa.",
-    link: { label: "Módulo: Habitação e grandes decisões", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+      "Não há uma resposta para todos, e o ContaComigo não decide por ti. Depende do rendimento, da estabilidade e dos planos. Compara as duas contas: de um lado a renda, do outro a entrada, o crédito e as despesas da casa.",
+    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["credit-08", "housing-retirement-03"],
     popular: true,
   },
@@ -33,8 +33,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["custos", "casa", "despesas", "manutencao", "fixas"],
     answer:
-      "Além da renda ou da prestação, uma casa traz despesas de eletricidade, água, gás, condomínio, seguros, impostos e manutenção. Somadas, estas despesas pesam no orçamento — o módulo de habitação faz esta conta completa para abrir os olhos.",
-    link: { label: "Módulo: Habitação e grandes decisões", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+      "Além da renda ou da prestação, há eletricidade, água, gás, condomínio, seguros, impostos e manutenção. Soma tudo antes de decidires.",
+    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["housing-retirement-01", "budget-03"],
   },
   {
@@ -49,8 +49,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["credito", "habitacao", "considerar", "prazo", "esforco"],
     answer:
-      "O percurso ensina a olhar para três coisas: a taxa de esforço (a prestação não pode esmagar o orçamento), o prazo total (prazos longos pagam muito mais juros) e a estabilidade do rendimento. São critérios de avaliação — a decisão final é sempre tua.",
-    link: { label: "Módulo: Habitação e grandes decisões", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+      "Vê se a prestação cabe no orçamento, se o teu rendimento é estável e quanto tempo vais ficar a pagar. Prazos mais longos baixam a prestação, mas aumentam o total de juros.",
+    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["credit-08", "credit-12"],
   },
   {
@@ -65,8 +65,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["reforma", "aposentacao", "trabalhar", "idade", "rendimento"],
     answer:
-      "A reforma é a fase em que se deixa de trabalhar (por idade ou escolha) e o rendimento passa a vir de poupanças, de contribuições feitas ao longo da vida ou de ambos. Planeá-la com anos de antecedência é o tema do módulo Reforma, investimento e planeamento.",
-    link: { label: "Módulo: Reforma, investimento e planeamento", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
+      "É a altura em que se deixa de trabalhar e se passa a viver da pensão e das poupanças. Convém prepará-la com muitos anos de antecedência.",
+    link: { label: "Aula: Reforma, investimento e planeamento (Adultos)", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
     relatedIds: ["housing-retirement-05", "housing-retirement-06"],
     popular: true,
   },
@@ -82,8 +82,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["reforma", "pensao", "sistema", "contribuicoes", "estado"],
     answer:
-      "Num sistema de repartição, as contribuições de quem trabalha hoje pagam as reformas de quem já saiu — e as tuas serão pagas por quem vier depois. O valor depende dos anos e do rendimento contribuído. O módulo do percurso Adultos explica esta engrenagem.",
-    link: { label: "Módulo: Reforma, investimento e planeamento", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
+      "Os descontos de quem trabalha hoje pagam as reformas de quem já parou. As tuas serão pagas por quem trabalhar nessa altura. O valor depende dos anos de descontos e do que ganhaste.",
+    link: { label: "Aula: Reforma, investimento e planeamento (Adultos)", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
     relatedIds: ["taxes-07", "housing-retirement-04"],
   },
   {
@@ -98,8 +98,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["reforma", "comecar", "cedo", "compostos", "tempo"],
     answer:
-      "Quanto mais cedo, menos esforço mensal: é o efeito dos juros compostos — décadas de tempo multiplicam o efeito de aportes pequenos. O simulador de Juros Compostos deixa-te comparar começar aos 25 ou aos 45 com os mesmos aportes.",
-    link: { label: "Simulador de Juros Compostos", to: "/ferramentas/juros-compostos" },
+      "Quanto mais cedo começares, menos precisas de guardar por mês, porque os juros compostos têm mais tempo para render. No simulador de juros compostos podes comparar começar aos 25 e aos 45 com o mesmo reforço mensal.",
+    link: { label: "Simulador de juros compostos", to: "/ferramentas/juros-compostos" },
     relatedIds: ["housing-retirement-04", "interest-07"],
   },
   {
@@ -114,8 +114,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["plano", "futuro", "objetivos", "prazo", "financeiro"],
     answer:
-      "Um plano financeiro parte de objetivos concretos (quê, quanto, quando), depois organiza o orçamento para os alimentar, e revê-se de tempos a tempos. O módulo Planear o futuro financeiro do 3.º Ciclo conduz este exercício do início ao fim.",
-    link: { label: "Módulo: Planear o futuro financeiro", to: "/percursos/3-ciclo/planear-o-futuro-financeiro" },
+      "Começa por objetivos concretos: o quê, quanto e quando. Depois arranja espaço no orçamento para eles e revê o plano de vez em quando.",
+    link: { label: "Aula: Projeto final (12.º ano)", to: "/percursos/12-ano/projeto-final" },
     relatedIds: ["basics-13", "budget-06"],
   },
   {
@@ -130,8 +130,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["fundo", "emergencia", "investir", "antes", "reserva"],
     answer:
-      "A lógica ensinada no percurso é: primeiro a reserva para imprevistos (dinheiro disponível), depois aplicar o que sobrar a prazos mais longos. Assim, um imprevisto não te obriga a retirar investimentos na altura errada. O módulo Poupança e fundo de emergência explica esta ordem.",
-    link: { label: "Módulo: Poupança e fundo de emergência", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
+      "Nas aulas, a ordem é esta: primeiro o fundo de emergência, com dinheiro fácil de levantar, e só depois investimentos a prazos mais longos. Assim, um imprevisto não te obriga a vender na pior altura.",
+    link: { label: "Aula: Poupança e fundo de emergência (Adultos)", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
     relatedIds: ["budget-11", "investing-01"],
   },
   {
@@ -146,8 +146,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["objetivos", "longo", "prazo", "anos", "planear"],
     answer:
-      "Objetivos de longo prazo (uma casa, a educação, a reforma) funcionam melhor com três ingredientes claros: valor alvo, prazo e plano de aportes regulares. O módulo Poupar com objetivos mostra esta estrutura com prazos mais curtos — o raciocínio é o mesmo para prazos longos.",
-    link: { label: "Módulo: Poupar com objetivos", to: "/percursos/2-ciclo/poupar-com-objetivos" },
+      "Escreve quanto precisas, para quando e quanto vais pôr de lado por mês. A conta é a mesma de um objetivo curto, só que com mais anos.",
+    link: { label: "Aula: Projeto final (12.º ano)", to: "/percursos/12-ano/projeto-final" },
     relatedIds: ["basics-13", "housing-retirement-07"],
   },
   {
@@ -162,8 +162,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["planeamento", "vida", "fases", "prioridades", "mudanca"],
     answer:
-      "Cada fase de vida tem prioridades diferentes: estudar, primeiro emprego, casa, família, reforma. O planeamento é adaptar o orçamento e os objetivos a cada fase — sem esquecer a poupança, que serve a todas. O módulo Reforma, investimento e planeamento trata do fim desta linha do tempo.",
-    link: { label: "Módulo: Reforma, investimento e planeamento", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
+      "É adaptar o orçamento e os objetivos a cada fase: os estudos, o primeiro emprego, a casa, a família, a reforma. A poupança é útil em todas.",
+    link: { label: "Aula: Reforma, investimento e planeamento (Adultos)", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
     relatedIds: ["housing-retirement-07", "housing-retirement-04"],
   },
   {
@@ -178,15 +178,16 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["custo", "total", "credito", "casa", "juros"],
     answer:
-      "Em prazos de várias décadas, os juros somados podem aproximar-se (ou ultrapassar) o valor emprestado. Ver este número costuma ser um choque útil: mostra porque é que a entrada, o prazo e a taxa importam tanto. O simulador de Crédito deixa-te fazer esta conta.",
-    link: { label: "Simulador de Crédito", to: "/ferramentas/credito" },
+      "Em prazos de várias décadas, os juros somados podem aproximar-se (ou ultrapassar) o valor emprestado. Ver este número costuma ser um choque útil: mostra porque é que a entrada, o prazo e a taxa importam tanto. O simulador de crédito deixa-te fazer esta conta.",
+    link: { label: "Simulador de crédito", to: "/ferramentas/credito" },
     relatedIds: ["credit-11", "credit-08"],
   },
   {
     id: "housing-retirement-12",
     category: "housing-retirement",
-    question: "O que é o risco de vida e como me preparo?",
+    question: "Como me preparo para ficar sem rendimento?",
     variations: [
+      "o que e o risco de vida e como me preparo",
       "e se ficar sem rendimento de repente",
       "como me preparo para imprevistos grandes",
       "o que fazer se perder o emprego",
@@ -194,8 +195,8 @@ export const housingRetirementFaq: FaqEntry[] = [
     ],
     keywords: ["imprevisto", "rendimento", "perder", "preparar", "reserva"],
     answer:
-      "A preparação ensinada no percurso passa por três camadas: fundo de emergência acessível, proteções como a Segurança Social e seguros quando fazem sentido, e despesas fixas sob controlo. Assim o orçamento aguenta um período difícil sem recorrer a crédito de emergência.",
-    link: { label: "Módulo: Poupança e fundo de emergência", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
+      "Podes preparar-te com um fundo de emergência, com seguros quando fizerem sentido e com despesas fixas que consigas pagar se ganhares menos. A Segurança Social também pode ajudar, por exemplo com o subsídio de desemprego.",
+    link: { label: "Aula: Poupança e fundo de emergência (Adultos)", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
     relatedIds: ["budget-11", "taxes-08"],
   },
 ];

@@ -16,7 +16,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["contacomigo", "projeto", "plataforma", "educacao", "financas"],
     answer:
-      "O ContaComigo é uma plataforma educativa de literacia financeira em português: percursos de aprendizagem, simuladores e conquistas para aprender conceitos de finanças pessoais ao ritmo próprio. É gratuito, sem registos e funciona no navegador.",
+      "O ContaComigo ajuda-te a aprender a lidar com dinheiro. Tem percursos com aulas curtas, simuladores para fazeres contas e conquistas para veres o que já fizeste. É grátis, não precisas de registo e funciona no navegador.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["about-02", "about-03"],
     popular: true,
@@ -34,7 +34,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["gratis", "custa", "pagar", "preco", "gratuito"],
     answer:
-      "É totalmente gratuito: sem pagamentos, assinaturas ou publicidade. Tudo — percursos, simuladores, conquistas e este assistente — está disponível sem custos e sem precisar de conta.",
+      "Sim. Os percursos, os simuladores, as conquistas e este assistente são grátis. Não há publicidade nem subscrições, e não precisas de criar conta.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["about-01", "platform-18"],
   },
@@ -50,7 +50,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["quem", "criou", "projeto", "pap", "autor"],
     answer:
-      "O ContaComigo nasceu como um projeto pessoal de aprendizagem (um PAP), com o objetivo de tornar a literacia financeira acessível em português. A página Sobre conta a motivação e os princípios do projeto.",
+      "O ContaComigo nasceu como Prova de Aptidão Profissional (PAP), para tornar a literacia financeira mais acessível em português. A página Sobre explica o projeto.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["about-01", "about-04"],
   },
@@ -66,7 +66,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["publico", "criancas", "adultos", "idade", "iniciantes", "contacomigo"],
     answer:
-      "Para toda a gente: há percursos desde o 1.º ciclo até adultos, com linguagem adaptada a cada etapa. Serve tanto para começar do zero como para rever conceitos — ninguém precisa de conhecimentos prévios.",
+      "Para toda a gente. Há um percurso para cada ano, do 3.º ao 12.º, e um para adultos. Não precisas de saber nada antes de começar.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-05", "about-01"],
   },
@@ -82,7 +82,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["conselho", "aconselhamento", "assistente", "investir", "decisao"],
     answer:
-      "Não. O assistente explica conceitos e orienta-te para os percursos e simuladores, mas não dá conselhos financeiros nem recomendações pessoais — decisões sobre o teu dinheiro são tuas. É exatamente o que o aviso no topo da página recorda.",
+      "Não. O assistente explica conceitos e mostra-te aulas e simuladores, mas não diz o que deves fazer com o teu dinheiro. Essa decisão é tua.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["investing-10", "about-06"],
     popular: true,
@@ -99,7 +99,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["ia", "inteligencia", "artificial", "respostas", "escritas"],
     answer:
-      "Não é IA generativa. As respostas vêm de uma base de perguntas frequentes escrita a dedo pela equipa do projeto: o assistente apenas encontra a resposta mais próxima da tua pergunta. Se não houver resposta adequada, diz-o claramente em vez de inventar.",
+      "Não é IA generativa. As respostas foram escritas para o projeto, e o assistente procura a que mais se aproxima da tua pergunta. Se não encontrar nenhuma, diz-te.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["about-05", "platform-20"],
   },
@@ -115,7 +115,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "servidor", "internet", "dispositivo", "privacidade"],
     answer:
-      "Não. Não há servidores nem envio de dados: tudo o que escreves nos simuladores e percursos fica processado e guardado apenas no teu navegador. Podes confirmar e gerir isto na página da Conta.",
+      "Não. O que escreves nos simuladores e nas aulas fica só no teu navegador e não é enviado para nenhum servidor. Na página Conta podes exportar ou apagar os teus dados.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["security-11", "platform-15"],
   },
@@ -131,7 +131,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["escola", "professor", "aula", "alunos", "trabalho"],
     answer:
-      "Sim — a plataforma foi pensada para funcionar também em contexto de sala de aula: sem registos, gratuita e com percursos alinhados com as etapas escolares. Os alunos podem usá-la em qualquer dispositivo com navegador.",
+      "Sim. É grátis, não pede registo e tem um percurso para cada ano, do 3.º ao 12.º. Os alunos podem usá-lo em qualquer aparelho com navegador.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["about-01", "platform-02"],
   },

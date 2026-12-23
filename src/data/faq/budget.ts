@@ -17,7 +17,7 @@ export const budgetFaq: FaqEntry[] = [
     keywords: ["orcamento", "receitas", "despesas", "planear", "saldo"],
     answer:
       "Um orçamento é um plano que compara o que recebes (receitas) com o que gastas (despesas) num período, como um mês. Serve para saberes para onde vai o teu dinheiro e decidir com calma antes que ele desapareça.",
-    link: { label: "Simulador de Orçamento", to: "/ferramentas/orcamento" },
+    link: { label: "Simulador de orçamento", to: "/ferramentas/orcamento" },
     relatedIds: ["budget-06", "budget-02"],
     popular: true,
   },
@@ -33,8 +33,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["receitas", "rendimento", "entrada", "salario", "mesada"],
     answer:
-      "Receitas é todo o dinheiro que entra: o salário, a mesada, pequenos trabalhos ou juros que recebes. Num orçamento ficam do lado das entradas. O módulo Receitas e despesas mostra exemplos do dia a dia.",
-    link: { label: "Módulo: Receitas e despesas", to: "/percursos/2-ciclo/receitas-e-despesas" },
+      "São todo o dinheiro que entra: o salário, a mesada, pequenos trabalhos ou juros.",
+    link: { label: "Aula: Entradas e saídas (5.º ano)", to: "/percursos/5-ano/entradas-e-saidas" },
     relatedIds: ["budget-03", "budget-01"],
   },
   {
@@ -50,7 +50,7 @@ export const budgetFaq: FaqEntry[] = [
     keywords: ["despesas", "fixas", "mensal", "renda", "prestacao"],
     answer:
       "Despesas fixas são as que pagas todos os meses com um valor igual ou muito parecido: a renda, uma prestação ou um passe. Como são previsíveis, são as primeiras a reservar num orçamento.",
-    link: { label: "Simulador de Orçamento", to: "/ferramentas/orcamento" },
+    link: { label: "Simulador de orçamento", to: "/ferramentas/orcamento" },
     relatedIds: ["budget-04", "budget-01"],
   },
   {
@@ -66,7 +66,7 @@ export const budgetFaq: FaqEntry[] = [
     keywords: ["despesas", "variaveis", "mudam", "alimentacao", "lazer"],
     answer:
       "Despesas variáveis são as que mudam de valor de mês para mês, como a alimentação, os transportes ocasionais ou o lazer. Como oscilam, é aqui que costuma estar a margem para poupar mais ou menos.",
-    link: { label: "Simulador de Orçamento", to: "/ferramentas/orcamento" },
+    link: { label: "Simulador de orçamento", to: "/ferramentas/orcamento" },
     relatedIds: ["budget-03", "budget-05"],
   },
   {
@@ -81,8 +81,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["saldo", "receitas", "despesas", "positivo", "negativo"],
     answer:
-      "O saldo é a diferença entre receitas e despesas. Se for positivo, sobra dinheiro — ótimo para poupar; se for negativo, gastaste mais do que recebeste e é preciso ajustar. O simulador de Orçamento calcula o saldo por ti.",
-    link: { label: "Simulador de Orçamento", to: "/ferramentas/orcamento" },
+      "O saldo é a diferença entre receitas e despesas. Se for positivo, sobra dinheiro e podes poupar. Se for negativo, gastaste mais do que recebeste e tens de ajustar. O simulador de orçamento calcula o saldo por ti.",
+    link: { label: "Simulador de orçamento", to: "/ferramentas/orcamento" },
     relatedIds: ["budget-01", "budget-15"],
   },
   {
@@ -97,8 +97,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["orcamento", "fazer", "passos", "receitas", "despesas"],
     answer:
-      "Escreve tudo o que recebes, depois tudo o que gastas (fixas primeiro), e subtrai. Se sobrar, decide quanto queres poupar; se faltar, procura despesas para cortar. O módulo Fazer um orçamento simples guia-te, e o simulador de Orçamento faz as contas.",
-    link: { label: "Módulo: Fazer um orçamento simples", to: "/percursos/2-ciclo/fazer-um-orcamento-simples" },
+      "Escreve o que recebes e depois o que gastas, a começar pelas despesas fixas. Subtrai. Se sobrar, decide quanto queres poupar. Se faltar, vê o que podes cortar. O simulador de orçamento faz as contas por ti.",
+    link: { label: "Aula: O orçamento do mês (5.º ano)", to: "/percursos/5-ano/o-orcamento-do-mes" },
     relatedIds: ["budget-01", "budget-07"],
     popular: true,
   },
@@ -114,8 +114,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["orcamento", "familia", "casa", "despesas", "renda"],
     answer:
-      "O orçamento familiar organiza as receitas e despesas de toda a casa: rendimentos de quem trabalha, renda ou prestação, alimentação, transportes, escola e lazer. O módulo Orçamento familiar do percurso Adultos trabalha exatamente isto.",
-    link: { label: "Módulo: Orçamento familiar", to: "/percursos/adultos/orcamento-familiar" },
+      "Junta as receitas e as despesas de toda a casa: os rendimentos de quem trabalha, a renda ou a prestação, a alimentação, os transportes, a escola e o lazer.",
+    link: { label: "Aula: Orçamento familiar (Adultos)", to: "/percursos/adultos/orcamento-familiar" },
     relatedIds: ["budget-08", "budget-06"],
   },
   {
@@ -130,8 +130,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["mesada", "dividir", "plano", "guardar", "gastar", "partilhar"],
     answer:
-      "Uma boa forma de começar é dividir em três partes: guardar (para objetivos), gastar (do dia a dia) e, se quiseres, partilhar. O módulo O meu pequeno plano tem uma atividade para montares a tua divisão.",
-    link: { label: "Módulo: O meu pequeno plano", to: "/percursos/1-ciclo/o-meu-pequeno-plano" },
+      "Podes começar por dividi-la em partes: guardar para os teus objetivos, gastar no dia a dia e, se quiseres, partilhar.",
+    link: { label: "Aula: O meu dinheiro (5.º ano)", to: "/percursos/5-ano/o-meu-dinheiro" },
     relatedIds: ["basics-08", "basics-05"],
   },
   {
@@ -146,8 +146,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["taxa", "poupanca", "percentagem", "saldo", "rendimento"],
     answer:
-      "A taxa de poupança diz que percentagem do teu rendimento sobra depois das despesas. Por exemplo, se recebes 100 € e gastas 80 €, poupas 20% — o saldo dividido pelo rendimento. O simulador de Orçamento mostra-a automaticamente.",
-    link: { label: "Simulador de Orçamento", to: "/ferramentas/orcamento" },
+      "A taxa de poupança diz que percentagem do teu rendimento sobra depois das despesas. Por exemplo, se recebes 100 € e gastas 80 €, poupas 20%: divides o saldo pelo rendimento. O simulador de orçamento faz essa conta por ti.",
+    link: { label: "Simulador de orçamento", to: "/ferramentas/orcamento" },
     relatedIds: ["budget-05", "budget-12"],
   },
   {
@@ -163,7 +163,7 @@ export const budgetFaq: FaqEntry[] = [
     keywords: ["primeiro", "fixas", "prioridade", "pagar", "ordem"],
     answer:
       "Num orçamento equilibrado, as despesas fixas e essenciais ficam reservadas primeiro, porque são previsíveis e necessárias. O que sobrar pode ser dividido entre poupança e despesas variáveis, como lazer.",
-    link: { label: "Módulo: Orçamento pessoal", to: "/percursos/3-ciclo/orcamento-pessoal" },
+    link: { label: "Aula: Despesas fixas, variáveis e ocasionais (7.º ano)", to: "/percursos/7-ano/despesas-fixas-variaveis-e-ocasionais" },
     relatedIds: ["budget-03", "budget-06"],
   },
   {
@@ -178,8 +178,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["fundo", "emergencia", "reserva", "imprevistos", "meses"],
     answer:
-      "É um valor guardado só para imprevistos, como uma reparação ou uma despesa de saúde, para não precisares de pedir dinheiro emprestado. Uma referência comum é juntar o equivalente a alguns meses de despesas essenciais. O módulo Poupança e fundo de emergência explica como o construir.",
-    link: { label: "Módulo: Poupança e fundo de emergência", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
+      "É dinheiro guardado só para imprevistos, como uma reparação ou uma despesa de saúde. Assim não precisas de pedir emprestado. Uma referência comum é ter o equivalente a alguns meses de despesas essenciais.",
+    link: { label: "Aula: Poupança e fundo de emergência (Adultos)", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
     relatedIds: ["basics-06", "budget-12"],
     popular: true,
   },
@@ -195,8 +195,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["quanto", "poupar", "mes", "objetivo", "prazo"],
     answer:
-      "Não há um valor único: depende do que recebes, das tuas despesas e dos teus objetivos. A forma prática é fazer ao contrário — define o objetivo, o prazo e divide: quanto preciso por mês? O simulador de Poupança faz exatamente esta conta.",
-    link: { label: "Simulador de Poupança", to: "/ferramentas/poupanca" },
+      "Não há um valor certo para todos: depende do que recebes, do que gastas e do que queres. Escolhe um objetivo e um prazo, e vê quanto dá por mês. O simulador de poupança faz essa conta.",
+    link: { label: "Simulador de poupança", to: "/ferramentas/poupanca" },
     relatedIds: ["budget-09", "basics-13"],
   },
   {
@@ -211,8 +211,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["sobra", "extra", "poupar", "objetivo", "decidir"],
     answer:
-      "Dinheiro que sobra é uma oportunidade: podes reforçar a poupança, adiantar um objetivo ou reservar para imprevistos. Decidir isso de propósito (em vez de o deixar evaporar) é exatamente a vantagem de ter um orçamento.",
-    link: { label: "Simulador de Poupança", to: "/ferramentas/poupanca" },
+      "Podes reforçar a poupança, chegar mais cedo a um objetivo ou guardar para imprevistos. Se decidires logo o que fazer com ele, é menos provável que se gaste sem dares por isso.",
+    link: { label: "Simulador de poupança", to: "/ferramentas/poupanca" },
     relatedIds: ["budget-05", "budget-14"],
   },
   {
@@ -227,8 +227,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["nao chega", "negativo", "cortar", "ajustar", "despesas"],
     answer:
-      "Começa por ver para onde foi o dinheiro e procura despesas variáveis que possas reduzir (lazer, extras). Evita cobrir o buraco com crédito fácil, porque transforma saldo negativo em dívida com juros. O módulo Orçamento pessoal tem estratégias para equilibrar.",
-    link: { label: "Módulo: Orçamento pessoal", to: "/percursos/3-ciclo/orcamento-pessoal" },
+      "Vê primeiro para onde foi o dinheiro e procura despesas variáveis que possas reduzir. Evita tapar o buraco com crédito: o que falta este mês passa a ser uma dívida com juros.",
+    link: { label: "Aula: O orçamento do mês (5.º ano)", to: "/percursos/5-ano/o-orcamento-do-mes" },
     relatedIds: ["budget-05", "credit-05"],
   },
   {
@@ -243,8 +243,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["controlar", "gastos", "apontar", "acompanhar", "habito"],
     answer:
-      "Apontar (num caderno ou no telemóvel) tudo o que gastas durante duas semanas costuma ser revelador: quase sempre há surpresas. Com essa lista, o simulador de Orçamento ajuda-te a organizar por tipo e a ver o saldo do mês.",
-    link: { label: "Simulador de Orçamento", to: "/ferramentas/orcamento" },
+      "Aponta tudo o que gastas durante duas semanas, num caderno ou no telemóvel. Depois usa o simulador de orçamento para organizares a lista e veres o saldo do mês.",
+    link: { label: "Simulador de orçamento", to: "/ferramentas/orcamento" },
     relatedIds: ["budget-01", "budget-04"],
   },
   {
@@ -259,8 +259,8 @@ export const budgetFaq: FaqEntry[] = [
     ],
     keywords: ["gestao", "dinheiro", "financas", "habitos", "planeamento"],
     answer:
-      "Gestão do dinheiro é o conjunto de hábitos com que tratas o que recebes: planear, acompanhar, ajustar e poupar. O módulo Orçamento e gestão do dinheiro do Ensino Secundário junta tudo o que aprendeste nos simuladores e aplica ao teu dia a dia.",
-    link: { label: "Módulo: Orçamento e gestão do dinheiro", to: "/percursos/secundario/orcamento-e-gestao-do-dinheiro" },
+      "É o que fazes com o dinheiro todos os dias: planear, apontar o que gastas, corrigir o plano e poupar.",
+    link: { label: "Aula: O orçamento do mês (5.º ano)", to: "/percursos/5-ano/o-orcamento-do-mes" },
     relatedIds: ["budget-06", "budget-15"],
   },
 ];

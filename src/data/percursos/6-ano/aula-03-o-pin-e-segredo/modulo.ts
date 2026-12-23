@@ -37,7 +37,7 @@ export const aula3: Module = buildModule(
       {
         id: "pergunta-3-1",
         type: "multiple-choice",
-        prompt: "Recebes um e-mail do \"banco\" a pedir o teu PIN. O que fazes?",
+        prompt: "Recebes um email do \"banco\" a pedir o teu PIN. O que fazes?",
         options: [
           { id: "opt-a", label: "Não respondo e mostro a um adulto: é uma burla" },
           { id: "opt-b", label: "Respondo com o PIN" },

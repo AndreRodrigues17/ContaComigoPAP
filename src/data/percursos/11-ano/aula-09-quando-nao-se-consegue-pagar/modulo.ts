@@ -75,7 +75,7 @@ export const aula9: Module = buildModule(
       {
         id: "pergunta-9-3",
         type: "true-false",
-        prompt: "Durante o PERSI, o banco pode pôr o cliente em tribunal por causa desse atraso.",
+        prompt: "Durante o PERSI, o banco pode levar o cliente a tribunal por causa desse atraso.",
         options: [
           { id: "opt-verdadeiro", label: "Verdadeiro" },
           { id: "opt-falso", label: "Falso" },

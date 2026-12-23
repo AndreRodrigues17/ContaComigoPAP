@@ -37,7 +37,7 @@ export const aula7: Module = buildModule(
             { id: "par-preco", term: "Preço", definition: "O que pagas hoje" },
             { id: "par-qualidade", term: "Qualidade", definition: "Se o produto é bem feito e cumpre o que promete" },
             { id: "par-durabilidade", term: "Durabilidade", definition: "Quanto tempo o produto dura" },
-            { id: "par-custo-uso", term: "Custo por utilização", definition: "Preço a dividir pelo tempo de uso" },
+            { id: "par-custo-uso", term: "Custo por tempo de uso", definition: "Preço a dividir pelo tempo de uso" },
           ],
         },
       },

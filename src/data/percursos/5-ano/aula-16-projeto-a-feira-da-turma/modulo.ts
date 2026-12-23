@@ -46,7 +46,7 @@ export const aula16: Module = buildModule(
       {
         id: "pergunta-16-1",
         type: "multiple-choice",
-        prompt: "A feira vendeu 85 € e gastou 25 € em materiais. Qual foi o lucro?",
+        prompt: "A feira fez 85 € em vendas e gastou 25 € em materiais. Qual foi o lucro?",
         options: [
           { id: "opt-a", label: "25 €" },
           { id: "opt-b", label: "60 €" },

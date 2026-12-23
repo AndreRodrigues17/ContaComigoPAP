@@ -18,8 +18,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["dinheiro", "troca", "pagamento", "valor", "comprar"],
     answer:
-      "O dinheiro é o que usamos para trocar por coisas de que precisamos ou gostamos: comida, roupa, livros ou um bilhete de cinema. Serve também para guardar e planear o futuro. No 1.º Ciclo há um módulo inteiro sobre isto.",
-    link: { label: "Módulo: O que é o dinheiro?", to: "/percursos/1-ciclo/o-que-e-o-dinheiro" },
+      "É o que usamos para trocar por coisas de que precisamos ou de que gostamos: comida, roupa, livros ou um bilhete de cinema. Também o podemos guardar para usar mais tarde.",
+    link: { label: "Aula: O que é o dinheiro? (3.º ano)", to: "/percursos/3-ano/o-que-e-o-dinheiro" },
     relatedIds: ["basics-09", "basics-05"],
     popular: true,
   },
@@ -35,8 +35,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["moedas", "euro", "centimos", "cent", "valores"],
     answer:
-      "As moedas de euro são 1, 2, 5, 10, 20 e 50 cêntimos, mais 1 e 2 euros. Cem cêntimos juntinhos valem 1 euro. No módulo de moedas e notas do 1.º Ciclo podes praticar a juntar quantias com moedas de verdade (em desenho).",
-    link: { label: "Módulo: Moedas e notas", to: "/percursos/1-ciclo/moedas-e-notas" },
+      "Há moedas de 1, 2, 5, 10, 20 e 50 cêntimos, e de 1 e 2 euros. Cem cêntimos são 1 euro. Na aula sobre moedas e notas podes treinar a juntar quantias.",
+    link: { label: "Aula: As moedas e notas do euro (3.º ano)", to: "/percursos/3-ano/moedas-e-notas-do-euro" },
     relatedIds: ["basics-03", "basics-04"],
   },
   {
@@ -51,8 +51,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["notas", "euro", "papel", "valores", "5", "10", "20", "50"],
     answer:
-      "As notas de euro mais comuns são de 5, 10, 20, 50 e 100 euros. Cada uma tem uma cor e um tamanho diferentes, para serem fáceis de distinguir. Podes treinar a reconhecê-las no módulo de moedas e notas.",
-    link: { label: "Módulo: Moedas e notas", to: "/percursos/1-ciclo/moedas-e-notas" },
+      "As notas mais usadas são as de 5, 10, 20 e 50 euros. Também há notas de 100 e de 200 euros, mas veem-se menos. Cada uma tem uma cor e um tamanho diferentes.",
+    link: { label: "Aula: As moedas e notas do euro (3.º ano)", to: "/percursos/3-ano/moedas-e-notas-do-euro" },
     relatedIds: ["basics-02"],
   },
   {
@@ -68,7 +68,7 @@ export const basicsFaq: FaqEntry[] = [
     keywords: ["troco", "pagar", "conta", "diferenca", "loja"],
     answer:
       "O troco é o dinheiro que recebes de volta quando pagas com mais do que a conta custa. Por exemplo: se pagares 5 € por algo de 3,50 €, recebes 1,50 € de troco. Saber contar o troco ajuda a perceber se está certo.",
-    link: { label: "Módulo: Moedas e notas", to: "/percursos/1-ciclo/moedas-e-notas" },
+    link: { label: "Aula: Pagar e receber o troco (3.º ano)", to: "/percursos/3-ano/pagar-e-receber-o-troco" },
     relatedIds: ["basics-02"],
   },
   {
@@ -84,8 +84,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["poupar", "poupanca", "guardar", "dinheiro", "futuro"],
     answer:
-      "Poupar é guardar uma parte do dinheiro que recebes, em vez de o gastar tudo, para usar mais tarde. Pode ser para um objetivo próximo (um livro) ou para algo grande (as férias). O módulo Aprender a poupar explica isto passo a passo.",
-    link: { label: "Módulo: Aprender a poupar", to: "/percursos/1-ciclo/aprender-a-poupar" },
+      "Poupar é guardar uma parte do dinheiro que recebes, em vez de o gastares todo. Podes poupar para uma coisa pequena, como um livro, ou para uma maior, como as férias.",
+    link: { label: "Aula: O mealheiro (3.º ano)", to: "/percursos/3-ano/o-mealheiro" },
     relatedIds: ["basics-06", "basics-13"],
     popular: true,
   },
@@ -101,8 +101,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["poupar", "importancia", "emergencia", "objetivo", "futuro"],
     answer:
-      "Poupar dá-te liberdade de escolha: permite fazer face a imprevistos (uma reparação, por exemplo) e atingir objetivos que custam mais do que o que recebes num mês. Mesmo quantias pequenas, guardadas regularmente, crescem com o tempo.",
-    link: { label: "Módulo: Aprender a poupar", to: "/percursos/1-ciclo/aprender-a-poupar" },
+      "Se poupares, consegues pagar um imprevisto, como uma reparação, e comprar coisas que custam mais do que o que recebes num mês. Mesmo valores pequenos vão somando.",
+    link: { label: "Aula: O mealheiro (3.º ano)", to: "/percursos/3-ano/o-mealheiro" },
     relatedIds: ["budget-11", "interest-03"],
   },
   {
@@ -117,8 +117,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["mealheiro", "guardar", "moedas", "cofre", "poupar"],
     answer:
-      "Um mealheiro é um sítio onde guardas moedas para ir juntando dinheiro aos poucos. No módulo Aprender a poupar há um mealheiro interativo onde podes simular guardar dinheiro semana a semana até atingir um objetivo.",
-    link: { label: "Módulo: Aprender a poupar", to: "/percursos/1-ciclo/aprender-a-poupar" },
+      "É um sítio onde vais juntando dinheiro aos poucos. Na aula O mealheiro podes experimentar guardar dinheiro semana a semana até chegares a um objetivo.",
+    link: { label: "Aula: O mealheiro (3.º ano)", to: "/percursos/3-ano/o-mealheiro" },
     relatedIds: ["basics-05", "basics-12"],
   },
   {
@@ -134,8 +134,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["mesada", "semanada", "receber", "organizar", "guardar", "gastar"],
     answer:
-      "A mesada (ou semanada) é o dinheiro que recebes em casa de forma regular, para gerires tu. O módulo O meu pequeno plano ensina a dividir a mesada em partes: guardar, gastar e até partilhar.",
-    link: { label: "Módulo: O meu pequeno plano", to: "/percursos/1-ciclo/o-meu-pequeno-plano" },
+      "A mesada ou semanada é o dinheiro que recebes em casa de forma regular e que és tu a gerir. Podes dividi-la em partes: guardar, gastar e, se quiseres, partilhar.",
+    link: { label: "Aula: O meu dinheiro (5.º ano)", to: "/percursos/5-ano/o-meu-dinheiro" },
     relatedIds: ["budget-08", "basics-05"],
   },
   {
@@ -151,15 +151,15 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["necessidade", "desejo", "preciso", "quero", "prioridade"],
     answer:
-      "Necessidades são aquilo de que precisamos mesmo para viver, como comida, roupa e materiais da escola. Desejos são os extras que nos dão gosto, como um gelado ou um brinquedo. O módulo Preciso ou quero? desafia-te a classificar vários exemplos.",
-    link: { label: "Módulo: Preciso ou quero?", to: "/percursos/1-ciclo/preciso-ou-quero" },
+      "Necessidades são as coisas de que precisamos mesmo, como comida, roupa e material da escola. Desejos são os extras de que gostamos, como um gelado ou um brinquedo.",
+    link: { label: "Aula: Preciso ou quero? (3.º ano)", to: "/percursos/3-ano/preciso-ou-quero" },
     relatedIds: ["basics-10", "basics-11"],
     popular: true,
   },
   {
     id: "basics-10",
     category: "basics",
-    question: "Que exemplos são necessidades?",
+    question: "Quais são exemplos de necessidades?",
     variations: [
       "o que e uma necessidade exemplos",
       "da me exemplos de necessidades",
@@ -168,14 +168,14 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["necessidade", "exemplos", "comida", "saude", "casa"],
     answer:
-      "São necessidades, por exemplo, a comida, a água, a roupa, os materiais escolares e as despesas da casa. São coisas de que precisamos para viver e estudar. No exercício do percurso podes treinar esta distinção com exemplos do dia a dia.",
-    link: { label: "Módulo: Preciso ou quero?", to: "/percursos/1-ciclo/preciso-ou-quero" },
+      "A comida, a água, a roupa, o material escolar e as despesas da casa são necessidades. Precisamos delas para viver e estudar.",
+    link: { label: "Aula: Preciso ou quero? (3.º ano)", to: "/percursos/3-ano/preciso-ou-quero" },
     relatedIds: ["basics-09", "basics-11"],
   },
   {
     id: "basics-11",
     category: "basics",
-    question: "Que exemplos são desejos?",
+    question: "Quais são exemplos de desejos?",
     variations: [
       "o que e um desejo exemplos",
       "da me exemplos de desejos",
@@ -184,8 +184,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["desejo", "exemplos", "brinquedo", "gelado", "jogo"],
     answer:
-      "Desejos são os extras de que gostamos mas de que não precisamos para viver: um gelado na praia, um videojogo novo ou um brinquedo. Não são proibidos — o segredo é equilibrá-los com as necessidades e com a poupança.",
-    link: { label: "Módulo: Preciso ou quero?", to: "/percursos/1-ciclo/preciso-ou-quero" },
+      "Um gelado na praia, um videojogo novo ou um brinquedo são desejos: gostamos deles, mas conseguimos viver sem eles. Podes comprá-los, desde que sobre dinheiro para o que é preciso e para poupar.",
+    link: { label: "Aula: Preciso ou quero? (3.º ano)", to: "/percursos/3-ano/preciso-ou-quero" },
     relatedIds: ["basics-09", "basics-16"],
   },
   {
@@ -200,8 +200,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["poupar", "comecar", "pequeno", "habito", "semana"],
     answer:
-      "Começa por guardar uma parte pequena e fixa do que recebes, por exemplo 1 € de cada 5 €. Usa um mealheiro ou um frasco e define um objetivo visível. O mealheiro interativo do percurso mostra-te a evoluir semana a semana.",
-    link: { label: "Módulo: Aprender a poupar", to: "/percursos/1-ciclo/aprender-a-poupar" },
+      "Guarda uma parte pequena e fixa do que recebes, por exemplo 1 € de cada 5 €. Usa um mealheiro ou um frasco e escolhe um objetivo.",
+    link: { label: "Aula: O mealheiro (3.º ano)", to: "/percursos/3-ano/o-mealheiro" },
     relatedIds: ["basics-07", "basics-13"],
   },
   {
@@ -216,8 +216,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["objetivo", "meta", "poupanca", "prazo", "valor"],
     answer:
-      "Um objetivo de poupança diz quanto precisas (valor) e para quando (prazo). Por exemplo: 30 € para um livro daqui a 3 meses, o que dá 10 € por mês. O módulo Poupar com objetivos do 2.º Ciclo ensina a montar este plano.",
-    link: { label: "Módulo: Poupar com objetivos", to: "/percursos/2-ciclo/poupar-com-objetivos" },
+      "Precisas de um valor e de um prazo. Por exemplo: 30 € para um livro daqui a 3 meses dá 10 € por mês.",
+    link: { label: "Aula: Objetivos de poupança (5.º ano)", to: "/percursos/5-ano/objetivos-de-poupanca" },
     relatedIds: ["basics-05", "budget-12"],
   },
   {
@@ -232,8 +232,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["comparar", "precos", "comprar", "poupar", "oferta"],
     answer:
-      "O mesmo produto pode custar valores diferentes em sítios diferentes. Comparar preços antes de comprar poupa dinheiro para o mesmo valor exato. O módulo Comprar com cabeça ensina a comparar ofertas sem cair em tentações.",
-    link: { label: "Módulo: Comprar com cabeça", to: "/percursos/2-ciclo/comprar-com-cabeca" },
+      "O mesmo produto pode custar valores diferentes em cada loja. Se comparares antes, podes levar a mesma coisa e gastar menos.",
+    link: { label: "Aula: O mesmo produto, preços diferentes (3.º ano)", to: "/percursos/3-ano/o-mesmo-produto-precos-diferentes" },
     relatedIds: ["basics-15", "security-07"],
   },
   {
@@ -248,8 +248,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["preco", "loja", "custo", "diferenca", "margem"],
     answer:
-      "Cada loja tem custos próprios (transporte, espaço, pessoal) e escolhe a sua margem sobre o produto. Por isso o mesmo artigo pode custar mais num sítio do que noutro. É essa diferença que torna a comparação de preços uma boa prática.",
-    link: { label: "Módulo: Comprar com cabeça", to: "/percursos/2-ciclo/comprar-com-cabeca" },
+      "Cada loja tem os seus custos, como o transporte, o espaço e o pessoal, e escolhe quanto quer ganhar. Por isso o mesmo artigo pode custar mais num sítio do que noutro.",
+    link: { label: "Aula: O mesmo produto, preços diferentes (3.º ano)", to: "/percursos/3-ano/o-mesmo-produto-precos-diferentes" },
     relatedIds: ["basics-14", "interest-09"],
   },
   {
@@ -264,8 +264,8 @@ export const basicsFaq: FaqEntry[] = [
     ],
     keywords: ["gastar", "responsabilidade", "consciente", "decisao", "equilibrio"],
     answer:
-      "Gastar com responsabilidade é pensar antes de comprar: preciso mesmo? está dentro do meu orçamento? encontro melhor preço? Não é não gastar — é gastar de forma consciente, sem pôr em risco os teus objetivos.",
-    link: { label: "Módulo: Gastar com responsabilidade", to: "/percursos/1-ciclo/gastar-com-responsabilidade" },
+      "É pensar antes de comprar. Preciso mesmo disto? Cabe no meu orçamento? Há mais barato noutro sítio? Não quer dizer deixar de gastar.",
+    link: { label: "Aula: A regra das 48 horas (6.º ano)", to: "/percursos/6-ano/a-regra-das-48-horas" },
     relatedIds: ["basics-09", "basics-14"],
   },
 ];
