@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { keepNumbersTogether } from "../../utils/keepNumbersTogether";
 import "../../styles/Estilo-formula-ferramentas/FormulaBox.css";
 
 type FormulaBoxProps = {
@@ -19,7 +20,7 @@ export function FormulaBox({ formula, example }: FormulaBoxProps) {
         Como se calcula
       </h3>
       <p className="formula-box__formula">{formula}</p>
-      <p className="formula-box__example">{example}</p>
+      <p className="formula-box__example">{typeof example === "string" ? keepNumbersTogether(example) : example}</p>
     </section>
   );
 }

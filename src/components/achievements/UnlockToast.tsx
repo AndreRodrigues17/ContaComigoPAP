@@ -9,7 +9,7 @@ type UnlockToastProps = {
   onDismiss: () => void;
 };
 
-const AUTO_DISMISS_MS = 7000;
+const AUTO_DISMISS_MS = 10000;
 const MAX_SHOWN = 3;
 
 /**

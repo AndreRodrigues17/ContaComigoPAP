@@ -2,9 +2,11 @@ import {
   calculateEffortRate,
   calculateLoanInstallment,
   summarizeLoanScheduleByYear,
+  type LoanInstallmentRow,
   type LoanYearSummary,
 } from "../financialMath";
-import { parseEurosToCents, parsePercent, parsePositiveInteger } from "../money";
+import { parseEurosDetailed, parsePercentDetailed, parsePositiveIntegerDetailed } from "../money";
+import { euroMessage, percentMessage, wholeNumberMessage } from "./fieldMessages";
 import type { CalculationOutcome } from "./types";
 
 export type CreditTermUnit = "meses" | "anos";
@@ -34,10 +36,14 @@ export type CreditResult = {
   totalInterestCents: number;
   effortRatePercent: number | null;
   yearByYear: LoanYearSummary[];
+  /** Prestações mês a mês (tabela "Ver por: Meses"). */
+  schedule: LoanInstallmentRow[];
 };
 
 const MAX_PRINCIPAL_CENTS = 100_000_000_00;
 const MAX_MONTHS = 600;
+const MAX_YEARS = 50;
+const MAX_RATE_PERCENT = 1000; // limite largo, só para apanhar erros de digitação.
 
 /**
  * Valida e calcula o resultado do simulador de crédito. Reutiliza
@@ -48,30 +54,40 @@ const MAX_MONTHS = 600;
 export function calculateCreditTool(inputs: CreditRawInputs): CalculationOutcome<CreditRawInputs, CreditResult> {
   const errors: Partial<Record<keyof CreditRawInputs, string>> = {};
 
-  const principalCents = parseEurosToCents(inputs.principal, MAX_PRINCIPAL_CENTS);
-  if (principalCents === null || principalCents <= 0) {
-    errors.principal = "Escreve um montante maior do que zero, por exemplo 10000 ou 10000,00.";
+  const principal = parseEurosDetailed(inputs.principal, { maxCents: MAX_PRINCIPAL_CENTS });
+  if (!principal.ok) errors.principal = euroMessage(principal.problem, "o montante", "10000");
+
+  const rate = parsePercentDetailed(inputs.ratePercent, MAX_RATE_PERCENT);
+  if (!rate.ok) errors.ratePercent = percentMessage(rate.problem, "a taxa", "7", MAX_RATE_PERCENT);
+
+  const inYears = inputs.termUnit === "anos";
+  const term = parsePositiveIntegerDetailed(inputs.term, inYears ? MAX_YEARS : MAX_MONTHS);
+  if (!term.ok) {
+    errors.term = inYears
+      ? wholeNumberMessage(term.problem, "anos", "5", MAX_YEARS, `${MAX_YEARS} anos`)
+      : wholeNumberMessage(term.problem, "meses", "60", MAX_MONTHS, `${MAX_MONTHS} meses (50 anos)`);
   }
 
-  const ratePercent = parsePercent(inputs.ratePercent);
-  if (ratePercent === null) {
-    errors.ratePercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 7 ou 7,5 (0 também é válido).";
+  // Rendimento opcional: vazio = sem taxa de esforço.
+  const hasIncome = inputs.monthlyIncome.trim() !== "";
+  const income = hasIncome ? parseEurosDetailed(inputs.monthlyIncome, { maxCents: MAX_PRINCIPAL_CENTS }) : null;
+  if (income !== null && !income.ok) {
+    errors.monthlyIncome =
+      income.problem === "zero"
+        ? "O rendimento tem de ser maior do que zero. Se não quiseres calcular a taxa de esforço, deixa em branco."
+        : euroMessage(income.problem, "o rendimento", "1400");
   }
 
-  const termValue = parsePositiveInteger(inputs.term, inputs.termUnit === "anos" ? 50 : MAX_MONTHS);
-  if (termValue === null) {
-    errors.term = inputs.termUnit === "anos" ? "Escreve um prazo entre 1 e 50 anos." : `Escreve um prazo entre 1 e ${MAX_MONTHS} meses.`;
-  }
-
-  const monthlyIncomeCents =
-    inputs.monthlyIncome.trim() === "" ? null : parseEurosToCents(inputs.monthlyIncome, MAX_PRINCIPAL_CENTS);
-  if (inputs.monthlyIncome.trim() !== "" && (monthlyIncomeCents === null || monthlyIncomeCents <= 0)) {
-    errors.monthlyIncome = "Escreve um rendimento maior do que zero, ou deixa em branco se não quiseres calcular a taxa de esforço.";
-  }
-
-  if (principalCents === null || ratePercent === null || termValue === null) {
+  // Qualquer erro impede o resultado (antes, montante 0 dava prestação 0 e
+  // um rendimento inválido era ignorado sem aviso).
+  if (!principal.ok || !rate.ok || !term.ok || (income !== null && !income.ok)) {
     return { ok: false, errors };
   }
+
+  const principalCents = principal.value;
+  const ratePercent = rate.value;
+  const termValue = term.value;
+  const monthlyIncomeCents = income !== null && income.ok ? income.value : null;
 
   const months = inputs.termUnit === "anos" ? termValue * 12 : termValue;
   const { paymentCents, totalPaidCents, totalInterestCents, schedule } = calculateLoanInstallment(
@@ -94,6 +110,7 @@ export function calculateCreditTool(inputs: CreditRawInputs): CalculationOutcome
       totalInterestCents,
       effortRatePercent,
       yearByYear: summarizeLoanScheduleByYear(schedule),
+      schedule,
     },
   };
 }

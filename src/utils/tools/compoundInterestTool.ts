@@ -1,5 +1,6 @@
 import { calculateCompoundInterest, type CompoundInterestYear } from "../financialMath";
-import { parseEurosToCents, parsePercent, parsePositiveInteger } from "../money";
+import { parseEurosDetailed, parsePercentDetailed, parsePositiveIntegerDetailed } from "../money";
+import { euroMessage, percentMessage, wholeNumberMessage, MAX_RESULT_CENTS, RESULT_TOO_BIG_MESSAGE } from "./fieldMessages";
 import type { CalculationOutcome } from "./types";
 
 export type CompoundingFrequency = "annual" | "monthly";
@@ -71,6 +72,7 @@ export function buildCompoundSummary(
 
 const MAX_CAPITAL_CENTS = 100_000_000_00;
 const MAX_YEARS = 100;
+const MAX_RATE_PERCENT = 1000; // limite largo, só para apanhar erros de digitação.
 
 /**
  * Valida e calcula o resultado do simulador de juro composto.
@@ -82,32 +84,44 @@ export function calculateCompoundInterestTool(
 ): CalculationOutcome<CompoundInterestRawInputs, CompoundInterestResult> {
   const errors: Partial<Record<keyof CompoundInterestRawInputs, string>> = {};
 
-  const capitalCents = parseEurosToCents(inputs.capital, MAX_CAPITAL_CENTS);
-  if (capitalCents === null || capitalCents <= 0) {
-    errors.capital = "Escreve um capital maior do que zero, por exemplo 1000 ou 1000,00.";
-  }
+  // Capital 0 é aceite (começar do zero e só fazer reforços), mas não junto com reforço 0.
+  const capital = parseEurosDetailed(inputs.capital, { maxCents: MAX_CAPITAL_CENTS, allowZero: true });
+  if (!capital.ok) errors.capital = euroMessage(capital.problem, "o capital inicial", "1000");
 
-  const ratePercent = parsePercent(inputs.ratePercent);
-  if (ratePercent === null) {
-    errors.ratePercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 5 ou 5,5.";
-  }
+  const rate = parsePercentDetailed(inputs.ratePercent, MAX_RATE_PERCENT);
+  if (!rate.ok) errors.ratePercent = percentMessage(rate.problem, "a taxa de juro", "5", MAX_RATE_PERCENT);
 
-  const years = parsePositiveInteger(inputs.years, MAX_YEARS);
-  if (years === null) {
-    errors.years = `Escreve um prazo entre 1 e ${MAX_YEARS} anos.`;
-  }
+  const parsedYears = parsePositiveIntegerDetailed(inputs.years, MAX_YEARS);
+  if (!parsedYears.ok) errors.years = wholeNumberMessage(parsedYears.problem, "anos", "10", MAX_YEARS, `${MAX_YEARS} anos`);
 
-  const monthlyContributionCents =
-    inputs.monthlyContribution.trim() === "" ? 0 : parseEurosToCents(inputs.monthlyContribution, MAX_CAPITAL_CENTS);
-  if (monthlyContributionCents === null) {
-    errors.monthlyContribution = "Escreve um valor maior ou igual a zero, por exemplo 0 ou 100,00.";
-  }
+  // Opcional: vazio conta como 0.
+  const monthly =
+    inputs.monthlyContribution.trim() === ""
+      ? ({ ok: true, value: 0 } as const)
+      : parseEurosDetailed(inputs.monthlyContribution, { maxCents: MAX_CAPITAL_CENTS, allowZero: true });
+  if (!monthly.ok) errors.monthlyContribution = euroMessage(monthly.problem, "o reforço mensal", "100");
 
-  if (capitalCents === null || ratePercent === null || years === null || monthlyContributionCents === null) {
+  if (!capital.ok || !rate.ok || !parsedYears.ok || !monthly.ok) {
     return { ok: false, errors };
   }
 
+  const capitalCents = capital.value;
+  const ratePercent = rate.value;
+  const years = parsedYears.value;
+  const monthlyContributionCents = monthly.value;
+
+  if (capitalCents === 0 && monthlyContributionCents === 0) {
+    return {
+      ok: false,
+      errors: { capital: "Escreve um capital inicial ou um reforço mensal maior do que zero." },
+    };
+  }
+
   const compound = calculateCompoundInterest(capitalCents, ratePercent, years, monthlyContributionCents, inputs.frequency);
+
+  if (!Number.isFinite(compound.finalTotalCents) || compound.finalTotalCents > MAX_RESULT_CENTS) {
+    return { ok: false, errors: { ratePercent: RESULT_TOO_BIG_MESSAGE } };
+  }
 
   return {
     ok: true,

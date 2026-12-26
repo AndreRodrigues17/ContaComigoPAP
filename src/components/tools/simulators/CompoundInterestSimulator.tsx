@@ -5,6 +5,7 @@ import { ResultSummary } from "../ResultSummary";
 import { DataTable } from "../DataTable";
 import { FormulaBox } from "../FormulaBox";
 import { ToolLayout } from "../ToolLayout";
+import { summarizeRows, YEAR_SUMMARY } from "../../../utils/tools/tableSummary";
 import { LineChart } from "../../LineChart";
 import { formatCents, formatPercent } from "../../../utils/money";
 import {
@@ -24,11 +25,13 @@ import {
 export function CompoundInterestSimulator() {
   const [inputs, setInputs] = useState<CompoundInterestRawInputs>(COMPOUND_INTEREST_DEFAULT_INPUTS);
   const outcome = calculateCompoundInterestTool(inputs);
+  const summaryTable = summarizeRows(outcome.ok ? outcome.result.summary : [], (row) => row.year, YEAR_SUMMARY);
   const handleReset = (): void => setInputs(COMPOUND_INTEREST_DEFAULT_INPUTS);
 
   return (
     <ToolLayout
       onReset={handleReset}
+      stickyResult={outcome.ok ? { label: "Valor final", value: formatCents(outcome.result.finalTotalCents) } : undefined}
       formSection={
         <>
           <EuroInput
@@ -39,6 +42,7 @@ export function CompoundInterestSimulator() {
             errorMessage={!outcome.ok ? outcome.errors.capital : undefined}
             placeholder="1000,00"
           />
+          <div className="tool-field-pair">
           <NumberField
             id="juros-compostos-taxa"
             label="Taxa de juro anual"
@@ -58,6 +62,7 @@ export function CompoundInterestSimulator() {
             placeholder="10"
             helpText="Entre 1 e 100 anos."
           />
+          </div>
           <EuroInput
             id="juros-compostos-entrada-mensal"
             label="Reforço mensal (opcional)"
@@ -118,37 +123,34 @@ export function CompoundInterestSimulator() {
                     displayValue: formatCents(row.totalCents),
                   })),
                 },
+                {
+                  // O espaço entre as duas linhas são os juros ganhos.
+                  id: "colocado",
+                  label: "Total que puseste",
+                  colorVar: "--color-secondary",
+                  dashArray: "6 4",
+                  markerShape: "square",
+                  points: outcome.result.summary.map((row) => ({
+                    x: `Ano ${row.year}`,
+                    y: row.placedCents,
+                    displayValue: formatCents(row.placedCents),
+                  })),
+                },
               ]}
             />
-            {/* Resumo acumulado no formato "Ano | Dinheiro colocado | Juros
-                ganhos | Total" (só juro composto). */}
+            {/* Tabela única: "Ano | Total que puseste | Juros ganhos | Total" (valores acumulados). */}
             <DataTable
-              caption="Total que puseste, juros ganhos e total, ano a ano com juro composto"
+              caption={summaryTable.isSummary ? "Total que puseste, juros ganhos e total, com juro composto (resumo)" : "Total que puseste, juros ganhos e total, ano a ano com juro composto"}
               columns={[
                 { id: "ano", header: "Ano" },
                 { id: "colocado", header: "Total que puseste" },
                 { id: "ganhos", header: "Juros ganhos" },
                 { id: "total", header: "Total" },
               ]}
-              rows={outcome.result.summary.map((row) => ({
+              rows={summaryTable.rows.map((row) => ({
                 ano: row.year,
                 colocado: formatCents(row.placedCents),
                 ganhos: formatCents(row.interestCents),
-                total: formatCents(row.totalCents),
-              }))}
-            />
-            <DataTable
-              caption="Evolução ano a ano com juro composto"
-              columns={[
-                { id: "ano", header: "Ano" },
-                { id: "entradas", header: "Reforços no ano" },
-                { id: "juros", header: "Juro no ano" },
-                { id: "total", header: "Total acumulado" },
-              ]}
-              rows={outcome.result.yearByYear.map((row) => ({
-                ano: row.year,
-                entradas: formatCents(row.contributionsCents),
-                juros: formatCents(row.interestCents),
                 total: formatCents(row.totalCents),
               }))}
             />
@@ -164,9 +166,14 @@ export function CompoundInterestSimulator() {
           formula="A cada período, os juros incidem sobre capital + juros já acumulados (não só sobre o capital inicial)."
           example={
             outcome.ok
-              ? `Neste exemplo, a ${formatPercent(outcome.result.ratePercent)} ao ano, ${formatCents(
-                  outcome.result.capitalCents,
-                )} tornam-se ${formatCents(outcome.result.finalTotalCents)} ao fim de ${outcome.result.years} anos.`
+              ? `Neste exemplo, a ${formatPercent(outcome.result.ratePercent)} ao ano, ${[
+                  outcome.result.capitalCents > 0 ? formatCents(outcome.result.capitalCents) : null,
+                  outcome.result.monthlyContributionCents > 0
+                    ? `${formatCents(outcome.result.monthlyContributionCents)} por mês`
+                    : null,
+                ]
+                  .filter((part) => part !== null)
+                  .join(" mais ")} tornam-se ${formatCents(outcome.result.finalTotalCents)} ao fim de ${outcome.result.years} ${outcome.result.years === 1 ? "ano" : "anos"}.`
               : "Preenche os valores para veres o exemplo com os teus números."
           }
         />

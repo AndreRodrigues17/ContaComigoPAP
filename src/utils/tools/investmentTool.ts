@@ -1,5 +1,12 @@
 import { calculateCompoundInterest, calculateRealValue, type CompoundInterestYear } from "../financialMath";
-import { parseEurosToCents, parsePercent, parsePositiveInteger } from "../money";
+import { parseEurosDetailed, parsePercentDetailed, parsePositiveIntegerDetailed } from "../money";
+import {
+  MAX_RESULT_CENTS,
+  RESULT_TOO_BIG_MESSAGE,
+  euroMessage,
+  percentMessage,
+  wholeNumberMessage,
+} from "./fieldMessages";
 import type { CalculationOutcome } from "./types";
 
 export type InvestmentRawInputs = {
@@ -39,6 +46,7 @@ export type InvestmentResult = {
 
 const MAX_AMOUNT_CENTS = 100_000_000_00;
 const MAX_YEARS = 80;
+const MAX_RATE_PERCENT = 1000; // limite largo, só para apanhar erros de digitação.
 
 /**
  * Valida e calcula o resultado do simulador de investimento: valor final
@@ -53,47 +61,55 @@ export function calculateInvestmentTool(
 ): CalculationOutcome<InvestmentRawInputs, InvestmentResult> {
   const errors: Partial<Record<keyof InvestmentRawInputs, string>> = {};
 
-  const initialAmountCents = parseEurosToCents(inputs.initialAmount, MAX_AMOUNT_CENTS);
-  if (initialAmountCents === null || initialAmountCents < 0) {
-    errors.initialAmount = "Escreve um valor maior ou igual a zero, por exemplo 5000 ou 5000,00.";
+  // Valor inicial 0 é aceite (começar do zero e só fazer reforços), mas não junto com reforço 0.
+  const initial = parseEurosDetailed(inputs.initialAmount, { maxCents: MAX_AMOUNT_CENTS, allowZero: true });
+  if (!initial.ok) errors.initialAmount = euroMessage(initial.problem, "o valor inicial", "5000");
+
+  // Opcionais: vazio conta como 0.
+  const monthly =
+    inputs.monthlyContribution.trim() === ""
+      ? ({ ok: true, value: 0 } as const)
+      : parseEurosDetailed(inputs.monthlyContribution, { maxCents: MAX_AMOUNT_CENTS, allowZero: true });
+  if (!monthly.ok) errors.monthlyContribution = euroMessage(monthly.problem, "o reforço mensal", "100");
+
+  const returnRate = parsePercentDetailed(inputs.annualReturnPercent, MAX_RATE_PERCENT);
+  if (!returnRate.ok) {
+    errors.annualReturnPercent = percentMessage(returnRate.problem, "o retorno anual", "6", MAX_RATE_PERCENT);
   }
 
-  const monthlyContributionCents =
-    inputs.monthlyContribution.trim() === "" ? 0 : parseEurosToCents(inputs.monthlyContribution, MAX_AMOUNT_CENTS);
-  if (monthlyContributionCents === null) {
-    errors.monthlyContribution = "Escreve um valor maior ou igual a zero, por exemplo 0 ou 100,00.";
+  const parsedYears = parsePositiveIntegerDetailed(inputs.years, MAX_YEARS);
+  if (!parsedYears.ok) errors.years = wholeNumberMessage(parsedYears.problem, "anos", "20", MAX_YEARS, `${MAX_YEARS} anos`);
+
+  const fee =
+    inputs.annualFeePercent.trim() === ""
+      ? ({ ok: true, value: 0 } as const)
+      : parsePercentDetailed(inputs.annualFeePercent, MAX_RATE_PERCENT);
+  if (!fee.ok) errors.annualFeePercent = percentMessage(fee.problem, "a comissão anual", "1", MAX_RATE_PERCENT);
+
+  const inflation =
+    inputs.annualInflationPercent.trim() === ""
+      ? ({ ok: true, value: 0 } as const)
+      : parsePercentDetailed(inputs.annualInflationPercent, MAX_RATE_PERCENT);
+  if (!inflation.ok) {
+    errors.annualInflationPercent = percentMessage(inflation.problem, "a inflação anual", "2", MAX_RATE_PERCENT);
   }
 
-  const annualReturnPercent = parsePercent(inputs.annualReturnPercent);
-  if (annualReturnPercent === null) {
-    errors.annualReturnPercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 6 ou 6,5.";
-  }
-
-  const years = parsePositiveInteger(inputs.years, MAX_YEARS);
-  if (years === null) {
-    errors.years = `Escreve um prazo entre 1 e ${MAX_YEARS} anos.`;
-  }
-
-  const annualFeePercent = inputs.annualFeePercent.trim() === "" ? 0 : parsePercent(inputs.annualFeePercent);
-  if (annualFeePercent === null) {
-    errors.annualFeePercent = "Escreve uma comissão entre 0% e 1000%, por exemplo 0 ou 1,5.";
-  }
-
-  const annualInflationPercent =
-    inputs.annualInflationPercent.trim() === "" ? 0 : parsePercent(inputs.annualInflationPercent);
-  if (annualInflationPercent === null) {
-    errors.annualInflationPercent = "Escreve uma taxa entre 0% e 1000%, ou deixa em branco para 0.";
-  }
-
-  if (
-    initialAmountCents === null ||
-    monthlyContributionCents === null ||
-    annualReturnPercent === null ||
-    years === null ||
-    annualFeePercent === null ||
-    annualInflationPercent === null
-  ) {
+  if (!initial.ok || !monthly.ok || !returnRate.ok || !parsedYears.ok || !fee.ok || !inflation.ok) {
     return { ok: false, errors };
+  }
+
+  const initialAmountCents = initial.value;
+  const monthlyContributionCents = monthly.value;
+  const annualReturnPercent = returnRate.value;
+  const years = parsedYears.value;
+  const annualFeePercent = fee.value;
+  const annualInflationPercent = inflation.value;
+
+  if (initialAmountCents === 0 && monthlyContributionCents === 0) {
+    return {
+      ok: false,
+      errors: { initialAmount: "Escreve um valor inicial ou um reforço mensal maior do que zero." },
+    };
   }
 
   // Uma comissão igual ou superior ao retorno bruto é uma escolha válida a explorar
@@ -102,6 +118,11 @@ export function calculateInvestmentTool(
 
   const withFees = calculateCompoundInterest(initialAmountCents, netReturnPercent, years, monthlyContributionCents);
   const withoutFees = calculateCompoundInterest(initialAmountCents, annualReturnPercent, years, monthlyContributionCents);
+
+  // O valor sem comissões é o maior dos dois: se passar o limite, não dá para mostrar.
+  if (!Number.isFinite(withoutFees.finalTotalCents) || withoutFees.finalTotalCents > MAX_RESULT_CENTS) {
+    return { ok: false, errors: { annualReturnPercent: RESULT_TOO_BIG_MESSAGE } };
+  }
 
   const realFinalCents = calculateRealValue(withFees.finalTotalCents, annualInflationPercent, years);
 

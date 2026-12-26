@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { TablePeriodSwitch, type TablePeriod } from "../TablePeriodSwitch";
 import { NumberField } from "../NumberField";
 import { EuroInput } from "../../money/EuroInput";
 import { ResultSummary } from "../ResultSummary";
 import { DataTable } from "../DataTable";
 import { FormulaBox } from "../FormulaBox";
 import { ToolLayout } from "../ToolLayout";
+import { summarizeRows, MONTH_SUMMARY, YEAR_SUMMARY } from "../../../utils/tools/tableSummary";
 import { LineChart } from "../../LineChart";
 import { formatCents } from "../../../utils/money";
 import {
@@ -29,15 +31,36 @@ export function SavingsSimulator() {
   const handleReset = (): void => setInputs(SAVINGS_DEFAULT_INPUTS);
   const handleModeChange = (mode: SavingsMode): void => setInputs((current) => ({ ...current, mode }));
 
-  const summaryRows = outcome.ok
+  const mainResult = outcome.ok
+    ? {
+        label: inputs.mode === "por-mes" ? "Tempo até ao objetivo" : "Poupar por mês",
+        value:
+          inputs.mode === "por-mes"
+            ? `${outcome.result.months} ${outcome.result.months === 1 ? "mês" : "meses"}`
+            : formatCents(outcome.result.monthlyContributionCents),
+      }
+    : undefined;
+
+  const [tablePeriod, setTablePeriod] = useState<TablePeriod>("meses");
+  const monthTable = summarizeRows(outcome.ok ? outcome.result.series : [], (row) => row.month, MONTH_SUMMARY);
+  // Por anos: o total guardado no último mês de cada ano (o último ano pode
+  // ter menos de 12 meses, ex.: 18 meses = ano 1 e ano 2).
+  const yearlySeries = outcome.ok
     ? outcome.result.series
-        .filter((_, index, all) => index === 0 || index === all.length - 1 || (index + 1) % Math.max(1, Math.floor(all.length / 6)) === 0)
-        .map((row) => ({ mes: row.month, guardado: formatCents(row.savedCents) }))
+        .filter((row, index, all) => row.month % 12 === 0 || index === all.length - 1)
+        .map((row) => ({ year: Math.ceil(row.month / 12), savedCents: row.savedCents }))
     : [];
+  const yearTable = summarizeRows(yearlySeries, (row) => row.year, YEAR_SUMMARY);
+  const table = tablePeriod === "anos" ? yearTable : monthTable;
+  const summaryRows =
+    tablePeriod === "anos"
+      ? yearTable.rows.map((row) => ({ periodo: row.year, guardado: formatCents(row.savedCents) }))
+      : monthTable.rows.map((row) => ({ periodo: row.month, guardado: formatCents(row.savedCents) }));
 
   return (
     <ToolLayout
       onReset={handleReset}
+      stickyResult={mainResult}
       formSection={
         <>
           <fieldset className="tool-mode-switch">
@@ -64,6 +87,7 @@ export function SavingsSimulator() {
             </div>
           </fieldset>
 
+          <div className="tool-field-pair">
           <EuroInput
             id="poupanca-objetivo"
             label="Objetivo"
@@ -80,6 +104,7 @@ export function SavingsSimulator() {
             errorMessage={!outcome.ok ? outcome.errors.alreadySaved : undefined}
             placeholder="0,00"
           />
+          </div>
 
           {inputs.mode === "por-mes" ? (
             <EuroInput
@@ -99,7 +124,7 @@ export function SavingsSimulator() {
               onChange={(value) => setInputs((current) => ({ ...current, months: value }))}
               errorMessage={!outcome.ok ? outcome.errors.months : undefined}
               placeholder="18"
-              helpText="Entre 1 e 600 meses."
+              helpText="Entre 1 e 1200 meses (100 anos)."
             />
           )}
         </>
@@ -110,15 +135,7 @@ export function SavingsSimulator() {
             <ResultSummary
               title="Resultado"
               items={[
-                {
-                  id: "principal",
-                  label: inputs.mode === "por-mes" ? "Tempo até ao objetivo" : "Poupar por mês",
-                  value:
-                    inputs.mode === "por-mes"
-                      ? `${outcome.result.months} ${outcome.result.months === 1 ? "mês" : "meses"}`
-                      : formatCents(outcome.result.monthlyContributionCents),
-                  emphasis: true,
-                },
+                { id: "principal", label: mainResult?.label ?? "", value: mainResult?.value ?? "", emphasis: true },
                 { id: "data", label: "Data aproximada de conclusão", value: outcome.result.estimatedDateLabel },
                 { id: "falta", label: "Falta poupar", value: formatCents(outcome.result.remainingCents) },
               ]}
@@ -141,9 +158,16 @@ export function SavingsSimulator() {
               ]}
             />
             <DataTable
-              caption="Evolução da poupança (resumo)"
+              caption={
+                table.isSummary
+                  ? "Evolução da poupança (resumo)"
+                  : tablePeriod === "anos"
+                    ? "Evolução da poupança, ano a ano"
+                    : "Evolução da poupança, mês a mês"
+              }
+              toolbar={<TablePeriodSwitch name="poupanca-tabela" value={tablePeriod} onChange={setTablePeriod} />}
               columns={[
-                { id: "mes", header: "Mês" },
+                { id: "periodo", header: tablePeriod === "anos" ? "Ano" : "Mês" },
                 { id: "guardado", header: "Total guardado" },
               ]}
               rows={summaryRows}
@@ -156,16 +180,31 @@ export function SavingsSimulator() {
         )
       }
       formulaSection={
-        <FormulaBox
-          formula="Meses necessários = (Objetivo − Já poupado) ÷ Reforço mensal"
-          example={
-            outcome.ok
-              ? `Neste exemplo: (${formatCents(outcome.result.goalCents)} − ${formatCents(
-                  outcome.result.alreadySavedCents,
-                )}) ÷ ${formatCents(outcome.result.monthlyContributionCents)} ≈ ${outcome.result.months} meses.`
-              : "Preenche os valores para veres o exemplo com os teus números."
-          }
-        />
+        inputs.mode === "por-mes" ? (
+          <FormulaBox
+            formula="Meses necessários = (Objetivo − Já poupado) ÷ Reforço mensal"
+            example={
+              outcome.ok
+                ? `Neste exemplo: (${formatCents(outcome.result.goalCents)} − ${formatCents(
+                    outcome.result.alreadySavedCents,
+                  )}) ÷ ${formatCents(outcome.result.monthlyContributionCents)} ≈ ${outcome.result.months} meses.`
+                : "Preenche os valores para veres o exemplo com os teus números."
+            }
+          />
+        ) : (
+          <FormulaBox
+            formula="Poupar por mês = (Objetivo − Já poupado) ÷ Prazo"
+            example={
+              outcome.ok
+                ? `Neste exemplo: (${formatCents(outcome.result.goalCents)} − ${formatCents(
+                    outcome.result.alreadySavedCents,
+                  )}) ÷ ${outcome.result.months} ${outcome.result.months === 1 ? "mês" : "meses"} ≈ ${formatCents(
+                    outcome.result.monthlyContributionCents,
+                  )}.`
+                : "Preenche os valores para veres o exemplo com os teus números."
+            }
+          />
+        )
       }
     />
   );

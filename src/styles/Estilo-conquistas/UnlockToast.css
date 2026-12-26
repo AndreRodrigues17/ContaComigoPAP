@@ -25,6 +25,18 @@
   }
 }
 
+/* Com a barra do resultado à vista (simuladores, telemóvel e tablet), a
+   medalha fica por cima dela em vez de a tapar. */
+body:has(.tool-sticky-result--visible) .unlock-toast {
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 64rem) {
+  body:has(.tool-sticky-result--visible) .unlock-toast {
+    bottom: 1rem;
+  }
+}
+
 /* Sobe do canto onde fica. */
 @media (prefers-reduced-motion: no-preference) {
   .unlock-toast {

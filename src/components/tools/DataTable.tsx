@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import "../../styles/Estilo-tabelas-ferramentas/DataTable.css";
 
 export type DataTableColumn = {
@@ -13,6 +14,8 @@ type DataTableProps = {
   visuallyHiddenCaption?: boolean;
   columns: DataTableColumn[];
   rows: DataTableRow[];
+  /** Controlo mostrado à direita do título (ex.: escolha "Ver por: Anos / Meses"). */
+  toolbar?: ReactNode;
 };
 
 /**
@@ -21,11 +24,16 @@ type DataTableProps = {
  * estreitos, em vez de cortar colunas ou esconder informação, a tabela
  * ganha scroll horizontal contido no próprio bloco (nunca a página toda).
  */
-export function DataTable({ caption, visuallyHiddenCaption = false, columns, rows }: DataTableProps) {
-  return (
+export function DataTable({ caption, visuallyHiddenCaption = false, columns, rows, toolbar }: DataTableProps) {
+  // Com um controlo ao lado, o título visível passa para fora da tabela (para
+  // ficarem os dois na mesma linha) e a <caption> fica só para leitores de ecrã.
+  const hasToolbar = toolbar !== undefined;
+  const table = (
     <div className="data-table__wrapper">
       <table className="data-table">
-        <caption className={visuallyHiddenCaption ? "visually-hidden" : "data-table__caption"}>{caption}</caption>
+        <caption className={visuallyHiddenCaption || hasToolbar ? "visually-hidden" : "data-table__caption"}>
+          {caption}
+        </caption>
         <thead>
           <tr>
             {columns.map((column) => (
@@ -45,6 +53,20 @@ export function DataTable({ caption, visuallyHiddenCaption = false, columns, row
           ))}
         </tbody>
       </table>
+    </div>
+  );
+
+  if (!hasToolbar) return table;
+
+  return (
+    <div className="data-table__block">
+      <div className="data-table__header">
+        <p className="data-table__caption" aria-hidden="true">
+          {caption}
+        </p>
+        {toolbar}
+      </div>
+      {table}
     </div>
   );
 }

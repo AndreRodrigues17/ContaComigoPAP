@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type PointerEvent } from "react";
 import "../styles/Estilo-graficos/LineChart.css";
 
 export type LineChartPoint = {
@@ -27,10 +27,29 @@ type LineChartProps = {
   series: LineChartSeries[];
 };
 
+/**
+ * A partir deste nº de pontos (ex.: 1200 meses) o gráfico fica "denso":
+ * desenha só a linha, sem uma bolinha por ponto, e usa uma única zona para
+ * o rato e o toque, em vez de uma por ponto. Assim continua rápido.
+ */
+const DENSE_THRESHOLD = 120;
+/** Nº aproximado de paragens com a tecla Tab num gráfico denso. */
+const DENSE_KEYBOARD_STOPS = 24;
+
 const MARKER_SIZE = 4;
 const HOVER_MARKER_SIZE = 6;
-/** Nº máximo de rótulos do eixo X mostrados de uma vez, para nunca ficarem amontoados uns nos outros. */
+/** Nº máximo de rótulos do eixo X: em ecrãs largos e em ecrãs estreitos (telemóvel). */
 const MAX_VISIBLE_LABELS = 6;
+const MAX_VISIBLE_LABELS_NARROW = 4;
+/** Distância mínima (fração do eixo) entre um rótulo do meio e o primeiro ou o último, para não se tocarem. */
+const MIN_EDGE_GAP = 0.17;
+const MIN_EDGE_GAP_NARROW = 0.28;
+/**
+ * Intervalos "redondos" entre rótulos: os meses contam-se em trimestres,
+ * semestres e anos (3, 6, 12…); os anos em 5, 10, 20… (ex.: Ano 1, 10, 20, 25).
+ */
+const NICE_STEPS_MONTHS = [1, 2, 3, 6, 12, 24, 60, 120, 240, 600];
+const NICE_STEPS_DEFAULT = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
 
 function renderMarker(
   shape: LineChartSeries["markerShape"],
@@ -61,21 +80,50 @@ function renderMarker(
 }
 
 /**
- * Escolhe quais índices do eixo X mostram rótulo de texto, de forma a nunca
- * ultrapassar `MAX_VISIBLE_LABELS` — evita que dezenas de rótulos (ex.: 80
- * anos) fiquem sobrepostos e ilegíveis. O primeiro e o último ponto aparecem
- * sempre; os restantes são espaçados o mais uniformemente possível.
+ * Escolhe quais índices do eixo X mostram rótulo, sem passar de `max`.
+ * O primeiro e o último aparecem sempre; os do meio ficam a intervalos
+ * regulares e redondos (ex.: Mês 1, 5, 10, 15, 18), a partir do número
+ * que cada rótulo tem no fim ("Mês 5", "Ano 10"). Rótulos sem número usam
+ * a posição na lista.
  */
-function pickVisibleLabelIndexes(count: number): Set<number> {
-  if (count <= MAX_VISIBLE_LABELS) {
+function pickVisibleLabelIndexes(labels: string[], max: number, minEdgeGap: number): Set<number> {
+  const count = labels.length;
+  if (count <= max) {
     return new Set(Array.from({ length: count }, (_, index) => index));
   }
-  const step = (count - 1) / (MAX_VISIBLE_LABELS - 1);
-  const indexes = new Set<number>();
-  for (let slot = 0; slot < MAX_VISIBLE_LABELS; slot += 1) {
-    indexes.add(Math.round(slot * step));
+  const numbers = labels.map((label) => {
+    const match = /(-?\d+)\s*$/.exec(label);
+    return match === null ? null : Number(match[1]);
+  });
+  // Um primeiro rótulo sem número (ex.: "Hoje" antes de "Ano 1") conta como o anterior ao segundo.
+  const second = numbers[1];
+  if (numbers[0] === null && second !== null && second !== undefined && numbers.slice(1).every((value) => value !== null)) {
+    numbers[0] = second - 1;
   }
-  return indexes;
+  const values = numbers.every((value) => value !== null) ? (numbers as number[]) : labels.map((_, index) => index + 1);
+  const first = values[0] ?? 0;
+  const last = values[count - 1] ?? count;
+
+  const steps = labels[0]?.startsWith("Mês") === true ? NICE_STEPS_MONTHS : NICE_STEPS_DEFAULT;
+  for (const step of steps) {
+    // Intervalo mais curto do que a folga das pontas: ficaria irregular (ex.: Ano 1, 4, 6, 10).
+    if (step < (last - first) * minEdgeGap) continue;
+    const middle: number[] = [];
+    values.forEach((value, index) => {
+      if (index === 0 || index === count - 1) return;
+      // Fora do intervalo regular, ou demasiado perto das pontas para caber.
+      if (value % step !== 0) return;
+      // O primeiro e o último rótulo ocupam espaço só para um lado; um
+      // rótulo do meio demasiado perto deles ficaria colado (ex.: "Ano 1 Ano 2").
+      const minGap = (last - first) * minEdgeGap;
+      if (value - first < minGap || last - value < minGap) return;
+      middle.push(index);
+    });
+    if (middle.length + 2 <= max) {
+      return new Set([0, ...middle, count - 1]);
+    }
+  }
+  return new Set([0, count - 1]);
 }
 
 /**
@@ -91,7 +139,7 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
   const paddingLeft = 18;
   const paddingRight = 18;
   const paddingTop = 16;
-  const paddingBottom = 32;
+  const paddingBottom = 10;
   const chartWidth = width - paddingLeft - paddingRight;
   const chartHeight = height - paddingTop - paddingBottom;
 
@@ -108,8 +156,32 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
   const toX = (index: number): number => paddingLeft + index * stepX;
   const toY = (value: number): number => paddingTop + chartHeight - ((value - minValue) / valueRange) * chartHeight;
 
-  const visibleLabelIndexes = pickVisibleLabelIndexes(xLabels.length);
+  const visibleLabelIndexes = pickVisibleLabelIndexes(xLabels, MAX_VISIBLE_LABELS, MIN_EDGE_GAP);
+  const narrowLabelIndexes = pickVisibleLabelIndexes(xLabels, MAX_VISIBLE_LABELS_NARROW, MIN_EDGE_GAP_NARROW);
   const activePoint = activeIndex !== null ? xLabels[activeIndex] : undefined;
+
+  // Caixa de valores: desliza para o lado conforme a posição do ponto, para nunca
+  // sair do gráfico, e abre para baixo nos pontos altos, para não tapar o resultado.
+  const tooltipLeft = activeIndex !== null ? (toX(activeIndex) / width) * 100 : 0;
+  const tooltipTop =
+    activeIndex !== null ? (toY(series[0]?.points[activeIndex]?.y ?? minValue) / height) * 100 : 0;
+  const tooltipBelow = tooltipTop < 50;
+
+  const dense = xLabels.length > DENSE_THRESHOLD;
+  // Num gráfico denso, só alguns pontos recebem foco com Tab (sempre o primeiro e o último).
+  const keyboardStep = dense ? Math.ceil(xLabels.length / DENSE_KEYBOARD_STOPS) : 1;
+  const isKeyboardStop = (index: number): boolean =>
+    !dense || index % keyboardStep === 0 || index === xLabels.length - 1;
+
+  // Ponto mais próximo do rato/dedo, a partir da posição horizontal no SVG.
+  const handlePointer = (event: PointerEvent<SVGRectElement>): void => {
+    const svg = event.currentTarget.ownerSVGElement;
+    if (svg === null || stepX === 0) return;
+    const box = svg.getBoundingClientRect();
+    const svgX = ((event.clientX - box.left) / box.width) * width;
+    const index = Math.round((svgX - paddingLeft) / stepX);
+    setActiveIndex(Math.min(xLabels.length - 1, Math.max(0, index)));
+  };
 
   const handleActivate = (index: number): void => setActiveIndex(index);
   const handleDeactivate = (): void => setActiveIndex(null);
@@ -164,6 +236,7 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
                   strokeDasharray={line.dashArray}
                 />
                 {line.points.map((point, index) =>
+                  (!dense || index === activeIndex) &&
                   renderMarker(
                     line.markerShape,
                     toX(index),
@@ -177,31 +250,29 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
             );
           })}
 
-          {xLabels.map(
-            (label, index) =>
-              visibleLabelIndexes.has(index) && (
-                <text
-                  key={label}
-                  x={toX(index)}
-                  y={height - paddingBottom + 16}
-                  textAnchor={index === 0 ? "start" : index === xLabels.length - 1 ? "end" : "middle"}
-                  className="line-chart__label"
-                  aria-hidden="true"
-                >
-                  {label}
-                </text>
-              ),
-          )}
-
           {/* Zonas de interação: uma faixa vertical invisível por ponto, focável por
               teclado e reativa ao rato, para mostrar a legenda de valores (tooltip)
               sem depender de acertar exatamente num marcador pequeno. */}
-          {xLabels.map((label, index) => (
+          {dense && (
+            <rect
+              x={paddingLeft - stepX / 2}
+              y={paddingTop}
+              width={chartWidth + stepX}
+              height={chartHeight}
+              fill="transparent"
+              className="line-chart__hit-area"
+              aria-hidden="true"
+              onPointerMove={handlePointer}
+              onPointerDown={handlePointer}
+            />
+          )}
+          {xLabels.map((label, index) =>
+            isKeyboardStop(index) && (
             <rect
               key={`hit-${label}-${index}`}
-              x={toX(index) - (stepX || chartWidth) / 2}
+              x={toX(index) - ((stepX || chartWidth) * keyboardStep) / 2}
               y={paddingTop}
-              width={stepX || chartWidth}
+              width={(stepX || chartWidth) * keyboardStep}
               height={chartHeight}
               fill="transparent"
               tabIndex={0}
@@ -212,8 +283,11 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
               onFocus={() => handleActivate(index)}
               onBlur={handleDeactivate}
               className="line-chart__hit-area"
+              // No gráfico denso o rato usa a zona única acima; estas só servem o teclado.
+              pointerEvents={dense ? "none" : undefined}
             />
-          ))}
+            ),
+          )}
         </svg>
 
         {activeIndex !== null && activePoint !== undefined && (
@@ -221,7 +295,11 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
             id={tooltipId}
             role="tooltip"
             className="line-chart__tooltip"
-            style={{ left: `${(toX(activeIndex) / width) * 100}%`, top: `${(toY(series[0]?.points[activeIndex]?.y ?? minValue) / height) * 100}%` }}
+            style={{
+              left: `${tooltipLeft}%`,
+              top: `${tooltipTop}%`,
+              transform: `translate(-${tooltipLeft}%, ${tooltipBelow ? "0.75rem" : "calc(-100% - 0.75rem)"})`,
+            }}
           >
             <p className="line-chart__tooltip-heading">{activePoint}</p>
             <ul className="line-chart__tooltip-list">
@@ -232,7 +310,7 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
                     style={{ backgroundColor: `var(${line.colorVar})` }}
                     aria-hidden="true"
                   />
-                  <span>
+                  <span className="line-chart__tooltip-text">
                     {line.label}: <strong>{line.points[activeIndex]?.displayValue ?? "—"}</strong>
                   </span>
                 </li>
@@ -240,6 +318,26 @@ export function LineChart({ title, xLabels, series }: LineChartProps) {
             </ul>
           </div>
         )}
+      </div>
+
+      <div className="line-chart__axis" aria-hidden="true">
+        {xLabels.map((label, index) => {
+          const inWide = visibleLabelIndexes.has(index);
+          const inNarrow = narrowLabelIndexes.has(index);
+          if (!inWide && !inNarrow) return null;
+          const edge = index === 0 ? "start" : index === xLabels.length - 1 ? "end" : "middle";
+          return (
+            <span
+              key={`${label}-${index}`}
+              className={`line-chart__tick line-chart__tick--${edge} ${inWide ? "" : "line-chart__tick--narrow-only"} ${
+                inNarrow ? "" : "line-chart__tick--wide-only"
+              }`}
+              style={{ left: `${(toX(index) / width) * 100}%` }}
+            >
+              {label}
+            </span>
+          );
+        })}
       </div>
 
       <ul className="line-chart__legend">

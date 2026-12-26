@@ -5,6 +5,7 @@ import { ResultSummary } from "../ResultSummary";
 import { DataTable } from "../DataTable";
 import { FormulaBox } from "../FormulaBox";
 import { ToolLayout } from "../ToolLayout";
+import { summarizeRows, YEAR_SUMMARY } from "../../../utils/tools/tableSummary";
 import { formatCents, formatPercent } from "../../../utils/money";
 import {
   SIMPLE_INTEREST_DEFAULT_INPUTS,
@@ -22,9 +23,14 @@ export function SimpleInterestSimulator() {
   const outcome = calculateSimpleInterestTool(inputs);
   const handleReset = (): void => setInputs(SIMPLE_INTEREST_DEFAULT_INPUTS);
 
+  const table = summarizeRows(outcome.ok ? outcome.result.yearByYear : [], (row) => row.year, YEAR_SUMMARY);
+
   return (
     <ToolLayout
       onReset={handleReset}
+      stickyResult={
+        outcome.ok ? { label: "Juros totais", value: formatCents(outcome.result.totalInterestCents) } : undefined
+      }
       formSection={
         <>
           <EuroInput
@@ -35,6 +41,7 @@ export function SimpleInterestSimulator() {
             errorMessage={!outcome.ok ? outcome.errors.capital : undefined}
             placeholder="1000,00"
           />
+          <div className="tool-field-pair">
           <NumberField
             id="juros-simples-taxa"
             label="Taxa de juro anual"
@@ -54,6 +61,7 @@ export function SimpleInterestSimulator() {
             placeholder="3"
             helpText="Entre 1 e 100 anos."
           />
+          </div>
         </>
       }
       resultsSection={
@@ -67,13 +75,13 @@ export function SimpleInterestSimulator() {
               ]}
             />
             <DataTable
-              caption="Evolução ano a ano com juro simples"
+              caption={table.isSummary ? "Evolução com juro simples (resumo)" : "Evolução ano a ano com juro simples"}
               columns={[
                 { id: "ano", header: "Ano" },
                 { id: "juro", header: "Juro acumulado" },
                 { id: "total", header: "Total" },
               ]}
-              rows={outcome.result.yearByYear.map((row) => ({
+              rows={table.rows.map((row) => ({
                 ano: row.year,
                 juro: formatCents(row.interestCents),
                 total: formatCents(row.totalCents),

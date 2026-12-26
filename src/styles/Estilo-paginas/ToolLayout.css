@@ -25,6 +25,27 @@
   max-width: none;
 }
 
+/* "Repor valores" no fim dos campos, separado por um traço fino. */
+.tool-layout__reset {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Dois campos curtos lado a lado quando o formulário ocupa a largura toda
+   (tablet). No telemóvel e na coluna estreita do computador ficam um por linha. */
+.tool-field-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .tool-field-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .tool-layout__results {
   display: flex;
   flex-direction: column;
@@ -50,5 +71,80 @@
   .tool-layout__form:not(:has(.tool-expense-list)) {
     position: sticky;
     top: 5.5rem;
+  }
+}
+
+/* ---------- Barra fixa com o resultado principal ----------
+   Só em telemóvel e tablet: no computador os resultados estão ao lado dos
+   campos. Aparece enquanto os resultados ainda estão mais abaixo. */
+.tool-sticky-result {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem var(--container-padding) calc(0.75rem + env(safe-area-inset-bottom));
+  background-color: var(--color-surface);
+  border-top: 2px solid var(--color-text);
+  box-shadow: var(--shadow-md);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-base) linear, transform var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+
+.tool-sticky-result--visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity var(--dur-base) linear, transform var(--dur-base) var(--ease-out);
+}
+
+.tool-sticky-result__label {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.tool-sticky-result__value {
+  margin-left: auto;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Tablet: cartão flutuante ao centro, em vez de uma faixa de ponta a ponta. */
+@media (min-width: 40rem) {
+  .tool-sticky-result {
+    left: 50%;
+    right: auto;
+    bottom: 1rem;
+    width: min(30rem, calc(100% - 2rem));
+    padding: 0.875rem 1.25rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    transform: translate(-50%, 1.5rem);
+  }
+
+  .tool-sticky-result--visible {
+    transform: translate(-50%, 0);
+  }
+
+  .tool-sticky-result__value {
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tool-sticky-result {
+    display: none;
   }
 }

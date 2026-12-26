@@ -66,6 +66,81 @@ export function parseEurosToCents(rawValue: string, maxCents?: number): number |
   return cents;
 }
 
+/** Porque é que um valor escrito pelo utilizador não foi aceite. */
+export type ParseProblem =
+  | "empty" // campo vazio
+  | "not-number" // letras ou símbolos
+  | "negative" // com sinal "-"
+  | "thousands" // espaços ou pontos de milhares (ex.: "3 000", "3.000")
+  | "decimals" // casas decimais a mais (euros) ou números com vírgula (inteiros)
+  | "zero" // zero onde se pede um valor maior do que zero
+  | "too-big"; // acima do limite
+
+export type ParseResult = { ok: true; value: number } | { ok: false; problem: ParseProblem };
+
+/** Classifica um texto que não é um número simples, para se dar uma mensagem certa. */
+function classifyInvalidNumber(trimmed: string): ParseProblem {
+  if (/^-\s*\d/.test(trimmed)) return "negative";
+  // "3 000", "3.000" ou "3.000,50": separadores de milhares.
+  if (/^\d{1,3}([ \u00A0.]\d{3})+([.,]\d+)?$/.test(trimmed)) return "thousands";
+  if (/^\d+[.,]\d+$/.test(trimmed)) return "decimals";
+  return "not-number";
+}
+
+/**
+ * Como `parseEurosToCents`, mas diz qual foi o problema quando o valor não
+ * é aceite (vazio, letras, negativo, pontos de milhares, casas decimais a
+ * mais, zero ou acima do limite), para os simuladores mostrarem uma
+ * mensagem que ajude a corrigir.
+ */
+export function parseEurosDetailed(
+  rawValue: string,
+  options: { maxCents: number; allowZero?: boolean },
+): ParseResult {
+  const trimmed = rawValue.trim();
+  if (trimmed === "") return { ok: false, problem: "empty" };
+
+  const normalized = trimmed.replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return { ok: false, problem: classifyInvalidNumber(trimmed) };
+
+  const cents = Math.round(Number.parseFloat(normalized) * 100);
+  if (cents === 0 && options.allowZero !== true) return { ok: false, problem: "zero" };
+  if (cents > options.maxCents) return { ok: false, problem: "too-big" };
+  return { ok: true, value: cents };
+}
+
+/**
+ * Como `parsePositiveInteger`, mas diz qual foi o problema quando o valor
+ * não é aceite (ex.: "18,5" dá "decimals"; "0" dá "zero").
+ */
+export function parsePositiveIntegerDetailed(rawValue: string, maxValue: number): ParseResult {
+  const trimmed = rawValue.trim();
+  if (trimmed === "") return { ok: false, problem: "empty" };
+  if (!/^\d+$/.test(trimmed)) return { ok: false, problem: classifyInvalidNumber(trimmed) };
+
+  const value = Number.parseInt(trimmed, 10);
+  if (value === 0) return { ok: false, problem: "zero" };
+  if (value > maxValue) return { ok: false, problem: "too-big" };
+  return { ok: true, value };
+}
+
+/**
+ * Como `parsePercent`, mas diz qual foi o problema quando o valor não é
+ * aceite. Aceita o símbolo "%" no fim (ex.: "5%"), que muita gente escreve
+ * por hábito. Zero é aceite (ex.: uma conta sem juros).
+ */
+export function parsePercentDetailed(rawValue: string, maxPercent: number): ParseResult {
+  const trimmed = rawValue.trim().replace(/\s*%$/, "");
+  if (trimmed === "") return { ok: false, problem: "empty" };
+
+  const normalized = trimmed.replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return { ok: false, problem: classifyInvalidNumber(trimmed) };
+
+  const value = Number.parseFloat(normalized);
+  if (value > maxPercent) return { ok: false, problem: "too-big" };
+  return { ok: true, value };
+}
+
 /**
  * Faz o parsing de um número inteiro positivo introduzido pelo utilizador
  * (só dígitos, sem vírgula nem ponto) — usado nos simuladores (Fase 7) para

@@ -5,6 +5,8 @@ import { ResultSummary } from "../ResultSummary";
 import { DataTable } from "../DataTable";
 import { FormulaBox } from "../FormulaBox";
 import { ToolLayout } from "../ToolLayout";
+import { summarizeRows, YEAR_SUMMARY } from "../../../utils/tools/tableSummary";
+import { buildCompoundSummary } from "../../../utils/tools/compoundInterestTool";
 import { LineChart } from "../../LineChart";
 import { formatCents, formatPercent } from "../../../utils/money";
 import {
@@ -23,14 +25,27 @@ import {
 export function InvestmentSimulator() {
   const [inputs, setInputs] = useState<InvestmentRawInputs>(INVESTMENT_DEFAULT_INPUTS);
   const outcome = calculateInvestmentTool(inputs);
+  // Valores acumulados (como nos Juros compostos): num resumo, cada linha continua certa sozinha.
+  const cumulativeRows = outcome.ok
+    ? buildCompoundSummary(
+        outcome.result.initialAmountCents,
+        outcome.result.monthlyContributionCents,
+        outcome.result.yearByYearWithFees,
+      )
+    : [];
+  const table = summarizeRows(cumulativeRows, (row) => row.year, YEAR_SUMMARY);
+  // Sem comissão, as duas linhas do gráfico seriam iguais: mostra-se só uma.
+  const hasFees = outcome.ok && outcome.result.feesImpactCents > 0;
   const handleReset = (): void => setInputs(INVESTMENT_DEFAULT_INPUTS);
 
   return (
     <ToolLayout
       onReset={handleReset}
+      stickyResult={outcome.ok ? { label: "Valor final", value: formatCents(outcome.result.finalWithFeesCents) } : undefined}
       disclaimerExtraText="Os retornos apresentados são hipotéticos; rendimentos passados não garantem resultados futuros. Isto não é uma recomendação de investimento nem de qualquer produto financeiro."
       formSection={
         <>
+          <div className="tool-field-pair">
           <EuroInput
             id="investimento-inicial"
             label="Valor inicial"
@@ -47,6 +62,8 @@ export function InvestmentSimulator() {
             errorMessage={!outcome.ok ? outcome.errors.monthlyContribution : undefined}
             placeholder="100,00"
           />
+          </div>
+          <div className="tool-field-pair">
           <NumberField
             id="investimento-retorno"
             label="Retorno anual hipotético"
@@ -66,6 +83,8 @@ export function InvestmentSimulator() {
             placeholder="20"
             helpText="Entre 1 e 80 anos."
           />
+          </div>
+          <div className="tool-field-pair">
           <NumberField
             id="investimento-comissao"
             label="Comissão anual"
@@ -84,6 +103,7 @@ export function InvestmentSimulator() {
             errorMessage={!outcome.ok ? outcome.errors.annualInflationPercent : undefined}
             placeholder="2"
           />
+          </div>
         </>
       }
       resultsSection={
@@ -96,31 +116,41 @@ export function InvestmentSimulator() {
                 { id: "final-real", label: "Valor final real (poder de compra de hoje)", value: formatCents(outcome.result.realFinalCents) },
                 { id: "investido", label: "Total que puseste", value: formatCents(outcome.result.totalContributedCents) },
                 { id: "ganho", label: "Ganho estimado", value: formatCents(outcome.result.gainCents) },
-                { id: "impacto-comissao", label: "Impacto das comissões", value: formatCents(outcome.result.feesImpactCents), tone: "warning" },
+                {
+                  id: "impacto-comissao",
+                  label: "Impacto das comissões",
+                  value: formatCents(outcome.result.feesImpactCents),
+                  // Sem comissão, sem símbolo de aviso.
+                  tone: outcome.result.feesImpactCents > 0 ? "warning" : "neutral",
+                },
               ]}
             />
 
             <LineChart
-              title="Evolução do investimento, com e sem comissões"
+              title={hasFees ? "Evolução do investimento, com e sem comissões" : "Evolução do investimento"}
               xLabels={outcome.result.yearByYearWithFees.map((row) => `Ano ${row.year}`)}
               series={[
+                ...(hasFees
+                  ? [
                 {
                   id: "sem-comissao",
                   label: "Sem comissões",
                   colorVar: "--color-secondary",
                   dashArray: "6 4",
-                  markerShape: "square",
+                  markerShape: "square" as const,
                   points: outcome.result.yearByYearWithoutFees.map((row) => ({
                     x: `Ano ${row.year}`,
                     y: row.totalCents,
                     displayValue: formatCents(row.totalCents),
                   })),
                 },
+                    ]
+                  : []),
                 {
                   id: "com-comissao",
-                  label: "Com comissões",
+                  label: hasFees ? "Com comissões" : "Valor do investimento",
                   colorVar: "--color-primary",
-                  markerShape: "circle",
+                  markerShape: "circle" as const,
                   points: outcome.result.yearByYearWithFees.map((row) => ({
                     x: `Ano ${row.year}`,
                     y: row.totalCents,
@@ -131,17 +161,17 @@ export function InvestmentSimulator() {
             />
 
             <DataTable
-              caption="Evolução do investimento, ano a ano (com comissões)"
+              caption={table.isSummary ? "Evolução do investimento com comissões (resumo)" : "Evolução do investimento, ano a ano (com comissões)"}
               columns={[
                 { id: "ano", header: "Ano" },
-                { id: "entradas", header: "Reforços no ano" },
-                { id: "juros", header: "Retorno no ano" },
-                { id: "total", header: "Total acumulado" },
+                { id: "colocado", header: "Total que puseste" },
+                { id: "ganho", header: "Ganho acumulado" },
+                { id: "total", header: "Total" },
               ]}
-              rows={outcome.result.yearByYearWithFees.map((row) => ({
+              rows={table.rows.map((row) => ({
                 ano: row.year,
-                entradas: formatCents(row.contributionsCents),
-                juros: formatCents(row.interestCents),
+                colocado: formatCents(row.placedCents),
+                ganho: formatCents(row.interestCents),
                 total: formatCents(row.totalCents),
               }))}
             />
@@ -157,9 +187,11 @@ export function InvestmentSimulator() {
           formula="Retorno líquido = Retorno bruto − Comissão anual · Valor real = Valor nominal ÷ (1 + inflação) ^ anos"
           example={
             outcome.ok
-              ? `Neste exemplo, uma comissão de ${formatPercent(outcome.result.annualFeePercent)} ao ano reduz o valor final em cerca de ${formatCents(
-                  outcome.result.feesImpactCents,
-                )} ao fim de ${outcome.result.years} anos.`
+              ? outcome.result.feesImpactCents === 0
+                ? `Neste exemplo, sem comissão, o valor final não é reduzido ao fim de ${outcome.result.years} ${outcome.result.years === 1 ? "ano" : "anos"}.`
+                : `Neste exemplo, uma comissão de ${formatPercent(outcome.result.annualFeePercent)} ao ano reduz o valor final em cerca de ${formatCents(
+                    outcome.result.feesImpactCents,
+                  )} ao fim de ${outcome.result.years} ${outcome.result.years === 1 ? "ano" : "anos"}.`
               : "Preenche os valores para veres o exemplo com os teus números."
           }
         />

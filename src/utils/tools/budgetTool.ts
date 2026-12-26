@@ -1,5 +1,6 @@
 import { calculateBudgetSummary, type BudgetExpenseInput, type BudgetSummary } from "../financialMath";
-import { parseEurosToCents } from "../money";
+import { parseEurosDetailed } from "../money";
+import { euroMessage } from "./fieldMessages";
 
 export type { BudgetExpenseInput, BudgetExpenseType } from "../financialMath";
 
@@ -37,27 +38,32 @@ export function calculateBudgetTool(
   rows: BudgetExpenseRow[],
 ): { ok: true; result: BudgetToolResult } | { ok: false; incomeError?: string; rowErrors: Record<string, string> } {
   const MAX_AMOUNT_CENTS = 100_000_000_00;
-  const incomeCents = parseEurosToCents(incomeRaw, MAX_AMOUNT_CENTS);
+  const income = parseEurosDetailed(incomeRaw, { maxCents: MAX_AMOUNT_CENTS });
   const rowErrors: Record<string, string> = {};
 
   const validExpenses: BudgetExpenseInput[] = [];
   for (const row of rows) {
     if (row.name.trim() === "" && row.amount.trim() === "") continue; // linha ainda vazia: ignora, sem erro.
-    const amountCents = parseEurosToCents(row.amount, MAX_AMOUNT_CENTS);
+    // Uma despesa pode ser 0 (ex.: algo que este mês não pagaste).
+    const amount = parseEurosDetailed(row.amount, { maxCents: MAX_AMOUNT_CENTS, allowZero: true });
     if (row.name.trim() === "") {
       rowErrors[row.id] = "Escreve um nome para esta despesa.";
       continue;
     }
-    if (amountCents === null || amountCents < 0) {
-      rowErrors[row.id] = "Escreve um valor maior ou igual a zero, por exemplo 50 ou 50,00.";
+    if (!amount.ok) {
+      rowErrors[row.id] = euroMessage(amount.problem, "o valor desta despesa", "50");
       continue;
     }
-    validExpenses.push({ id: row.id, name: row.name.trim(), amountCents, type: row.type });
+    validExpenses.push({ id: row.id, name: row.name.trim(), amountCents: amount.value, type: row.type });
   }
 
-  if (incomeCents === null || incomeCents < 0) {
-    return { ok: false, incomeError: "Escreve um rendimento maior ou igual a zero, por exemplo 1200 ou 1200,00.", rowErrors };
+  // Rendimento 0 não dá: a taxa de poupança (saldo ÷ rendimento) não se pode calcular.
+  if (!income.ok) {
+    const incomeError =
+      income.problem === "zero" ? "O rendimento tem de ser maior do que zero." : euroMessage(income.problem, "o rendimento", "1200");
+    return { ok: false, incomeError, rowErrors };
   }
+  const incomeCents = income.value;
 
   if (Object.keys(rowErrors).length > 0) {
     return { ok: false, rowErrors };

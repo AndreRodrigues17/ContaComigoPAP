@@ -1,5 +1,6 @@
 import { calculatePercentChange, calculateRealValue } from "../financialMath";
-import { parseEurosToCents, parsePercent, parsePositiveInteger } from "../money";
+import { parseEurosDetailed, parsePercentDetailed, parsePositiveIntegerDetailed } from "../money";
+import { euroMessage, percentMessage, wholeNumberMessage } from "./fieldMessages";
 import type { CalculationOutcome } from "./types";
 
 export type InflationMode = "valor-futuro" | "variacao-precos";
@@ -46,6 +47,7 @@ export type InflationResult = InflationFutureValueResult | InflationPriceChangeR
 
 const MAX_AMOUNT_CENTS = 100_000_000_00;
 const MAX_YEARS = 100;
+const MAX_RATE_PERCENT = 1000; // limite largo, só para apanhar erros de digitação.
 
 /**
  * Valida e calcula o resultado do simulador de inflação, nos dois modos:
@@ -59,24 +61,23 @@ export function calculateInflationTool(
   const errors: Partial<Record<keyof InflationRawInputs, string>> = {};
 
   if (inputs.mode === "valor-futuro") {
-    const amountCents = parseEurosToCents(inputs.amount, MAX_AMOUNT_CENTS);
-    if (amountCents === null || amountCents <= 0) {
-      errors.amount = "Escreve um valor maior do que zero, por exemplo 1000 ou 1000,00.";
-    }
+    const amount = parseEurosDetailed(inputs.amount, { maxCents: MAX_AMOUNT_CENTS });
+    if (!amount.ok) errors.amount = euroMessage(amount.problem, "o valor", "1000");
 
-    const annualInflationPercent = parsePercent(inputs.annualInflationPercent);
-    if (annualInflationPercent === null) {
-      errors.annualInflationPercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 3 ou 3,5.";
-    }
+    const rate = parsePercentDetailed(inputs.annualInflationPercent, MAX_RATE_PERCENT);
+    if (!rate.ok) errors.annualInflationPercent = percentMessage(rate.problem, "a inflação anual", "3", MAX_RATE_PERCENT);
 
-    const years = parsePositiveInteger(inputs.years, MAX_YEARS);
-    if (years === null) {
-      errors.years = `Escreve um prazo entre 1 e ${MAX_YEARS} anos.`;
-    }
+    const parsedYears = parsePositiveIntegerDetailed(inputs.years, MAX_YEARS);
+    if (!parsedYears.ok) errors.years = wholeNumberMessage(parsedYears.problem, "anos", "10", MAX_YEARS, `${MAX_YEARS} anos`);
 
-    if (amountCents === null || annualInflationPercent === null || years === null) {
+    // Qualquer erro impede o resultado (antes, um valor 0 mostrava resultado sem aviso).
+    if (!amount.ok || !rate.ok || !parsedYears.ok) {
       return { ok: false, errors };
     }
+
+    const amountCents = amount.value;
+    const annualInflationPercent = rate.value;
+    const years = parsedYears.value;
 
     const series = Array.from({ length: years }, (_, index) => {
       const year = index + 1;
@@ -101,19 +102,22 @@ export function calculateInflationTool(
     };
   }
 
-  const priceThenCents = parseEurosToCents(inputs.priceThen, MAX_AMOUNT_CENTS);
-  if (priceThenCents === null || priceThenCents <= 0) {
-    errors.priceThen = "Escreve um preço maior do que zero, por exemplo 80 ou 80,00.";
+  const priceThen = parseEurosDetailed(inputs.priceThen, { maxCents: MAX_AMOUNT_CENTS });
+  if (!priceThen.ok) {
+    errors.priceThen =
+      priceThen.problem === "zero" ? "O preço antigo não pode ser zero." : euroMessage(priceThen.problem, "o preço antigo", "80");
   }
 
-  const priceNowCents = parseEurosToCents(inputs.priceNow, MAX_AMOUNT_CENTS);
-  if (priceNowCents === null || priceNowCents < 0) {
-    errors.priceNow = "Escreve um preço maior ou igual a zero, por exemplo 95 ou 95,00.";
-  }
+  // O preço novo pode ser 0 (ex.: algo que passou a ser grátis).
+  const priceNow = parseEurosDetailed(inputs.priceNow, { maxCents: MAX_AMOUNT_CENTS, allowZero: true });
+  if (!priceNow.ok) errors.priceNow = euroMessage(priceNow.problem, "o preço novo", "95");
 
-  if (priceThenCents === null || priceNowCents === null) {
+  if (!priceThen.ok || !priceNow.ok) {
     return { ok: false, errors };
   }
+
+  const priceThenCents = priceThen.value;
+  const priceNowCents = priceNow.value;
 
   const percentChange = calculatePercentChange(priceThenCents, priceNowCents);
   if (percentChange === null) {

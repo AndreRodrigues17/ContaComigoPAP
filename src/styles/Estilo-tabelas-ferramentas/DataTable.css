@@ -42,3 +42,102 @@
 .data-table tbody tr:hover {
   background-color: var(--color-bg-soft);
 }
+
+/* Título e escolha "Ver por" na mesma linha; em ecrãs estreitos a escolha
+   passa para baixo do título. */
+.data-table__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.625rem;
+}
+
+.data-table__header .data-table__caption {
+  padding-bottom: 0;
+}
+
+/* ---------- Escolha "Ver por: Anos / Meses" ---------- */
+.table-period-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.table-period-switch__legend {
+  float: left; /* põe a legenda na mesma linha das opções */
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 0;
+  margin-right: 0.625rem;
+}
+
+.table-period-switch__options {
+  display: inline-flex;
+  padding: 0.1875rem;
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.table-period-switch__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-theme);
+}
+
+/* O círculo do botão de opção fica escondido mas continua focável. */
+.table-period-switch__option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.table-period-switch__option:hover {
+  color: var(--color-text);
+}
+
+.table-period-switch__option:has(input:checked) {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgb(20 33 61 / 0.12), inset 0 0 0 1px var(--color-border-strong);
+}
+
+.table-period-switch__option:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+/* Telemóvel: letra e espaço entre colunas mais pequenos, para tabelas de
+   4 colunas caberem sem deslizar para o lado (as de 5 continuam a deslizar). */
+@media (max-width: 30rem) {
+  .data-table {
+    font-size: var(--text-sm);
+  }
+
+  .data-table th,
+  .data-table td {
+    padding-left: 0.75rem;
+  }
+
+  /* Títulos das colunas podem partir em duas linhas ("Total que / puseste"). */
+  .data-table thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+}

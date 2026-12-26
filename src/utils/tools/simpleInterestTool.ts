@@ -1,5 +1,6 @@
 import { calculateSimpleInterest, type SimpleInterestYear } from "../financialMath";
-import { parseEurosToCents, parsePercent, parsePositiveInteger } from "../money";
+import { parseEurosDetailed, parsePercentDetailed, parsePositiveIntegerDetailed } from "../money";
+import { euroMessage, percentMessage, wholeNumberMessage } from "./fieldMessages";
 import type { CalculationOutcome } from "./types";
 
 export type SimpleInterestRawInputs = {
@@ -25,6 +26,7 @@ export type SimpleInterestResult = {
 
 const MAX_CAPITAL_CENTS = 100_000_000_00;
 const MAX_YEARS = 100;
+const MAX_RATE_PERCENT = 1000; // limite largo, só para apanhar erros de digitação.
 
 /**
  * Valida e calcula o resultado do simulador de juro simples.
@@ -35,24 +37,23 @@ export function calculateSimpleInterestTool(
 ): CalculationOutcome<SimpleInterestRawInputs, SimpleInterestResult> {
   const errors: Partial<Record<keyof SimpleInterestRawInputs, string>> = {};
 
-  const capitalCents = parseEurosToCents(inputs.capital, MAX_CAPITAL_CENTS);
-  if (capitalCents === null || capitalCents <= 0) {
-    errors.capital = "Escreve um capital maior do que zero, por exemplo 1000 ou 1000,00.";
-  }
+  const capital = parseEurosDetailed(inputs.capital, { maxCents: MAX_CAPITAL_CENTS });
+  if (!capital.ok) errors.capital = euroMessage(capital.problem, "o capital", "1000");
 
-  const ratePercent = parsePercent(inputs.ratePercent);
-  if (ratePercent === null) {
-    errors.ratePercent = "Escreve uma taxa entre 0% e 1000%, por exemplo 5 ou 5,5.";
-  }
+  const rate = parsePercentDetailed(inputs.ratePercent, MAX_RATE_PERCENT);
+  if (!rate.ok) errors.ratePercent = percentMessage(rate.problem, "a taxa de juro", "5", MAX_RATE_PERCENT);
 
-  const years = parsePositiveInteger(inputs.years, MAX_YEARS);
-  if (years === null) {
-    errors.years = `Escreve um prazo entre 1 e ${MAX_YEARS} anos.`;
-  }
+  const parsedYears = parsePositiveIntegerDetailed(inputs.years, MAX_YEARS);
+  if (!parsedYears.ok) errors.years = wholeNumberMessage(parsedYears.problem, "anos", "3", MAX_YEARS, `${MAX_YEARS} anos`);
 
-  if (capitalCents === null || ratePercent === null || years === null) {
+  // Qualquer erro impede o resultado (antes, um capital 0 mostrava resultado sem aviso).
+  if (!capital.ok || !rate.ok || !parsedYears.ok) {
     return { ok: false, errors };
   }
+
+  const capitalCents = capital.value;
+  const ratePercent = rate.value;
+  const years = parsedYears.value;
 
   const { yearByYear, totalInterestCents, finalTotalCents } = calculateSimpleInterest(capitalCents, ratePercent, years);
 
