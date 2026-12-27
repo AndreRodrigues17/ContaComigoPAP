@@ -7,5 +7,7 @@ export default defineConfig({
   server: {
     // Permite pré-visualizações em hosts externos (ex.: ambiente de revisão).
     allowedHosts: true,
+    // Os pedidos a /api vão para o servidor (pasta `servidor/`, npm run dev).
+    proxy: { "/api": "http://127.0.0.1:3001" },
   },
 });

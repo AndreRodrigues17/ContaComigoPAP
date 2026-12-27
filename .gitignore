@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Palavras-passe do servidor (nunca vão para o GitHub)
+.env
