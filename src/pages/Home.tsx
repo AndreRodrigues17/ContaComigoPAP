@@ -72,7 +72,7 @@ export function Home() {
             <p className="hero__subtitle">
               Aulas curtas e simuladores para aprenderes a poupar, a fazer um
               orçamento e a perceber juros, crédito e impostos. Grátis e sem
-              registo.
+              registo obrigatório.
             </p>
             <div className="hero__actions">
               <Button to="/percursos" size="lg">

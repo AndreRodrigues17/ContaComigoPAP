@@ -178,7 +178,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "contacomigo", "privacidade", "local", "guardados"],
     answer:
-      "Tudo o que guardas no ContaComigo fica apenas no teu navegador, no teu dispositivo. Não há servidores nem contas. Na página Conta podes exportar uma cópia ou apagar tudo.",
+      "As aulas, as medalhas e os simuladores ficam só no teu navegador. Se criares conta, o servidor guarda o teu nome, o nome de utilizador, o percurso e a palavra-passe, de forma que ninguém a consegue ler. Não pedimos email.",
     link: { label: "Página da Conta", to: "/conta" },
     relatedIds: ["platform-13", "platform-15"],
   },

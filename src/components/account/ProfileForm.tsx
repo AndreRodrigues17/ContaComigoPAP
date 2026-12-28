@@ -7,11 +7,13 @@ import "../../styles/Estilo-conta/ProfileForm.css";
 type ProfileFormProps = {
   profile: UserProfile | null;
   courses: Course[];
-  onSave: (input: { name: string; preferredPathId: string | null }) => void;
+  /** Guarda o perfil; devolve a mensagem de erro, ou `null` se ficou guardado. */
+  onSave: (input: { name: string; preferredPathId: string | null }) => Promise<string | null>;
 };
 
 /**
- * Formulário de perfil local (Fase 8): nome + percurso preferido.
+ * Formulário do perfil (Fase 8): nome + percurso preferido. Guarda no
+ * navegador ou, com sessão iniciada, também na conta.
  * O nome é sempre mostrado como texto simples nesta e nas outras páginas
  * (nunca inserido como HTML), para não haver risco de XSS.
  *
@@ -24,11 +26,12 @@ export function ProfileForm({ profile, courses, onSave }: ProfileFormProps) {
   const [preferredPathId, setPreferredPathId] = useState<string>(profile?.preferredPathId ?? "");
   const [error, setError] = useState<string | null>(null);
   const [savedMessage, setSavedMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const nameId = useId();
   const pathId = useId();
   const errorId = useId();
 
-  const handleSubmit = (event: FormEvent): void => {
+  const handleSubmit = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     const validationError = validateProfileName(name);
     if (validationError !== null) {
@@ -37,7 +40,17 @@ export function ProfileForm({ profile, courses, onSave }: ProfileFormProps) {
       return;
     }
     setError(null);
-    onSave({ name: name.trim(), preferredPathId: preferredPathId === "" ? null : preferredPathId });
+    setSavedMessage(null);
+    setBusy(true);
+    const saveError = await onSave({
+      name: name.trim(),
+      preferredPathId: preferredPathId === "" ? null : preferredPathId,
+    });
+    setBusy(false);
+    if (saveError !== null) {
+      setError(saveError);
+      return;
+    }
     setSavedMessage(profile === null ? "Perfil criado. Já podes escolher um percurso." : "Perfil atualizado.");
   };
 
@@ -100,7 +113,7 @@ export function ProfileForm({ profile, courses, onSave }: ProfileFormProps) {
       </div>
 
       <div className="profile-form__actions">
-        <button type="submit" className="btn btn--primary btn--sm">
+        <button type="submit" className="btn btn--primary btn--sm" disabled={busy}>
           Guardar perfil
         </button>
         <p className="profile-form__status" aria-live="polite">

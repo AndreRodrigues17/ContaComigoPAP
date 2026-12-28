@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import type { Theme } from "../types";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { AccountInvite } from "./account/AccountInvite";
 import { UnlockToast } from "./achievements/UnlockToast";
 import { useAchievements } from "../hooks/useAchievements";
 import { joinAchievementsWithDefinitions } from "../utils/achievements";
@@ -36,6 +37,7 @@ export function Layout({ theme, onToggleTheme }: LayoutProps) {
         achievements={joinAchievementsWithDefinitions(toastAchievements)}
         onDismiss={dismissToast}
       />
+      <AccountInvite />
     </div>
   );
 }

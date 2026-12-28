@@ -259,7 +259,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["apagar", "eliminar", "dados", "comecar", "zero"],
     answer:
-      "Na página Conta, escolhe Eliminar todos os dados e confirma. Apaga o perfil, o progresso e as conquistas, e não dá para recuperar. Se quiseres guardar uma cópia, exporta os dados primeiro.",
+      "Na página Conta, vai a Os meus dados, escolhe eliminar e confirma. Apaga o perfil, o progresso, as conquistas e, se tiveres a sessão iniciada, também a conta. Não dá para recuperar. Se quiseres guardar uma cópia, exporta os dados primeiro.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["platform-15", "platform-10"],
   },
@@ -282,18 +282,17 @@ export const platformFaq: FaqEntry[] = [
   {
     id: "platform-18",
     category: "platform",
-    question: "Preciso de criar conta ou palavra-passe?",
+    question: "Preciso de criar conta?",
     variations: [
       "tem de ser com login",
       "preciso de me registar",
-      "como faco login no contacomigo",
       "ha contas de utilizador aqui",
     ],
     keywords: ["conta", "login", "registo", "palavra", "passe"],
     answer:
-      "Não. O ContaComigo não tem contas nem palavras-passe: fica tudo guardado no teu navegador. Mas, se limpares os dados do navegador, perdes o progresso. Para o evitares, exporta uma cópia.",
+      "Não, o site funciona todo sem conta. Se criares uma, o teu nome e o teu percurso aparecem em qualquer computador onde entres. As aulas e as medalhas ficam no teu navegador.",
     link: { label: "Ver a minha conta", to: "/conta" },
-    relatedIds: ["platform-15", "security-11"],
+    relatedIds: ["platform-21", "security-11"],
     popular: true,
   },
   {
@@ -327,5 +326,37 @@ export const platformFaq: FaqEntry[] = [
       "Responde a perguntas frequentes sobre dinheiro e sobre o ContaComigo, com respostas escritas para o projeto. Não é IA generativa nem dá conselhos financeiros. Experimenta perguntar sobre juros ou orçamento.",
     link: { label: "Ver perguntas sugeridas", to: "/assistente" },
     relatedIds: ["about-05", "platform-02"],
+  },
+  {
+    id: "platform-21",
+    category: "platform",
+    question: "Como crio uma conta e entro?",
+    variations: [
+      "como faco login no contacomigo",
+      "como me registo",
+      "iniciar sessao como",
+      "como termino a sessao",
+    ],
+    keywords: ["criar", "entrar", "login", "registar", "sessao"],
+    answer:
+      "Na página Conta, escolhe Criar conta. Só precisas de um nome, um nome de utilizador, o teu percurso e uma palavra-passe. Depois entras com o nome de utilizador e a palavra-passe. Num computador partilhado, termina a sessão no fim.",
+    link: { label: "Criar conta", to: "/criar-conta" },
+    relatedIds: ["platform-18", "platform-22"],
+  },
+  {
+    id: "platform-22",
+    category: "platform",
+    question: "Esqueci-me da palavra-passe. E agora?",
+    variations: [
+      "perdi a palavra passe",
+      "recuperar palavra passe como",
+      "nao consigo entrar na minha conta",
+      "nao me lembro da password",
+    ],
+    keywords: ["esqueci", "palavra", "passe", "recuperar", "password"],
+    answer:
+      "Não dá para a recuperar, porque não pedimos email. Tens de criar uma conta nova, com outro nome de utilizador. Por isso, guarda bem a palavra-passe.",
+    link: { label: "Criar conta", to: "/criar-conta" },
+    relatedIds: ["platform-21", "security-11"],
   },
 ];

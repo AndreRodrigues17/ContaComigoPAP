@@ -1,11 +1,20 @@
 import express from "express";
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import type { RowDataPacket } from "mysql2/promise";
 import { baseDeDados } from "./baseDeDados.ts";
+import { contas } from "./contas.ts";
+import { ErroPedido } from "./erros.ts";
 
 export const app = express();
 
 app.disable("x-powered-by");
+app.use(express.json());
+
+// As respostas têm dados pessoais: o navegador não as guarda.
+app.use((_pedido, resposta, seguinte) => {
+  resposta.set("Cache-Control", "no-store");
+  seguinte();
+});
 
 /** Página de teste: diz se o servidor consegue falar com a base de dados. */
 app.get("/api/estado", async (_pedido, resposta) => {
@@ -21,6 +30,27 @@ app.get("/api/estado", async (_pedido, resposta) => {
   }
 });
 
+app.use("/api", contas);
+
 app.use((_pedido: Request, resposta: Response) => {
   resposta.status(404).json({ erro: "Este endereço não existe." });
+});
+
+// O Express só reconhece esta função como tratamento de erros se tiver os quatro parâmetros.
+app.use((erro: unknown, _pedido: Request, resposta: Response, seguinte: NextFunction) => {
+  if (resposta.headersSent) {
+    seguinte(erro);
+    return;
+  }
+  if (erro instanceof ErroPedido) {
+    resposta.status(erro.estado).json({ erro: erro.message, campo: erro.campo });
+    return;
+  }
+  const estado = typeof erro === "object" && erro !== null && "status" in erro ? Number(erro.status) : 500;
+  if (estado >= 400 && estado < 500) {
+    resposta.status(estado).json({ erro: "O pedido não é válido." });
+    return;
+  }
+  console.error(erro);
+  resposta.status(500).json({ erro: "Algo correu mal no servidor." });
 });

@@ -7,7 +7,12 @@ import "../../styles/Estilo-conta/DataManagement.css";
 type DataManagementProps = {
   profile: UserProfile | null;
   hasAnyData: boolean;
-  onReplaceProfile: (profile: UserProfile | null) => void;
+  /** Com sessão iniciada, eliminar os dados apaga também a conta. */
+  hasAccount: boolean;
+  /** Apaga a conta no servidor; devolve a mensagem de erro, ou `null` se correu bem. */
+  onDeleteAccount: () => Promise<string | null>;
+  /** Devolve a mensagem de erro, ou `null` se o perfil ficou guardado. */
+  onReplaceProfile: (profile: UserProfile | null) => Promise<string | null>;
   /** Chamado depois de importar/eliminar dados, para o resto da página Conta se atualizar de imediato. */
   onDataChanged: () => void;
 };
@@ -20,7 +25,14 @@ type StatusMessage = { kind: "success" | "error"; text: string };
  * um ficheiro (com validação antes de aplicar e confirmação se já existirem
  * dados) e eliminar tudo (com diálogo de confirmação explícito).
  */
-export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataChanged }: DataManagementProps) {
+export function DataManagement({
+  profile,
+  hasAnyData,
+  hasAccount,
+  onDeleteAccount,
+  onReplaceProfile,
+  onDataChanged,
+}: DataManagementProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<StatusMessage | null>(null);
   const [pendingImport, setPendingImport] = useState<PendingImport | null>(null);
@@ -55,18 +67,25 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
       return;
     }
 
-    const applyNow = (): void => {
-      applyImportedProgress(result.data);
-      onReplaceProfile(result.data.profile);
-      onDataChanged();
-      setStatus({ kind: "success", text: "Dados importados. O teu perfil e o teu progresso já estão atualizados." });
+    const applyNow = async (): Promise<void> => {
       setPendingImport(null);
+      applyImportedProgress(result.data);
+      const profileError = await onReplaceProfile(result.data.profile);
+      onDataChanged();
+      setStatus(
+        profileError === null
+          ? { kind: "success", text: "Dados importados. O teu perfil e o teu progresso já estão atualizados." }
+          : {
+              kind: "error",
+              text: `O progresso foi importado, mas o nome e o percurso da conta não mudaram. ${profileError}`,
+            },
+      );
     };
 
     if (hasAnyData) {
       setPendingImport({ fileName, apply: applyNow });
     } else {
-      applyNow();
+      void applyNow();
     }
   };
 
@@ -85,12 +104,25 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
     reader.readAsText(file);
   };
 
-  const handleDeleteConfirmed = (): void => {
-    clearAllAppData();
-    onReplaceProfile(null);
-    onDataChanged();
+  const handleDeleteConfirmed = async (): Promise<void> => {
     setConfirmingDelete(false);
-    setStatus({ kind: "success", text: "Os teus dados foram eliminados deste navegador." });
+    if (hasAccount) {
+      // Primeiro a conta: se o servidor falhar, não se apaga nada.
+      const accountError = await onDeleteAccount();
+      if (accountError !== null) {
+        setStatus({ kind: "error", text: `${accountError} Nada foi eliminado.` });
+        return;
+      }
+    }
+    clearAllAppData();
+    await onReplaceProfile(null);
+    onDataChanged();
+    setStatus({
+      kind: "success",
+      text: hasAccount
+        ? "A tua conta e os dados deste navegador foram eliminados."
+        : "Os teus dados foram eliminados deste navegador.",
+    });
   };
 
   return (
@@ -111,7 +143,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
           aria-label="Escolher ficheiro de dados a importar"
         />
         <button type="button" className="btn btn--outline btn--sm data-management__delete" onClick={() => setConfirmingDelete(true)}>
-          Eliminar todos os dados
+          {hasAccount ? "Eliminar conta e dados" : "Eliminar todos os dados"}
         </button>
       </div>
 
@@ -128,7 +160,7 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
       {pendingImport !== null && (
         <ConfirmDialog
           title="Substituir dados existentes?"
-          description={`Já tens dados guardados neste navegador. Importar "${pendingImport.fileName}" vai substituir o perfil e o progresso atuais. Esta ação não pode ser desfeita.`}
+          description={`Já tens dados guardados. Importar "${pendingImport.fileName}" vai substituir o perfil e o progresso atuais. Esta ação não pode ser desfeita.`}
           confirmLabel="Importar e substituir"
           onConfirm={pendingImport.apply}
           onCancel={() => setPendingImport(null)}
@@ -137,8 +169,12 @@ export function DataManagement({ profile, hasAnyData, onReplaceProfile, onDataCh
 
       {confirmingDelete && (
         <ConfirmDialog
-          title="Eliminar todos os dados?"
-          description="O teu perfil, as tuas medalhas e o progresso de todos os percursos vão ser apagados deste navegador. Esta ação não pode ser desfeita."
+          title={hasAccount ? "Eliminar a conta e todos os dados?" : "Eliminar todos os dados?"}
+          description={
+            hasAccount
+              ? "A tua conta vai ser apagada do servidor. O teu perfil, as tuas medalhas e o progresso de todos os percursos vão ser apagados deste navegador. Esta ação não pode ser desfeita."
+              : "O teu perfil, as tuas medalhas e o progresso de todos os percursos vão ser apagados deste navegador. Esta ação não pode ser desfeita."
+          }
           confirmLabel="Eliminar tudo"
           onConfirm={handleDeleteConfirmed}
           onCancel={() => setConfirmingDelete(false)}

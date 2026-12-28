@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import "../styles/Estilo-elementos-interface/ConfirmDialog.css";
 
 type ConfirmDialogProps = {
@@ -11,6 +11,10 @@ type ConfirmDialogProps = {
   cancelLabel?: string;
   /** "alertdialog" para ações destrutivas/irreversíveis (o padrão), "dialog" para confirmações simples. */
   variant?: "dialog" | "alertdialog";
+  /** "drop": a caixa cai do topo do ecrã, em vez de subir um pouco. */
+  entrance?: "rise" | "drop";
+  /** Conteúdo extra, entre o texto e os botões. */
+  children?: ReactNode;
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -36,6 +40,8 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel = "Cancelar",
   variant = "alertdialog",
+  entrance = "rise",
+  children,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -106,7 +112,7 @@ export function ConfirmDialog({
     >
       <div
         ref={dialogRef}
-        className="confirm-dialog"
+        className={`confirm-dialog${entrance === "drop" ? " confirm-dialog--drop" : ""}`}
         role={variant}
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
@@ -119,6 +125,7 @@ export function ConfirmDialog({
         <p className="confirm-dialog__description" id="confirm-dialog-description">
           {description}
         </p>
+        {children}
         <div className="confirm-dialog__actions">
           <button type="button" ref={cancelButtonRef} className="btn btn--outline btn--sm" onClick={requestCancel}>
             {cancelLabel}

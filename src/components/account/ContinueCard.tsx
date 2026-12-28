@@ -50,7 +50,6 @@ export function ContinueCard({ summary }: ContinueCardProps) {
       </p>
       <Link to={`/percursos/${slug}/${moduleItem.id}`} className="btn btn--primary btn--sm">
         Continuar a aula
-a aula
       </Link>
     </div>
   );

@@ -8,8 +8,11 @@ import { PathProgressCard } from "../components/account/PathProgressCard";
 import { CompletedModulesList } from "../components/account/CompletedModulesList";
 import { DataManagement } from "../components/account/DataManagement";
 import { AchievementSummary } from "../components/achievements/AchievementSummary";
+import { SessionPanel } from "../components/account/SessionPanel";
 import { useProfile } from "../hooks/useProfile";
+import { useSession } from "../hooks/useSession";
 import { useAllProgress, useGlobalProgress } from "../hooks/useGlobalProgress";
+import type { UserProfile } from "../types";
 import { courses } from "../data/courses";
 import { coursePaths } from "../data/coursePaths";
 import { listCompletedModules } from "../utils/progressSummary";
@@ -17,12 +20,13 @@ import { PageTitle } from "../components/PageTitle";
 import "../styles/Estilo-conta/Account.css";
 
 /**
- * Página "Conta" (Fase 8): perfil local, progresso global e por percurso,
- * "continuar onde ficaste", módulos concluídos e gestão de dados — tudo
- * guardado só neste navegador, sem login nem servidor.
+ * Página "Conta" (Fase 8): sessão, perfil, progresso global e por percurso,
+ * "continuar onde ficaste", módulos concluídos e gestão de dados. A conta
+ * guarda o nome e o percurso; o progresso fica neste navegador.
  */
 export function Account() {
   const { profile, storageUnavailable, saveProfile, replaceProfile } = useProfile();
+  const { status, account, updateAccount, deleteAccount } = useSession();
   // Só muda quando os dados são substituídos por fora (importação/eliminação),
   // para forçar o ProfileForm a reinicializar-se com os novos valores — nunca
   // muda ao guardar o próprio formulário, para não perder a mensagem de sucesso.
@@ -33,6 +37,23 @@ export function Account() {
   const completedModules = listCompletedModules(courses, coursePaths, progressByPathId);
 
   const isPlatformComplete = globalProgress.totalModules > 0 && globalProgress.completedModules === globalProgress.totalModules;
+
+  // Com sessão iniciada, o nome e o percurso guardam-se na conta (que os copia
+  // para o perfil local); sem sessão, só no perfil local.
+  const handleSaveProfile = async (input: { name: string; preferredPathId: string | null }): Promise<string | null> => {
+    if (account === null) {
+      saveProfile(input);
+      return null;
+    }
+    const error = await updateAccount({ nome: input.name, percursoId: input.preferredPathId });
+    return error?.message ?? null;
+  };
+
+  const handleReplaceProfile = async (next: UserProfile | null): Promise<string | null> => {
+    if (account !== null) return next === null ? null : handleSaveProfile(next);
+    replaceProfile(next);
+    return null;
+  };
 
   return (
     <section className="section account-page" aria-labelledby="conta-title">
@@ -45,7 +66,11 @@ export function Account() {
             align="left"
             eyebrow="Conta"
             title="A tua conta"
-            description="Os teus dados ficam guardados apenas neste navegador. Não há login, nem palavra-passe, nem envio para nenhum servidor."
+            description={
+              account === null
+                ? "Sem conta, os teus dados ficam guardados só neste navegador."
+                : "O teu nome e o teu percurso estão guardados na conta. As aulas e as medalhas ficam neste navegador."
+            }
           />
           <p className="account-page__dashboard-link">
             As aulas, as medalhas e os simuladores que já usaste estão em{" "}
@@ -62,13 +87,25 @@ export function Account() {
           )}
         </header>
 
+        <section className="account-page__section" aria-labelledby="sessao-title">
+          <h2 className="account-page__section-title" id="sessao-title">
+            {account === null ? "Entrar ou criar conta" : "Sessão iniciada"}
+          </h2>
+          <SessionPanel />
+        </section>
+
         <section className="account-page__section" aria-labelledby="perfil-title">
           <h2 className="account-page__section-title" id="perfil-title">
             {profile === null ? "Cria o teu perfil" : "O teu perfil"}
           </h2>
           {/* A key muda sempre que o perfil é substituído por fora (importação/eliminação de dados),
-              forçando o formulário a reinicializar-se com os novos valores, sem sincronizar estado num efeito. */}
-          <ProfileForm key={profileResetKey} profile={profile} courses={courses} onSave={saveProfile} />
+              ou quando alguém entra ou sai, forçando o formulário a reinicializar-se com os novos valores. */}
+          <ProfileForm
+            key={`${status}-${profileResetKey}`}
+            profile={profile}
+            courses={courses}
+            onSave={handleSaveProfile}
+          />
         </section>
 
         <section className="account-page__section" aria-labelledby="continuar-title">
@@ -129,7 +166,9 @@ export function Account() {
           <DataManagement
             profile={profile}
             hasAnyData={profile !== null || globalProgress.completedModules > 0 || completedModules.length > 0}
-            onReplaceProfile={replaceProfile}
+            hasAccount={account !== null}
+            onDeleteAccount={async () => (await deleteAccount())?.message ?? null}
+            onReplaceProfile={handleReplaceProfile}
             onDataChanged={() => {
               // O progresso atualiza-se sozinho (evento contacomigo:progress-changed);
               // o perfil é substituído via onReplaceProfile, mas o ProfileForm só reinicializa

@@ -60,6 +60,18 @@
       transform: translateY(0.75rem);
     }
   }
+
+  /* Convite para criar conta: cai do topo até ao meio do ecrã. */
+  .confirm-dialog--drop {
+    transition-duration: 650ms;
+    transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  @starting-style {
+    .confirm-dialog--drop {
+      transform: translateY(-100vh);
+    }
+  }
 }
 
 .confirm-dialog__backdrop--closing {

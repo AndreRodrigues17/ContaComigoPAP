@@ -16,7 +16,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["contacomigo", "projeto", "plataforma", "educacao", "financas"],
     answer:
-      "O ContaComigo ajuda-te a aprender a lidar com dinheiro. Tem percursos com aulas curtas, simuladores para fazeres contas e conquistas para veres o que já fizeste. É grátis, não precisas de registo e funciona no navegador.",
+      "O ContaComigo ajuda-te a aprender a lidar com dinheiro. Tem percursos com aulas curtas, simuladores para fazeres contas e conquistas para veres o que já fizeste. É grátis, funciona no navegador e só crias conta se quiseres.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["about-02", "about-03"],
     popular: true,
@@ -115,7 +115,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "servidor", "internet", "dispositivo", "privacidade"],
     answer:
-      "Não. O que escreves nos simuladores e nas aulas fica só no teu navegador e não é enviado para nenhum servidor. Na página Conta podes exportar ou apagar os teus dados.",
+      "O que escreves nos simuladores e nas aulas fica só no teu navegador. Se criares conta, o servidor guarda o teu nome, o nome de utilizador, o percurso e a palavra-passe, de forma que ninguém a consegue ler. Na página Conta podes apagar tudo.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["security-11", "platform-15"],
   },
@@ -131,7 +131,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["escola", "professor", "aula", "alunos", "trabalho"],
     answer:
-      "Sim. É grátis, não pede registo e tem um percurso para cada ano, do 3.º ao 12.º. Os alunos podem usá-lo em qualquer aparelho com navegador.",
+      "Sim. É grátis, não obriga a criar conta e tem um percurso para cada ano, do 3.º ao 12.º. Os alunos podem usá-lo em qualquer aparelho com navegador.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["about-01", "platform-02"],
   },
