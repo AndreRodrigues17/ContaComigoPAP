@@ -24,14 +24,20 @@
  *   (`contacomigo:path-completions`), sem alterar o modelo de progresso.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { AchievementDefinition, UnlockedAchievement } from "../types";
+import type { AchievementContext, AchievementDefinition, UnlockedAchievement } from "../types";
 import { achievementDefinitions } from "../data/achievements";
 import { useProfile } from "./useProfile";
 import { useAllProgress } from "./useGlobalProgress";
 import { courses } from "../data/courses";
 import { coursePaths } from "../data/coursePaths";
 import { summarizeGlobal } from "../utils/progressSummary";
-import { evaluateAchievements, getLatestModuleCompletedAt } from "../utils/achievements";
+import {
+  buildAchievementContext,
+  evaluateAchievements,
+  getLatestModuleCompletedAt,
+  getVisibleAchievements,
+} from "../utils/achievements";
+import { ACTIVITY_DAYS_CHANGED_EVENT, readActivityDays } from "../utils/activityDays";
 import {
   ACHIEVEMENTS_CHANGED_EVENT,
   PATH_COMPLETIONS_CHANGED_EVENT,
@@ -44,7 +50,12 @@ import {
 import { TOOLS_USED_CHANGED_EVENT, readToolsUsed } from "../utils/toolsUsed";
 
 export type UseAchievementsResult = {
+  /** Todas as medalhas que existem. */
   definitions: AchievementDefinition[];
+  /** As que interessam a esta pessoa (ver `getVisibleAchievements`): os totais são sobre estas. */
+  visibleDefinitions: AchievementDefinition[];
+  /** Contagens atuais, para mostrar o que falta em cada medalha. */
+  context: AchievementContext;
   unlocked: UnlockedAchievement[];
   unlockedMap: Record<string, UnlockedAchievement>;
   unlockedCount: number;
@@ -74,12 +85,26 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
   );
 
   const [toolsUsed, setToolsUsed] = useState<string[]>(() => readToolsUsed());
+  const [activityDays, setActivityDays] = useState<string[]>(() => readActivityDays());
   const [unlocked, setUnlocked] = useState<UnlockedAchievement[]>(() => readUnlockedAchievements());
   const [pathCompletionDates, setPathCompletionDates] = useState<Record<string, string>>(() =>
     readPathCompletionDates(),
   );
   const [storageUnavailable, setStorageUnavailable] = useState<boolean>(() => detectAchievementsStorageIssue());
   const [toastAchievements, setToastAchievements] = useState<UnlockedAchievement[]>([]);
+
+  const context = useMemo(
+    () =>
+      buildAchievementContext({
+        profile,
+        progress: globalProgress,
+        progressByPathId,
+        toolsUsed,
+        activityDays,
+        now: new Date(),
+      }),
+    [profile, globalProgress, progressByPathId, toolsUsed, activityDays],
+  );
 
   // Espelhos em ref: permitem ao efeito de avaliação ler o estado atual sem
   // entrar nas dependências (a avaliação corre quando mudam os DADOS, não
@@ -96,6 +121,10 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       unlockedRef.current = next;
       setUnlocked(next);
       setStorageUnavailable(detectAchievementsStorageIssue());
+      // Se os dados mudaram de dono, o aviso das medalhas da outra pessoa sai.
+      setToastAchievements((current) =>
+        current.every((entry) => next.some((other) => other.id === entry.id)) ? current : [],
+      );
     };
     const syncDates = (): void => {
       const next = readPathCompletionDates();
@@ -103,15 +132,22 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       setPathCompletionDates(next);
     };
     const syncTools = (): void => setToolsUsed(readToolsUsed());
+    const syncDays = (): void => setActivityDays(readActivityDays());
     window.addEventListener(ACHIEVEMENTS_CHANGED_EVENT, syncAchievements);
     window.addEventListener(PATH_COMPLETIONS_CHANGED_EVENT, syncDates);
     window.addEventListener(TOOLS_USED_CHANGED_EVENT, syncTools);
+    window.addEventListener(ACTIVITY_DAYS_CHANGED_EVENT, syncDays);
     window.addEventListener("storage", syncAchievements);
+    window.addEventListener("storage", syncTools);
+    window.addEventListener("storage", syncDays);
     return () => {
       window.removeEventListener(ACHIEVEMENTS_CHANGED_EVENT, syncAchievements);
       window.removeEventListener(PATH_COMPLETIONS_CHANGED_EVENT, syncDates);
       window.removeEventListener(TOOLS_USED_CHANGED_EVENT, syncTools);
+      window.removeEventListener(ACTIVITY_DAYS_CHANGED_EVENT, syncDays);
       window.removeEventListener("storage", syncAchievements);
+      window.removeEventListener("storage", syncTools);
+      window.removeEventListener("storage", syncDays);
     };
   }, []);
 
@@ -119,7 +155,7 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
   // usados mudam. Adiciona novos desbloqueios (nunca remove), persiste-os,
   // guarda datas de conclusão em falta e agrupa as notícias numa só toast.
   useEffect(() => {
-    const satisfiedIds = evaluateAchievements({ profile, progress: globalProgress, progressByPathId, toolsUsed });
+    const satisfiedIds = evaluateAchievements(context);
     const knownIds = new Set(unlockedRef.current.map((entry) => entry.id));
     const newIds = satisfiedIds.filter((id) => !knownIds.has(id));
 
@@ -154,26 +190,33 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
     // Uma única toast, mesmo quando várias medalhas se desbloqueiam em
     // simultâneo (incluindo o desbloqueio retroativo na primeira visita).
     setToastAchievements(additions);
-  }, [profile, globalProgress, progressByPathId, toolsUsed]);
+  }, [context, globalProgress, progressByPathId]);
 
   const dismissToast = useCallback((): void => setToastAchievements([]), []);
 
   const value = useMemo<UseAchievementsResult>(() => {
     const unlockedMap: Record<string, UnlockedAchievement> = {};
     for (const entry of unlocked) unlockedMap[entry.id] = entry;
+    const visibleDefinitions = getVisibleAchievements(
+      achievementDefinitions,
+      new Set(Object.keys(unlockedMap)),
+      preferredPathId,
+    );
     return {
       definitions: achievementDefinitions,
+      visibleDefinitions,
+      context,
       unlocked,
       unlockedMap,
-      unlockedCount: unlocked.length,
-      totalAchievements: achievementDefinitions.length,
+      unlockedCount: visibleDefinitions.filter((definition) => unlockedMap[definition.id] !== undefined).length,
+      totalAchievements: visibleDefinitions.length,
       toolsUsed,
       pathCompletionDates,
       storageUnavailable,
       toastAchievements,
       dismissToast,
     };
-  }, [unlocked, toolsUsed, pathCompletionDates, storageUnavailable, toastAchievements, dismissToast]);
+  }, [unlocked, context, preferredPathId, toolsUsed, pathCompletionDates, storageUnavailable, toastAchievements, dismissToast]);
 
   return <AchievementsContext.Provider value={value}>{children}</AchievementsContext.Provider>;
 }

@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PageTitle } from "../components/PageTitle";
 import { SectionTitle } from "../components/SectionTitle";
 import { ProgressBar } from "../components/ProgressBar";
+import { Button } from "../components/Button";
 import { AchievementGrid } from "../components/achievements/AchievementGrid";
 import { CertificateCard } from "../components/achievements/CertificateCard";
 import { useAchievements } from "../hooks/useAchievements";
@@ -12,19 +14,32 @@ import { getCertificateInfo } from "../utils/achievements";
 import "../styles/Estilo-conquistas/Conquistas.css";
 
 /**
- * Página "Conquistas" (Fase 9): resumo de medalhas desbloqueadas, grelha
- * por categoria e secção de certificados de percurso. Tudo calculado a
- * partir dos dados reais (progresso, perfil e simuladores usados) — sem
- * XP, níveis, pontos nem comparações entre utilizadores.
+ * Página "Conquistas": resumo, medalhas e certificados. Com um percurso
+ * escolhido no perfil, mostra as medalhas dele e as gerais; um botão mostra
+ * as de todos os percursos. Sem pontos nem comparações entre utilizadores.
  */
 export function Conquistas() {
-  const { definitions, unlockedMap, unlockedCount, totalAchievements, pathCompletionDates, storageUnavailable } =
-    useAchievements();
+  const {
+    definitions,
+    visibleDefinitions,
+    context,
+    unlockedMap,
+    unlockedCount,
+    totalAchievements,
+    pathCompletionDates,
+    storageUnavailable,
+  } = useAchievements();
   const { profile } = useProfile();
-  const globalProgress = useGlobalProgress(profile?.preferredPathId ?? null);
+  const ownPathId = profile?.preferredPathId ?? null;
+  const [showAll, setShowAll] = useState(false);
+  const globalProgress = useGlobalProgress(ownPathId);
   const progressByPathId = useAllProgress();
   const orderedCourses = [...courses].sort((a, b) => a.order - b.order);
   const percent = Math.round((unlockedCount / Math.max(1, totalAchievements)) * 100);
+
+  const shownDefinitions = showAll
+    ? definitions.filter((definition) => definition.retired !== true || unlockedMap[definition.id] !== undefined)
+    : visibleDefinitions;
 
   return (
     <section className="section conquistas-page" aria-labelledby="conquistas-title">
@@ -35,7 +50,7 @@ export function Conquistas() {
           headingLevel="h1"
           eyebrow="Conquistas"
           title="As tuas medalhas e certificados"
-          description="Ganhas medalhas quando fazes aulas e usas simuladores. Não há pontos nem classificações."
+          description="Ganhas medalhas quando fazes aulas, acertas nas perguntas e voltas em dias seguidos. Há fáceis, médias e difíceis. Não há pontos nem classificações."
         />
 
         {storageUnavailable && (
@@ -61,9 +76,26 @@ export function Conquistas() {
               <Link to="/percursos">Percursos</Link>, usares um simulador ou criares o perfil na <Link to="/conta">Conta</Link>.
             </p>
           )}
+          {ownPathId === null ? (
+            <p className="conquistas-page__empty">
+              Estas são as medalhas de todos os percursos. Escolhe o teu na <Link to="/conta">Conta</Link> para veres só
+              as que interessam ao teu ano.
+            </p>
+          ) : (
+            <div>
+              <Button variant="outline" size="sm" onClick={() => setShowAll((current) => !current)}>
+                {showAll ? "Ver só as do meu percurso" : "Ver medalhas de todos os percursos"}
+              </Button>
+            </div>
+          )}
         </div>
 
-        <AchievementGrid definitions={definitions} unlockedMap={unlockedMap} />
+        <AchievementGrid
+          definitions={shownDefinitions}
+          unlockedMap={unlockedMap}
+          context={context}
+          ownPathId={ownPathId}
+        />
 
         <section className="conquistas-page__certificates" aria-labelledby="certificados-title">
           <h2 className="conquistas-page__section-title" id="certificados-title">

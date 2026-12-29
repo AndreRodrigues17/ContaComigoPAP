@@ -27,6 +27,13 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M15.5 3.5h3M16 6.5h2" />
     </>
   ),
+  calendar: (
+    <>
+      <rect x="4" y="5" width="16" height="15.5" rx="2" />
+      <path d="M4 10h16M8.5 3v4M15.5 3v4" />
+      <path d="m9 15 2.2 2.2L15.5 13" />
+    </>
+  ),
   flag: (
     <>
       <path d="M5 21V4" />

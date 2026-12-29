@@ -127,85 +127,32 @@ function buildContinueStep(
   };
 }
 
-/** Texto "Falta/Faltam concluir N módulos". */
-function modulesHint(remaining: number): string {
-  return remaining === 1 ? "Falta 1 aula" : `Faltam ${remaining} aulas`;
-}
-
-/** Texto "Falta/Faltam experimentar N simuladores". */
-function toolsHint(remaining: number): string {
-  return remaining === 1 ? "Falta 1 simulador" : `Faltam ${remaining} simuladores`;
-}
-
-/** Texto "Falta/Faltam concluir N percursos". */
-function pathsHint(remaining: number): string {
-  return remaining === 1 ? "Falta 1 percurso" : `Faltam ${remaining} percursos`;
-}
-
-/** Contagem de módulos concluídos de um percurso, a partir dos dados. */
-function completedModulesOf(progressByPathId: Record<string, CourseProgress>, pathId: string): number {
-  return Object.values(progressByPathId[pathId]?.modules ?? {}).filter((moduleProgress) => moduleProgress.completed).length;
-}
-
 /**
- * A medalha bloqueada mais próxima, APENAS quando o que falta é
- * calculável com os dados existentes (contagens de módulos, percursos e
- * simuladores); caso contrário devolve null — nunca se inventa progresso.
- * Os limiares de módulos (5 e 15) são os das próprias medalhas definidas
- * em `src/data/achievements.ts` — não são constantes de layout. O total de
- * simuladores é passado pela hook (da lista de ferramentas).
+ * A medalha bloqueada a que falta menos, com o que falta em texto. Só entram
+ * as que têm uma contagem (`unit`) e as gerais ou do percurso atual; `null`
+ * se não houver nenhuma. Em caso de empate, ganha a primeira da lista.
  */
 export function findNextAchievement(
   ctx: AchievementContext,
   definitions: AchievementDefinition[],
   unlockedIds: Set<string>,
-  toolsTotal: number,
+  currentPathId: string | null,
 ): NextAchievementHint | null {
-  const candidates: Array<{ hint: NextAchievementHint; remaining: number }> = [];
-
-  const moduleCount = ctx.progress.completedModules;
-  const toolCount = ctx.toolsUsed.length;
-  const completedPaths = ctx.progress.paths.filter((path) => path.status === "completed").length;
+  let best: { hint: NextAchievementHint; remaining: number } | null = null;
 
   for (const definition of definitions) {
-    if (unlockedIds.has(definition.id)) continue;
-    if (definition.id === "cinco-modulos" && moduleCount < 5) {
-      candidates.push({ hint: { achievementId: definition.id, remainingText: modulesHint(5 - moduleCount) }, remaining: 5 - moduleCount });
-    }
-    if (definition.id === "quinze-modulos" && moduleCount < 15) {
-      candidates.push({ hint: { achievementId: definition.id, remainingText: modulesHint(15 - moduleCount) }, remaining: 15 - moduleCount });
-    }
+    if (definition.unit === undefined || definition.retired === true || unlockedIds.has(definition.id)) continue;
+    if (definition.category === "path" && definition.pathId !== currentPathId) continue;
+    const remaining = definition.target - definition.count(ctx);
+    // Contagem feita, mas com outra condição por cumprir: não se sabe resumir o que falta.
+    if (remaining <= 0) continue;
+    if (best !== null && best.remaining <= remaining) continue;
+    const [singular, plural] = definition.unit;
+    const remainingText = remaining === 1 ? `Falta 1 ${singular}` : `Faltam ${remaining} ${plural}`;
+    best = { hint: { achievementId: definition.id, remainingText }, remaining };
   }
 
-  if (definitions.some((definition) => definition.id === "todos-simuladores") && !unlockedIds.has("todos-simuladores")) {
-    if (toolsTotal > toolCount) {
-      candidates.push({ hint: { achievementId: "todos-simuladores", remainingText: toolsHint(toolsTotal - toolCount) }, remaining: toolsTotal - toolCount });
-    }
-  }
-
-  if (definitions.some((definition) => definition.id === "todos-percursos") && !unlockedIds.has("todos-percursos")) {
-    if (ctx.progress.paths.length > completedPaths) {
-      const remaining = ctx.progress.paths.length - completedPaths;
-      candidates.push({ hint: { achievementId: "todos-percursos", remainingText: pathsHint(remaining) }, remaining });
-    }
-  }
-
-  for (const pathSummary of ctx.progress.paths) {
-    const perPathId = `percurso-concluido-${pathSummary.pathId}`;
-    if (unlockedIds.has(perPathId)) continue;
-    const remaining = pathSummary.totalModules - completedModulesOf(ctx.progressByPathId, pathSummary.pathId);
-    if (remaining > 0) {
-      const text =
-        remaining === 1
-          ? "Falta 1 aula deste percurso"
-          : `Faltam ${remaining} aulas deste percurso`;
-      candidates.push({ hint: { achievementId: perPathId, remainingText: text }, remaining });
-    }
-  }
-
-  if (candidates.length === 0) return null;
-  candidates.sort((a, b) => a.remaining - b.remaining);
-  return candidates[0].hint;
+  return best?.hint ?? null;
 }
 
 /**

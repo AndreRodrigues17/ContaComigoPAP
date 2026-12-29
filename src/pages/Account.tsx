@@ -22,7 +22,7 @@ import "../styles/Estilo-conta/Account.css";
 /**
  * Página "Conta" (Fase 8): sessão, perfil, progresso global e por percurso,
  * "continuar onde ficaste", módulos concluídos e gestão de dados. A conta
- * guarda o nome e o percurso; o progresso fica neste navegador.
+ * guarda tudo; sem sessão, os dados ficam só neste navegador.
  */
 export function Account() {
   const { profile, storageUnavailable, saveProfile, replaceProfile } = useProfile();
@@ -69,7 +69,7 @@ export function Account() {
             description={
               account === null
                 ? "Sem conta, os teus dados ficam guardados só neste navegador."
-                : "O teu nome e o teu percurso estão guardados na conta. As aulas e as medalhas ficam neste navegador."
+                : "Os teus dados estão guardados na conta. Entra noutro computador e continuas onde ficaste."
             }
           />
           <p className="account-page__dashboard-link">
@@ -161,7 +161,9 @@ export function Account() {
           </h2>
           <p className="account-page__data-description">
             Podes exportar uma cópia de segurança, importá-la mais tarde, neste ou noutro navegador, ou eliminar
-            tudo. Se limpares os dados do navegador, perdes o progresso: exporta uma cópia de vez em quando.
+            tudo.{" "}
+            {account === null &&
+              "Sem conta, se limpares os dados do navegador, perdes o progresso: exporta uma cópia de vez em quando."}
           </p>
           <DataManagement
             profile={profile}

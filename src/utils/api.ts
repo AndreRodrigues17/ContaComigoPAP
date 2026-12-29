@@ -25,13 +25,15 @@ const UNAVAILABLE: ApiError = {
   status: null,
 };
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<ApiResult<T>> {
+async function request<T>(method: string, path: string, body?: unknown, keepalive = false): Promise<ApiResult<T>> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       method,
       headers: body === undefined ? undefined : { "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
+      // O pedido continua mesmo que a página feche.
+      keepalive,
     });
   } catch {
     return { ok: false, error: UNAVAILABLE };
@@ -56,6 +58,27 @@ type AccountResponse = { conta: AccountData };
 
 export type RegisterInput = { nome: string; nomeUtilizador: string; palavraPasse: string; percursoId: string };
 
+/** Uma aula, tal como o servidor a guarda. */
+export type LessonData = {
+  percursoId: string;
+  aulaId: string;
+  concluida: boolean;
+  concluidaEm: string | null;
+  atividades: Record<string, boolean>;
+  /** `erros` é `null` quando não se sabe quantas vezes errou. */
+  respostas: Record<string, { certa: boolean; erros: number | null }>;
+};
+
+export type ProgressData = {
+  aulas: LessonData[];
+  dias: string[];
+  simuladores: string[];
+  medalhas: Array<{ id: string; ganhaEm: string }>;
+};
+
+/** O que mudou neste navegador, e os percursos a apagar antes de o juntar. */
+export type SyncInput = ProgressData & { nomeUtilizador: string; reiniciar: string[] };
+
 export const api = {
   getSession: () => request<{ conta: AccountData | null }>("GET", "/sessao"),
   login: (input: { nomeUtilizador: string; palavraPasse: string }) =>
@@ -64,5 +87,8 @@ export const api = {
   register: (input: RegisterInput) => request<AccountResponse>("POST", "/contas", input),
   updateAccount: (input: { nome: string; percursoId: string | null }) =>
     request<AccountResponse>("PATCH", "/conta", input),
+  /** Junta o progresso ao da conta e devolve tudo o que lá está. */
+  syncProgress: (input: SyncInput, keepalive: boolean) =>
+    request<ProgressData>("POST", "/progresso", input, keepalive),
   deleteAccount: () => request<void>("DELETE", "/conta"),
 };

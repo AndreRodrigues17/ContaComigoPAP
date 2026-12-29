@@ -60,4 +60,6 @@ export type ExportedData = {
   achievements: UnlockedAchievement[];
   /** Ids dos simuladores já utilizados (Fase 9). */
   toolsUsed: string[];
+  /** Dias com atividade ("AAAA-MM-DD"). Os ficheiros mais antigos não o têm. */
+  activityDays?: string[];
 };

@@ -23,7 +23,7 @@ function wasInviteSeen(): boolean {
  * altura não dá para criar conta.
  */
 export function AccountInvite() {
-  const { status } = useSession();
+  const { status, expiredOwner } = useSession();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [seen, setSeen] = useState(wasInviteSeen);
@@ -40,14 +40,14 @@ export function AccountInvite() {
     }
   }, [seen]);
 
-  if (seen || status !== "guest" || ACCOUNT_PAGES.includes(pathname)) return null;
+  if (seen || status !== "guest" || expiredOwner !== null || ACCOUNT_PAGES.includes(pathname)) return null;
 
   return (
     <ConfirmDialog
       variant="dialog"
       entrance="drop"
-      title="Cria a tua conta"
-      description="Com uma conta, o teu nome e o teu percurso ficam guardados no site e aparecem em qualquer computador onde entres."
+      title="Cria conta para guardares o teu progresso"
+      description="Sem conta, as tuas aulas e medalhas não ficam guardadas no site, só neste navegador. Se mudares de computador ou limpares os dados do navegador, perdes tudo."
       confirmLabel="Criar conta"
       cancelLabel="Continuar sem conta"
       onConfirm={() => {

@@ -93,7 +93,7 @@ export function Register() {
           align="left"
           eyebrow="Conta"
           title="Criar conta"
-          description="É grátis e não pedimos email."
+          description="É grátis e não pedimos email. O que já fizeste neste navegador sem conta passa para ela."
         />
         <form className="profile-form" ref={formRef} onSubmit={handleSubmit} noValidate>
           <AuthField

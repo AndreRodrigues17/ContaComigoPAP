@@ -7,6 +7,22 @@ import {
   readCourseProgress,
   writeCourseProgress,
 } from "../utils/progressStorage";
+import { recordActivityToday } from "../utils/activityDays";
+import { markPathReset } from "../utils/syncState";
+
+/**
+ * Erros de uma pergunta depois de mais uma resposta. Devolve `undefined`
+ * quando não se sabe se houve erros antes (progresso antigo, sem registo).
+ */
+function nextErrorCount(current: ModuleProgress, questionId: string, correct: boolean): number | undefined {
+  let previous = current.questionErrors?.[questionId];
+  if (previous === undefined) {
+    const oldAnswer = current.questionsCorrect[questionId];
+    if (oldAnswer === true) return undefined;
+    previous = oldAnswer === false ? 1 : 0;
+  }
+  return correct ? previous : previous + 1;
+}
 
 export type UseProgressResult = {
   progress: CourseProgress;
@@ -81,16 +97,22 @@ export function useProgress(courseId: string): UseProgressResult {
         modules: { ...current.modules, [moduleId]: nextModule },
       };
       persist(next);
+      recordActivityToday();
     },
     [persist],
   );
 
   const markQuestionAnswered = useCallback(
     (moduleId: string, questionId: string, correct: boolean) => {
-      updateModule(moduleId, (current) => ({
-        ...current,
-        questionsCorrect: { ...current.questionsCorrect, [questionId]: correct },
-      }));
+      updateModule(moduleId, (current) => {
+        const errors = nextErrorCount(current, questionId, correct);
+        return {
+          ...current,
+          questionsCorrect: { ...current.questionsCorrect, [questionId]: correct },
+          questionErrors:
+            errors === undefined ? current.questionErrors : { ...current.questionErrors, [questionId]: errors },
+        };
+      });
     },
     [updateModule],
   );
@@ -117,6 +139,7 @@ export function useProgress(courseId: string): UseProgressResult {
   );
 
   const resetProgress = useCallback(() => {
+    markPathReset(courseId);
     persist(createEmptyCourseProgress(courseId));
   }, [courseId, persist]);
 

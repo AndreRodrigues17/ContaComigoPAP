@@ -115,7 +115,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "servidor", "internet", "dispositivo", "privacidade"],
     answer:
-      "O que escreves nos simuladores e nas aulas fica só no teu navegador. Se criares conta, o servidor guarda o teu nome, o nome de utilizador, o percurso e a palavra-passe, de forma que ninguém a consegue ler. Na página Conta podes apagar tudo.",
+      "Os valores que escreves nos simuladores nunca saem do teu navegador. As perguntas que fazes ao assistente também não. Se criares conta, o servidor guarda o teu nome, o percurso, o teu progresso e a palavra-passe, de forma que ninguém a consegue ler. Na página Conta podes apagar tudo.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["security-11", "platform-15"],
   },

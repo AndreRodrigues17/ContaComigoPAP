@@ -37,7 +37,7 @@ export function useDashboard(): {
   const { profile, storageUnavailable: profileStorageIssue } = useProfile();
   const progressByPathId = useAllProgress();
   const globalProgress = useGlobalProgress(profile?.preferredPathId ?? null);
-  const { definitions, unlocked, unlockedCount, totalAchievements, toolsUsed, storageUnavailable: achievementsStorageIssue } =
+  const { definitions, context, unlocked, unlockedCount, totalAchievements, toolsUsed, storageUnavailable: achievementsStorageIssue } =
     useAchievements();
 
   return useMemo(() => {
@@ -63,10 +63,10 @@ export function useDashboard(): {
     });
     const recentAchievements = [...unlocked].sort((a, b) => (a.unlockedAt < b.unlockedAt ? 1 : -1)).slice(0, 3);
     const nextAchievement = findNextAchievement(
-      { profile, progress: globalProgress, progressByPathId, toolsUsed },
+      context,
       definitions,
       new Set(unlocked.map((entry) => entry.id)),
-      tools.length,
+      profile?.preferredPathId ?? currentPathId,
     );
     const toolsStatus = buildToolsStatus(tools, toolsUsed);
     const recentActivity = buildRecentActivity(courses, coursePaths, progressByPathId, unlocked, definitions);
@@ -89,5 +89,5 @@ export function useDashboard(): {
       progressByPathId,
       globalProgress,
     };
-  }, [profile, profileStorageIssue, progressByPathId, globalProgress, unlocked, unlockedCount, totalAchievements, toolsUsed, definitions, achievementsStorageIssue]);
+  }, [profile, profileStorageIssue, progressByPathId, globalProgress, unlocked, unlockedCount, totalAchievements, toolsUsed, definitions, context, achievementsStorageIssue]);
 }

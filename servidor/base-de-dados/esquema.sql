@@ -1,7 +1,8 @@
 -- ContaComigo: esquema da base de dados (MySQL 8).
 --
--- Só guarda dados dos utilizadores. Os textos das aulas, as perguntas e as
--- regras das medalhas continuam em `src/data/`. Por isso `percurso_id`,
+-- Aqui só ficam dados dos utilizadores. A lista de todas as medalhas está em
+-- `medalhas.sql`, que se corre a seguir. Os textos das aulas, as perguntas e
+-- as regras das medalhas continuam em `src/data/`. Por isso `percurso_id`,
 -- `aula_id`, `medalha_id`, etc. são os ids usados nesses ficheiros, e o
 -- servidor confirma o percurso e o formato dos ids antes de os gravar.
 --

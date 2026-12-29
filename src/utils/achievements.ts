@@ -11,11 +11,73 @@ import type {
   AchievementDefinition,
   CertificateInfo,
   CourseProgress,
+  GlobalProgressSummary,
+  ModuleProgress,
   UnlockedAchievement,
+  UserProfile,
 } from "../types";
 import { achievementDefinitions } from "../data/achievements";
 import { courses } from "../data/courses";
-import { getCoursePath } from "../data/coursePaths";
+import { coursePaths, getCoursePath } from "../data/coursePaths";
+import { tools } from "../data/tools";
+import { computeStreak, toDay } from "./activityDays";
+
+/** Verdadeiro quando a aula está concluída e todas as perguntas foram certas à primeira. */
+function isPerfectLesson(questionIds: string[], moduleProgress: ModuleProgress | undefined): boolean {
+  if (moduleProgress?.completed !== true || questionIds.length === 0) return false;
+  return questionIds.every(
+    (id) => moduleProgress.questionsCorrect[id] === true && moduleProgress.questionErrors?.[id] === 0,
+  );
+}
+
+/** Junta os dados guardados nas contagens de que as medalhas precisam. */
+export function buildAchievementContext(input: {
+  profile: UserProfile | null;
+  progress: GlobalProgressSummary;
+  progressByPathId: Record<string, CourseProgress>;
+  toolsUsed: string[];
+  activityDays: string[];
+  now: Date;
+}): AchievementContext {
+  const { profile, progress, progressByPathId, toolsUsed, activityDays, now } = input;
+  const perfectLessonsByPathId: Record<string, number> = {};
+  // Os dias em que concluiu aulas também contam, mesmo os de antes de os dias
+  // serem guardados.
+  const days = [...activityDays];
+  let correctAnswers = 0;
+  let perfectLessons = 0;
+
+  for (const { courseId, modules } of coursePaths) {
+    const saved = progressByPathId[courseId]?.modules ?? {};
+    let perfectInPath = 0;
+    for (const moduleItem of modules) {
+      const moduleProgress = saved[moduleItem.id];
+      if (moduleProgress === undefined) continue;
+      const questionIds = moduleItem.lessons.flatMap((lesson) => lesson.questions.map((question) => question.id));
+      correctAnswers += questionIds.filter((id) => moduleProgress.questionsCorrect[id] === true).length;
+      if (isPerfectLesson(questionIds, moduleProgress)) perfectInPath += 1;
+      const completedDay = moduleProgress.completedAt ? toDay(new Date(moduleProgress.completedAt)) : null;
+      if (completedDay !== null) days.push(completedDay);
+    }
+    perfectLessonsByPathId[courseId] = perfectInPath;
+    perfectLessons += perfectInPath;
+  }
+
+  return {
+    profile,
+    progress,
+    toolsUsedCount: tools.filter((tool) => toolsUsed.includes(tool.id)).length,
+    correctAnswers,
+    perfectLessons,
+    perfectLessonsByPathId,
+    streak: computeStreak(days, toDay(now) ?? ""),
+  };
+}
+
+/** Contagem atual de uma medalha, sem passar da meta. */
+export function getAchievementCount(definition: AchievementDefinition, ctx: AchievementContext): number {
+  return Math.min(definition.count(ctx), definition.target);
+}
 
 /**
  * Avalia todas as medalhas sobre o contexto real e devolve os ids
@@ -26,7 +88,26 @@ export function evaluateAchievements(
   ctx: AchievementContext,
   definitions: AchievementDefinition[] = achievementDefinitions,
 ): string[] {
-  return definitions.filter((definition) => definition.isUnlocked(ctx)).map((definition) => definition.id);
+  return definitions
+    .filter((definition) => definition.retired !== true)
+    .filter((definition) => definition.count(ctx) >= definition.target && definition.alsoRequires?.(ctx) !== false)
+    .map((definition) => definition.id);
+}
+
+/**
+ * Medalhas a mostrar a quem escolheu um percurso: as gerais, as do seu
+ * percurso e as que já ganhou noutros. Sem percurso escolhido, todas.
+ */
+export function getVisibleAchievements(
+  definitions: AchievementDefinition[],
+  unlockedIds: Set<string>,
+  pathId: string | null,
+): AchievementDefinition[] {
+  return definitions.filter((definition) => {
+    if (unlockedIds.has(definition.id)) return true;
+    if (definition.retired === true) return false;
+    return definition.category !== "path" || pathId === null || definition.pathId === pathId;
+  });
 }
 
 /**

@@ -160,7 +160,7 @@ export function DataManagement({
       {pendingImport !== null && (
         <ConfirmDialog
           title="Substituir dados existentes?"
-          description={`Já tens dados guardados. Importar "${pendingImport.fileName}" vai substituir o perfil e o progresso atuais. Esta ação não pode ser desfeita.`}
+          description={`Já tens dados guardados${hasAccount ? " na conta" : " neste navegador"}. Importar "${pendingImport.fileName}" vai substituir o perfil e o progresso atuais. As medalhas que já tens ficam. Esta ação não pode ser desfeita.`}
           confirmLabel="Importar e substituir"
           onConfirm={pendingImport.apply}
           onCancel={() => setPendingImport(null)}
@@ -172,7 +172,7 @@ export function DataManagement({
           title={hasAccount ? "Eliminar a conta e todos os dados?" : "Eliminar todos os dados?"}
           description={
             hasAccount
-              ? "A tua conta vai ser apagada do servidor. O teu perfil, as tuas medalhas e o progresso de todos os percursos vão ser apagados deste navegador. Esta ação não pode ser desfeita."
+              ? "A tua conta vai ser apagada, com todas as aulas e medalhas, no servidor e neste navegador. Esta ação não pode ser desfeita."
               : "O teu perfil, as tuas medalhas e o progresso de todos os percursos vão ser apagados deste navegador. Esta ação não pode ser desfeita."
           }
           confirmLabel="Eliminar tudo"

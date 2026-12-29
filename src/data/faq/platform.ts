@@ -33,7 +33,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["comecar", "primeiros", "passos", "percurso", "plataforma"],
     answer:
-      "Vai a Percursos, escolhe o teu ano ou o percurso Adultos e abre a primeira aula. O progresso fica guardado no teu navegador, sem precisares de conta.",
+      "Vai a Percursos, escolhe o teu ano ou o percurso Adultos e abre a primeira aula. Não precisas de criar conta: sem ela, o progresso fica guardado no teu navegador.",
     link: { label: "Escolher um percurso", to: "/percursos" },
     relatedIds: ["platform-03", "platform-08"],
     popular: true,
@@ -162,7 +162,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["progresso", "guardado", "modulo", "completo", "navegador"],
     answer:
-      "As aulas, as atividades e os simuladores que já usaste ficam guardados no teu navegador. Podes vê-los em Conta e em O meu progresso. Se limpares os dados do navegador, perdes o progresso.",
+      "Sem conta, fica guardado só no teu navegador: se limpares os dados do navegador, perdes o progresso. Com conta, as aulas, as medalhas e os simuladores ficam lá, e continuas onde ficaste em qualquer computador.",
     link: { label: "Ver a minha conta", to: "/conta" },
     relatedIds: ["platform-13", "platform-16"],
   },
@@ -178,7 +178,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["conquistas", "medalhas", "desbloquear", "marcos", "objetivos"],
     answer:
-      "São medalhas que marcam o que já fizeste, como concluir a primeira aula, acabar um percurso ou experimentar todos os simuladores. Não há pontos nem classificações.",
+      "São medalhas que marcam o que já fizeste, como concluir a primeira aula, estudar 5 dias seguidos ou acabar um percurso. Há fáceis, médias e difíceis. Não há pontos nem classificações.",
     link: { label: "Ver conquistas", to: "/conquistas" },
     relatedIds: ["platform-12", "platform-13"],
     popular: true,
@@ -192,10 +192,13 @@ export const platformFaq: FaqEntry[] = [
       "o que fazer para ter conquistas",
       "medalhas como ganhar",
       "quantas medalhas existem",
+      "como funcionam os dias seguidos",
+      "medalhas do meu ano",
+      "o que e acertar a primeira",
     ],
     keywords: ["ganhar", "medalhas", "desbloquear", "completar", "condicoes"],
     answer:
-      "Cada medalha tem a sua condição: concluir 5 aulas, concluir 15, acabar um percurso, usar todos os simuladores. Na página Conquistas vês o que falta para cada uma.",
+      "Cada percurso tem 6 medalhas, da primeira aula ao percurso completo. As outras são para todos: aulas feitas, respostas certas, dias seguidos e simuladores. Na página Conquistas vês o que falta para cada uma.",
     link: { label: "Ver conquistas", to: "/conquistas" },
     relatedIds: ["platform-11", "platform-06"],
   },
@@ -243,7 +246,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["exportar", "descarregar", "dados", "copia", "ficheiro"],
     answer:
-      "Sim. Na página Conta podes exportar um ficheiro com o teu perfil, o teu progresso e as tuas conquistas. Se mudares de aparelho, importa esse ficheiro lá. Os dados que lá estiverem são substituídos, depois de confirmares.",
+      "Sim. Na página Conta podes exportar um ficheiro com o teu perfil, o teu progresso e as tuas conquistas. Se mudares de aparelho e não tiveres conta, importa esse ficheiro lá. Os dados que lá estiverem são substituídos, depois de confirmares.",
     link: { label: "Gerir os meus dados", to: "/conta" },
     relatedIds: ["platform-16", "platform-10"],
   },
@@ -290,7 +293,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["conta", "login", "registo", "palavra", "passe"],
     answer:
-      "Não, o site funciona todo sem conta. Se criares uma, o teu nome e o teu percurso aparecem em qualquer computador onde entres. As aulas e as medalhas ficam no teu navegador.",
+      "Não, o site funciona todo sem conta. Se criares uma, as tuas aulas e medalhas aparecem em qualquer computador onde entres, e o que já fizeste neste navegador passa para lá.",
     link: { label: "Ver a minha conta", to: "/conta" },
     relatedIds: ["platform-21", "security-11"],
     popular: true,
@@ -355,7 +358,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["esqueci", "palavra", "passe", "recuperar", "password"],
     answer:
-      "Não dá para a recuperar, porque não pedimos email. Tens de criar uma conta nova, com outro nome de utilizador. Por isso, guarda bem a palavra-passe.",
+      "Não dá para a recuperar, porque não pedimos email. Tens de criar uma conta nova, com outro nome de utilizador, e o progresso da antiga não passa para lá. Por isso, guarda bem a palavra-passe.",
     link: { label: "Criar conta", to: "/criar-conta" },
     relatedIds: ["platform-21", "security-11"],
   },

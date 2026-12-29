@@ -673,6 +673,11 @@ export type ModuleProgress = {
   activitiesCompleted: Record<string, boolean>;
   /** Id da pergunta -> respondida corretamente ou não. */
   questionsCorrect: Record<string, boolean>;
+  /**
+   * Id da pergunta -> vezes que errou. Sem entrada = não se sabe (respostas
+   * dadas antes de isto ser guardado). "Certa à primeira" é certa com 0 erros.
+   */
+  questionErrors?: Record<string, number>;
   completed: boolean;
   completedAt: string | null;
 };

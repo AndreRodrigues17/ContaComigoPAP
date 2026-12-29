@@ -4,11 +4,12 @@ import type { RowDataPacket } from "mysql2/promise";
 import { baseDeDados } from "./baseDeDados.ts";
 import { contas } from "./contas.ts";
 import { ErroPedido } from "./erros.ts";
+import { progresso } from "./progresso.ts";
 
 export const app = express();
 
 app.disable("x-powered-by");
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 
 // As respostas têm dados pessoais: o navegador não as guarda.
 app.use((_pedido, resposta, seguinte) => {
@@ -31,6 +32,7 @@ app.get("/api/estado", async (_pedido, resposta) => {
 });
 
 app.use("/api", contas);
+app.use("/api", progresso);
 
 app.use((_pedido: Request, resposta: Response) => {
   resposta.status(404).json({ erro: "Este endereço não existe." });

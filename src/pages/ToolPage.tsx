@@ -6,6 +6,7 @@ import { NotFound } from "./NotFound";
 import { tools } from "../data/tools";
 import { getToolComponent } from "../data/toolRegistry";
 import { recordToolUse } from "../utils/toolsUsed";
+import { recordActivityToday } from "../utils/activityDays";
 import "../styles/Estilo-paginas/ToolPage.css";
 
 /**
@@ -23,10 +24,11 @@ export function ToolPage() {
   const ToolComponent = useMemo(() => (toolId === undefined ? undefined : getToolComponent(toolId)), [toolId]);
 
   // Registo discreto da utilização do simulador (Fase 9, medalhas): não
-  // altera nenhum comportamento — só anota o id em `contacomigo:tools-used`.
+  // altera nenhum comportamento — só anota o id em `contacomigo:tools-used` e o dia.
   useEffect(() => {
     if (tool !== undefined && tool.status === "available") {
       recordToolUse(tool.id);
+      recordActivityToday();
     }
   }, [tool]);
 

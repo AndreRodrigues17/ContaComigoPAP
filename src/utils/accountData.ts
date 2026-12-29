@@ -22,6 +22,13 @@ import {
   readUnlockedAchievements,
 } from "./achievementsStorage";
 import { TOOLS_USED_CHANGED_EVENT, isValidToolsUsedList, mergeToolsUsed, readToolsUsed } from "./toolsUsed";
+import {
+  ACTIVITY_DAYS_CHANGED_EVENT,
+  isValidActivityDayList,
+  mergeActivityDays,
+  readActivityDays,
+} from "./activityDays";
+import { markPathReset } from "./syncState";
 
 /**
  * Versão 2 (Fase 9): juntou `achievements` e `toolsUsed` ao ficheiro. Os
@@ -68,7 +75,15 @@ export function buildExportData(profile: UserProfile | null): ExportedData {
     progress,
     achievements: readUnlockedAchievements(),
     toolsUsed: readToolsUsed(),
+    activityDays: readActivityDays(),
   };
+}
+
+/** Os erros por pergunta são opcionais: os ficheiros mais antigos não os têm. */
+function isValidQuestionErrors(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (typeof value !== "object" || value === null) return false;
+  return Object.values(value).every((count) => Number.isInteger(count) && count >= 0);
 }
 
 function isValidModuleProgress(value: unknown): value is ModuleProgress {
@@ -80,6 +95,7 @@ function isValidModuleProgress(value: unknown): value is ModuleProgress {
     candidate.activitiesCompleted !== null &&
     typeof candidate.questionsCorrect === "object" &&
     candidate.questionsCorrect !== null &&
+    isValidQuestionErrors(candidate.questionErrors) &&
     typeof candidate.completed === "boolean" &&
     (candidate.completedAt === null || typeof candidate.completedAt === "string")
   );
@@ -126,12 +142,19 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
   // Campos da versão 2: obrigatórios e validados; na versão 1 ficam vazios.
   let achievements: UnlockedAchievement[] = [];
   let toolsUsed: string[] = [];
+  let activityDays: string[] = [];
   if (fileVersion === EXPORT_VERSION) {
     if (!isValidUnlockedAchievementList(candidate.achievements)) {
       return { ok: false, error: "As medalhas que estão no ficheiro estão danificadas. Escolhe outra cópia." };
     }
     if (!isValidToolsUsedList(candidate.toolsUsed)) {
       return { ok: false, error: "Os simuladores que estão no ficheiro estão danificados. Escolhe outra cópia." };
+    }
+    if (candidate.activityDays !== undefined) {
+      if (!isValidActivityDayList(candidate.activityDays)) {
+        return { ok: false, error: "Os dias que estão no ficheiro estão danificados. Escolhe outra cópia." };
+      }
+      activityDays = candidate.activityDays;
     }
     achievements = candidate.achievements;
     toolsUsed = candidate.toolsUsed;
@@ -153,6 +176,7 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
       progress: candidate.progress as Record<string, CourseProgress>,
       achievements,
       toolsUsed,
+      activityDays,
     },
   };
 }
@@ -167,6 +191,8 @@ export function validateImportedData(raw: unknown): ImportValidationResult {
  * para não duplicar a lógica de leitura/escrita do perfil aqui.
  */
 export function applyImportedProgress(data: ExportedData): void {
+  // Com conta, o progresso que lá está também é substituído.
+  for (const coursePath of coursePaths) markPathReset(coursePath.courseId);
   for (const [courseId, courseProgress] of Object.entries(data.progress)) {
     writeCourseProgress(courseId, courseProgress);
   }
@@ -180,6 +206,7 @@ export function applyImportedProgress(data: ExportedData): void {
   // vinham no ficheiro (e não estavam aqui) são restauradas.
   mergeUnlockedAchievements(data.achievements);
   mergeToolsUsed(data.toolsUsed);
+  mergeActivityDays(data.activityDays ?? []);
 }
 
 /**
@@ -210,6 +237,7 @@ export function clearAllAppData(): void {
     ACHIEVEMENTS_CHANGED_EVENT,
     PATH_COMPLETIONS_CHANGED_EVENT,
     TOOLS_USED_CHANGED_EVENT,
+    ACTIVITY_DAYS_CHANGED_EVENT,
   ]) {
     try {
       window.dispatchEvent(new CustomEvent(eventName));

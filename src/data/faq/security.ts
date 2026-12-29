@@ -178,7 +178,7 @@ export const securityFaq: FaqEntry[] = [
     ],
     keywords: ["dados", "contacomigo", "privacidade", "local", "guardados"],
     answer:
-      "As aulas, as medalhas e os simuladores ficam só no teu navegador. Se criares conta, o servidor guarda o teu nome, o nome de utilizador, o percurso e a palavra-passe, de forma que ninguém a consegue ler. Não pedimos email.",
+      "Sem conta, tudo fica só no teu navegador. Com conta, o servidor guarda o teu nome, o nome de utilizador, o percurso, as aulas, as respostas, as medalhas, os simuladores que abriste e os dias em que usaste o site. A palavra-passe é guardada de forma que ninguém a consegue ler. Não pedimos email.",
     link: { label: "Página da Conta", to: "/conta" },
     relatedIds: ["platform-13", "platform-15"],
   },

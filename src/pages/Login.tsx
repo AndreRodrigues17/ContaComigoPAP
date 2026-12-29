@@ -42,7 +42,7 @@ export function Login() {
           align="left"
           eyebrow="Conta"
           title="Entrar na tua conta"
-          description="Usa o nome de utilizador e a palavra-passe que escolheste."
+          description="O que foi feito neste navegador sem conta junta-se à tua."
         />
         <form className="profile-form" ref={formRef} onSubmit={handleSubmit} noValidate>
           <AuthField

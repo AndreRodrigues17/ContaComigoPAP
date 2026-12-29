@@ -99,6 +99,7 @@ export type {
   AchievementCategory,
   AchievementContext,
   AchievementDefinition,
+  AchievementDifficulty,
   CertificateInfo,
   UnlockedAchievement,
 } from "./achievements";

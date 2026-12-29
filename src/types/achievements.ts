@@ -4,36 +4,53 @@
  * Tal como os restantes tipos do projeto, vivem separados dos componentes
  * (JSX = estrutura, TS = tipos/lógica/estado, CSS = design).
  */
-import type { CourseProgress, GlobalProgressSummary, UserProfile } from ".";
+import type { GlobalProgressSummary, UserProfile } from ".";
+import type { ActivityStreak } from "../utils/activityDays";
 
-/** Categoria de medalhas, usada para agrupar a grelha na página Conquistas. */
-export type AchievementCategory = "first-steps" | "paths" | "learning" | "tools";
+/** "path": medalhas de um percurso. As outras são gerais, iguais para todos. */
+export type AchievementCategory = "path" | "first-steps" | "days" | "lessons" | "answers" | "tools";
+
+export type AchievementDifficulty = "easy" | "medium" | "hard";
 
 /**
- * Dados reais (já lidos e validados) sobre os quais cada medalha é
- * avaliada. As regras de desbloqueio são funções puras sobre este contexto
- * — nunca consultam localStorage nem variáveis globais.
+ * Dados reais (já lidos e validados) sobre os quais cada medalha é avaliada,
+ * montados por `buildAchievementContext`. As regras são funções puras sobre
+ * este contexto: nunca consultam localStorage nem variáveis globais.
  */
 export type AchievementContext = {
   profile: UserProfile | null;
   progress: GlobalProgressSummary;
-  /** Progresso bruto por percurso (para condições sobre perguntas/atividades). */
-  progressByPathId: Record<string, CourseProgress>;
-  /** Ids dos simuladores já utilizados (chave `contacomigo:tools-used`). */
-  toolsUsed: string[];
+  toolsUsedCount: number;
+  /** Perguntas certas, em todos os percursos. */
+  correctAnswers: number;
+  /** Aulas concluídas sem errar nenhuma pergunta. */
+  perfectLessons: number;
+  perfectLessonsByPathId: Record<string, number>;
+  streak: ActivityStreak;
 };
 
-/** Definição de uma medalha: texto + ícone + condição de desbloqueio pura. */
+/** Definição de uma medalha: ganha-se quando `count` chega a `target`. */
 export type AchievementDefinition = {
   id: string;
   title: string;
+  /** Mostrada depois de ganha. */
   description: string;
-  /** Condição de desbloqueio em texto (mostrada nas medalhas bloqueadas). */
+  /** O que é preciso fazer (mostrada enquanto está bloqueada). */
   condition: string;
   category: AchievementCategory;
+  /** Só nas medalhas de percurso. */
+  pathId?: string;
+  difficulty: AchievementDifficulty;
   /** Identificador do ícone SVG (ver `AchievementIcon`). */
   icon: string;
-  isUnlocked: (ctx: AchievementContext) => boolean;
+  /** O que se conta, no singular e no plural. Sem isto, não se mostra o que falta. */
+  unit?: [singular: string, plural: string];
+  count: (ctx: AchievementContext) => number;
+  target: number;
+  /** Segunda condição, além da contagem. */
+  alsoRequires?: (ctx: AchievementContext) => boolean;
+  /** Já não se pode ganhar; só aparece a quem a tem. */
+  retired?: boolean;
 };
 
 /** Uma medalha desbloqueada, guardada em `contacomigo:achievements`. */

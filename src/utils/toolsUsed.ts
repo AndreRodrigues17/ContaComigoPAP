@@ -7,7 +7,7 @@
  * medalhas da página Conquistas). Segue o mesmo padrão defensivo de
  * `progressStorage.ts`.
  */
-const TOOLS_USED_STORAGE_KEY = "contacomigo:tools-used";
+export const TOOLS_USED_STORAGE_KEY = "contacomigo:tools-used";
 
 /** Evento disparado sempre que o registo de simuladores utilizados muda. */
 export const TOOLS_USED_CHANGED_EVENT = "contacomigo:tools-used-changed";
