@@ -75,11 +75,9 @@ export type {
 // Tipos do Assistente/FAQ (Fase 11) vivem em `./faq` e são reexportados
 // aqui.
 export type {
-  AssistantReply,
   ChatMessage,
   FaqCategory,
   FaqEntry,
-  MatchResult,
 } from "./faq";
 
 // Tipos do Dashboard (Fase 10) vivem em `./dashboard` e são reexportados

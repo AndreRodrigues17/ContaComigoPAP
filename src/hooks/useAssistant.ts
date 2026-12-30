@@ -6,11 +6,10 @@
  * 30 mensagens). Se o storage estiver indisponível ou os dados guardados
  * estiverem corrompidos, a conversa funciona só em memória, sem erros.
  *
- * As respostas vêm sempre da base escrita (`src/data/faq/`) através das
- * funções puras de `src/utils/faq/matching.ts` — nunca são inventadas
- * nem geradas. Pedidos de aconselhamento recebem uma mensagem fixa
- * educativa. O texto do utilizador é tratado como texto simples (o
- * React escapa-o); aqui não há HTML em lado nenhum.
+ * As respostas vêm de `src/utils/assistant/answer.ts`, que procura no que
+ * está escrito no site: não há modelo de IA nem pedidos ao servidor. O texto
+ * do utilizador é tratado como texto simples (o React escapa-o); aqui não há
+ * HTML em lado nenhum.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FAQ_ENTRIES } from "../data/faq";
@@ -18,11 +17,8 @@ import type { ChatMessage } from "../types";
 import { PROGRESS_CHANGED_EVENT } from "../utils/progressStorage";
 import { ACHIEVEMENTS_CHANGED_EVENT } from "../utils/achievementsStorage";
 import { TOOLS_USED_CHANGED_EVENT } from "../utils/toolsUsed";
-import {
-  buildAssistantReply,
-  findBestMatches,
-  isAdviceRequest,
-} from "../utils/faq/matching";
+import { answerMessage } from "../utils/assistant/answer";
+import { prepareSearch } from "../utils/assistant/search";
 import { useProfile } from "./useProfile";
 
 /** Chave de persistência da conversa (prefixo `contacomigo:` — apagada pelo "Eliminar todos os dados"). */
@@ -36,14 +32,6 @@ export const ASSISTANT_MAX_INPUT_LENGTH = 200;
 /** Pequena pausa antes da resposta, para dar ritmo à conversa (desativada com prefers-reduced-motion). */
 const TYPING_DELAY_MS = 500;
 
-/** Mensagem fixa para pedidos de aconselhamento — nunca recomendações. */
-const ADVICE_ANSWER =
-  "Não dou conselhos sobre o que fazer com o teu dinheiro. Essa decisão é tua e depende da tua situação. Posso explicar-te o que são o risco, os juros, o orçamento ou a diversificação, para decidires com mais informação.";
-
-/** Mensagem honesta quando nenhuma entrada da base corresponde à pergunta. */
-const NO_ANSWER_ANSWER =
-  "Não tenho resposta para isso. Tenta perguntar de outra maneira ou escolhe uma das sugestões.";
-
 /** Confirma, de forma defensiva, que os dados lidos são uma conversa válida. */
 function isValidChatMessages(value: unknown): value is ChatMessage[] {
   if (!Array.isArray(value) || value.length > ASSISTANT_MAX_MESSAGES) return false;
@@ -53,6 +41,7 @@ function isValidChatMessages(value: unknown): value is ChatMessage[] {
     if (typeof c.id !== "string") return false;
     if (c.role !== "user" && c.role !== "assistant") return false;
     if (typeof c.text !== "string" || typeof c.createdAt !== "string") return false;
+    if (c.topic !== undefined && typeof c.topic !== "string") return false;
     if (c.link !== undefined) {
       if (typeof c.link !== "object" || c.link === null) return false;
       const link = c.link as Record<string, unknown>;
@@ -147,6 +136,7 @@ function buildInitialSuggestions(preferredPathId: string | null): { id: string; 
  */
 export function useAssistant(): UseAssistantResult {
   const { profile } = useProfile();
+  const preferredPathId = profile?.preferredPathId ?? null;
   // Lê o storage uma única vez, na inicialização preguiçosa do estado.
   const [initialLoad] = useState(readStoredMessages);
   const [messages, setMessages] = useState<ChatMessage[]>(initialLoad.messages);
@@ -155,31 +145,42 @@ export function useAssistant(): UseAssistantResult {
   // Espelho em ref: permite calcular o estado seguinte sem efeitos
   // secundários dentro do updater (que o StrictMode pode invocar 2×).
   const messagesRef = useRef<ChatMessage[]>(initialLoad.messages);
-  // Pausas pendentes: todas canceláveis ao limpar a conversa ou desmontar.
-  const timersRef = useRef<number[]>([]);
+  // Pausa antes da resposta, cancelada ao limpar a conversa ou sair da página.
+  const timerRef = useRef<number | undefined>(undefined);
   const counterRef = useRef(0);
 
-  const clearPendingTimers = useCallback((): void => {
-    for (const id of timersRef.current) window.clearTimeout(id);
-    timersRef.current = [];
-    setIsTyping(false);
+  const cancelPending = useCallback((): void => {
+    window.clearTimeout(timerRef.current);
+    timerRef.current = undefined;
   }, []);
 
-  // Limpa pausas pendentes se o componente for desmontado a meio.
+  const stopAnswering = useCallback((): void => {
+    cancelPending();
+    setIsTyping(false);
+  }, [cancelPending]);
+
+  useEffect(() => cancelPending, [cancelPending]);
+
+  // Depois de a página aparecer, e não durante.
   useEffect(() => {
-    return () => {
-      for (const id of timersRef.current) window.clearTimeout(id);
-      timersRef.current = [];
-    };
+    const timer = window.setTimeout(prepareSearch, 200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const refreshFromStorage = useCallback(() => {
     const stored = readStoredMessages();
+    if (stored.storageIssue) {
+      // Não dá para ler o storage: a conversa continua só em memória.
+      setStorageUnavailable(true);
+      return;
+    }
+    // A conversa é a mesma (mudaram outros dados): a resposta em curso continua.
+    if (stored.messages.at(-1)?.id === messagesRef.current.at(-1)?.id) return;
     messagesRef.current = stored.messages;
     setMessages(stored.messages);
     setStorageUnavailable(stored.storageIssue);
-    clearPendingTimers();
-  }, [clearPendingTimers]);
+    stopAnswering();
+  }, [stopAnswering]);
 
   // Sincroniza: limpeza de dados ("Eliminar todos os dados" e importação)
   // e separadores diferentes do mesmo navegador.
@@ -216,7 +217,9 @@ export function useAssistant(): UseAssistantResult {
   const sendQuestion = useCallback(
     (text: string) => {
       const trimmed = text.trim().slice(0, ASSISTANT_MAX_INPUT_LENGTH);
-      if (!trimmed) return;
+      // Uma pergunta de cada vez.
+      if (!trimmed || timerRef.current !== undefined) return;
+      const previous = messagesRef.current;
 
       counterRef.current += 1;
       const userMessage: ChatMessage = {
@@ -227,72 +230,32 @@ export function useAssistant(): UseAssistantResult {
       };
       appendMessages([userMessage]);
 
-      // Resposta construída a partir da base escrita — nunca inventada.
-      const reply = buildAssistantReply(trimmed, FAQ_ENTRIES);
-      const advice = isAdviceRequest(trimmed);
-      let answerText: string;
-      let answerLink: ChatMessage["link"];
-      let suggestions: { id: string; question: string }[] = [];
-
-      if (advice) {
-        answerText = ADVICE_ANSWER;
-        suggestions = findBestMatches(trimmed, FAQ_ENTRIES, 3)
-          .map((m) => ({ id: m.entry.id, question: m.entry.question }));
-      } else if (reply.kind === "answer") {
-        answerText = reply.entry.answer;
-        answerLink = reply.entry.link;
-        // Relacionadas: "talvez também te interesse" + relatedIds da entrada,
-        // até 3 no total, sem repetir a entrada respondida.
-        const ids = new Set<string>([reply.entry.id]);
-        const related: { id: string; question: string }[] = [];
-        for (const m of reply.also) {
-          if (!ids.has(m.entry.id)) {
-            ids.add(m.entry.id);
-            related.push({ id: m.entry.id, question: m.entry.question });
-          }
-        }
-        for (const rid of reply.entry.relatedIds ?? []) {
-          if (related.length >= 3) break;
-          const entry = FAQ_ENTRIES.find((e) => e.id === rid);
-          if (entry && !ids.has(entry.id)) {
-            ids.add(entry.id);
-            related.push({ id: entry.id, question: entry.question });
-          }
-        }
-        suggestions = related;
-      } else {
-        answerText = NO_ANSWER_ANSWER;
-        suggestions = reply.suggestions
-          .map((m) => ({ id: m.entry.id, question: m.entry.question }));
-      }
-
+      const answer = answerMessage(trimmed, previous, preferredPathId);
       const reducedMotion =
         typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const delay = reducedMotion ? 0 : TYPING_DELAY_MS;
-
       setIsTyping(true);
-      const timerId = window.setTimeout(() => {
-        timersRef.current = timersRef.current.filter((id) => id !== timerId);
-        if (timersRef.current.length === 0) setIsTyping(false);
-        counterRef.current += 1;
-        const assistantMessage: ChatMessage = {
-          id: `msg-${Date.now()}-${counterRef.current}-a`,
-          role: "assistant",
-          text: answerText,
-          ...(answerLink ? { link: answerLink } : {}),
-          ...(suggestions.length > 0 ? { suggestions } : {}),
-          createdAt: new Date().toISOString(),
-        };
-        appendMessages([assistantMessage]);
-      }, delay);
-      timersRef.current.push(timerId);
+      timerRef.current = window.setTimeout(
+        () => {
+          stopAnswering();
+          counterRef.current += 1;
+          appendMessages([
+            {
+              ...answer,
+              id: `msg-${Date.now()}-${counterRef.current}-a`,
+              role: "assistant",
+              createdAt: new Date().toISOString(),
+            },
+          ]);
+        },
+        reducedMotion ? 0 : TYPING_DELAY_MS,
+      );
     },
-    [appendMessages],
+    [appendMessages, preferredPathId, stopAnswering],
   );
 
   const clearConversation = useCallback(() => {
-    clearPendingTimers();
+    stopAnswering();
     setMessages([]);
     messagesRef.current = [];
     try {
@@ -305,11 +268,11 @@ export function useAssistant(): UseAssistantResult {
     } catch {
       // Sem sincronização ao vivo, sem quebrar nada.
     }
-  }, [clearPendingTimers]);
+  }, [stopAnswering]);
 
   const initialSuggestions = useMemo(
-    () => buildInitialSuggestions(profile?.preferredPathId ?? null),
-    [profile?.preferredPathId],
+    () => buildInitialSuggestions(preferredPathId),
+    [preferredPathId],
   );
 
   return {

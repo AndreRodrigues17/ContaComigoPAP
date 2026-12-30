@@ -99,7 +99,7 @@ export const aboutFaq: FaqEntry[] = [
     ],
     keywords: ["ia", "inteligencia", "artificial", "respostas", "escritas"],
     answer:
-      "Não é IA generativa. As respostas foram escritas para o projeto, e o assistente procura a que mais se aproxima da tua pergunta. Se não encontrar nenhuma, diz-te.",
+      "Não é como o ChatGPT. Um programa analisa as palavras da tua pergunta e procura, nas aulas e nas perguntas frequentes, o texto que melhor responde. Não inventa frases: tudo o que diz foi escrito para o projeto.",
     link: { label: "Sobre o projeto", to: "/sobre" },
     relatedIds: ["about-05", "platform-20"],
   },

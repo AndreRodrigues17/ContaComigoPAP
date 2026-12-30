@@ -1,7 +1,7 @@
 /**
  * Aviso fixo do Assistente (Fase 11): âmbito e limites, sempre visível
- * no topo da página — o assistente não é aconselhamento financeiro nem
- * IA generativa.
+ * no topo da página — o assistente só usa textos do site, pode
+ * perceber mal a pergunta e não dá aconselhamento financeiro.
  */
 import "../../styles/Estilo-assistente/Aviso.css";
 
@@ -25,8 +25,8 @@ export function AssistantNotice() {
         <line x1="12" y1="16" x2="12.01" y2="16" />
       </svg>
       <p className="aviso__texto">
-        Este assistente responde apenas a perguntas frequentes sobre o conteúdo do ContaComigo. Não é
-        aconselhamento financeiro e não usa IA generativa — todas as respostas foram escritas para o projeto.
+        As respostas são textos escritos para o ContaComigo. O assistente pode perceber mal a pergunta: se isso
+        acontecer, pergunta de outra maneira. Explica, mas não dá conselhos financeiros.
       </p>
     </aside>
   );

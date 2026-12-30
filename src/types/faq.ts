@@ -16,6 +16,7 @@ export type FaqCategory =
   | "housing-retirement"
   | "investing"
   | "security"
+  | "lessons"
   | "platform"
   | "about";
 
@@ -42,12 +43,6 @@ export type FaqEntry = {
   popular?: boolean;
 };
 
-/** Resultado da avaliação de uma entrada contra uma pergunta (0 a 1). */
-export type MatchResult = {
-  entry: FaqEntry;
-  score: number;
-};
-
 /** Uma mensagem da conversa do assistente. */
 export type ChatMessage = {
   id: string;
@@ -56,11 +51,7 @@ export type ChatMessage = {
   link?: { label: string; to: string };
   /** Sugestões clicáveis mostradas com a mensagem (perguntas relacionadas). */
   suggestions?: { id: string; question: string }[];
+  /** Endereço da aula de que se está a falar, para "explica melhor" e "dá-me um exemplo". */
+  topic?: string;
   createdAt: string;
 };
-
-/** Tipo de resposta do assistente para uma pergunta recebida. */
-export type AssistantReply =
-  | { kind: "answer"; entry: FaqEntry; also: MatchResult[] }
-  | { kind: "no-answer"; suggestions: MatchResult[] }
-  | { kind: "advice"; suggestions: MatchResult[] };

@@ -326,7 +326,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["assistente", "faq", "perguntas", "serve", "chat"],
     answer:
-      "Responde a perguntas frequentes sobre dinheiro e sobre o ContaComigo, com respostas escritas para o projeto. Não é IA generativa nem dá conselhos financeiros. Experimenta perguntar sobre juros ou orçamento.",
+      "Responde a perguntas sobre dinheiro e sobre o ContaComigo, com textos das aulas e das perguntas frequentes. Podes pedir-lhe um exemplo ou que explique melhor. Não dá conselhos financeiros. Experimenta perguntar sobre juros ou orçamento.",
     link: { label: "Ver perguntas sugeridas", to: "/assistente" },
     relatedIds: ["about-05", "platform-02"],
   },

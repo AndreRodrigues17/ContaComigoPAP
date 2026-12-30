@@ -1,10 +1,10 @@
 /**
- * Página do Assistente ContaComigo (Fase 11): FAQ interativo.
+ * Página do Assistente ContaComigo (Fase 11).
  *
  * Junta o aviso de âmbito, a conversa (scroll interno) e o campo de
  * escrita, com "Limpar conversa" protegido pelo ConfirmDialog comum
- * (só aparece quando há mensagens para apagar). As respostas vêm
- * exclusivamente da base escrita em `src/data/faq/`.
+ * (só aparece quando há mensagens para apagar). As respostas são
+ * textos das aulas e das perguntas frequentes (`src/data/faq/`).
  */
 import { useState } from "react";
 import { Button } from "../components/Button";
@@ -38,7 +38,7 @@ export function Assistant() {
           headingLevel="h1"
           eyebrow="Ajuda"
           title="Assistente ContaComigo"
-          description="Faz uma pergunta sobre dinheiro ou sobre o site. As respostas foram escritas para o projeto."
+          description="Faz uma pergunta sobre dinheiro ou sobre o site. O assistente procura a resposta nas aulas e nas perguntas frequentes."
         />
 
         <AssistantNotice />
@@ -71,7 +71,7 @@ export function Assistant() {
             onPickSuggestion={sendQuestion}
             initialSuggestions={initialSuggestions}
           />
-          <ChatInput onSend={sendQuestion} />
+          <ChatInput onSend={sendQuestion} disabled={isTyping} />
         </div>
       </div>
 

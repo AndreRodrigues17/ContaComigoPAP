@@ -83,6 +83,7 @@
   font-size: var(--text-md);
   line-height: 1.55;
   overflow-wrap: anywhere;
+  white-space: pre-line; /* mantém as linhas das listas */
 }
 
 .conversa__ligacao {

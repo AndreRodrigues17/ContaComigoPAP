@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ScrollToTop } from "./components/ScrollToTop";
@@ -9,7 +10,6 @@ import { About } from "./pages/About";
 import { Account } from "./pages/Account";
 import { Conquistas } from "./pages/Conquistas";
 import { Dashboard } from "./pages/Dashboard";
-import { Assistant } from "./pages/Assistant";
 import { CertificatePage } from "./pages/CertificatePage";
 import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
@@ -19,6 +19,9 @@ import { NotFound } from "./pages/NotFound";
 import { useTheme } from "./hooks/useTheme";
 import { AchievementsProvider } from "./hooks/useAchievements";
 import { SessionProvider } from "./hooks/useSession";
+
+// Traz milhares de perguntas: só é descarregada quando se abre o assistente.
+const Assistant = lazy(() => import("./pages/Assistant").then((page) => ({ default: page.Assistant })));
 
 /**
  * Componente raiz do ContaComigo (Fase 1).
@@ -47,7 +50,14 @@ export function App() {
               <Route path="/ferramentas/:toolId" element={<ToolPage />} />
               <Route path="/conquistas" element={<Conquistas />} />
               <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/assistente" element={<Assistant />} />
+              <Route
+                path="/assistente"
+                element={
+                  <Suspense fallback={<p className="section" role="status">A abrir o assistente…</p>}>
+                    <Assistant />
+                  </Suspense>
+                }
+              />
               <Route path="/certificado/:pathId" element={<CertificatePage />} />
               <Route path="/sobre" element={<About />} />
               <Route path="/conta" element={<Account />} />

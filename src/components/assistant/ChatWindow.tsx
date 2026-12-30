@@ -23,7 +23,7 @@ type ChatWindowProps = {
 const WELCOME: ChatMessage = {
   id: "assistente-boas-vindas",
   role: "assistant",
-  text: "Olá! Sou o assistente do ContaComigo. Pergunta-me sobre poupança, orçamento, juros, crédito ou sobre como usar o site.",
+  text: "Olá! Sou o assistente do ContaComigo. Conheço as aulas, os simuladores e as páginas do site. Pergunta-me o que quiseres sobre dinheiro ou sobre como usar o site.",
   createdAt: "",
 };
 
@@ -64,7 +64,7 @@ export function ChatWindow({ messages, isTyping, onPickSuggestion, initialSugges
                 <SuggestionChips
                   suggestions={message.suggestions}
                   onPick={onPickSuggestion}
-                  label="Talvez também te interesse"
+                  label="Podes perguntar também"
                 />
               )}
           </Fragment>

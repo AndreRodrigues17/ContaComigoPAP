@@ -3,7 +3,7 @@
  *
  * Cada categoria vive no seu ficheiro; este agregador junta tudo numa
  * única lista (a ordem entre categorias é só para leitura humana — o
- * matching é indiferente à ordem). Para acrescentar uma pergunta nova,
+ * pesquisa é indiferente à ordem). Para acrescentar uma pergunta nova,
  * basta editar o ficheiro da categoria: nada disto é gerado nem vem de
  * IA — todas as respostas são escritas à mão.
  */
@@ -16,8 +16,11 @@ import { creditFaq } from "./credit";
 import { housingRetirementFaq } from "./housing-retirement";
 import { interestInflationFaq } from "./interest-inflation";
 import { investingFaq } from "./investing";
+import { everydayFaq } from "./everyday";
+import { lessonsFaq } from "./lessons";
 import { platformFaq } from "./platform";
 import { securityFaq } from "./security";
+import { siteFaq } from "./site";
 import { taxesInsuranceFaq } from "./taxes-insurance";
 
 /** Ordem estável das categorias (para a navegação de sugestões). */
@@ -31,6 +34,7 @@ export const FAQ_CATEGORY_ORDER: FaqCategory[] = [
   "housing-retirement",
   "investing",
   "security",
+  "lessons",
   "platform",
   "about",
 ];
@@ -46,6 +50,7 @@ export const FAQ_CATEGORY_LABELS: Record<FaqCategory, string> = {
   "housing-retirement": "Habitação e reforma",
   investing: "Investimento",
   security: "Segurança",
+  lessons: "Dúvidas sobre as aulas",
   platform: "Usar a plataforma",
   about: "Sobre o projeto",
 };
@@ -61,7 +66,10 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   ...housingRetirementFaq,
   ...investingFaq,
   ...securityFaq,
+  ...lessonsFaq,
   ...platformFaq,
+  ...siteFaq,
+  ...everydayFaq,
   ...aboutFaq,
 ];
 
