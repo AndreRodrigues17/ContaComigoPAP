@@ -7,13 +7,15 @@ type ModuleNavigationProps = {
   courseTitle: string;
   /** Módulo seguinte: omitido quando este é o último módulo do percurso. */
   nextModule?: { href: string; title: string };
+  /** Título da aula seguinte do plano, quando ainda não está escrita: diz que está em breve. */
+  upcomingTitle?: string;
 };
 
 /**
  * Navegação de fim de módulo: volta ao percurso ou avança para o seguinte.
  * No último módulo, mostra a mensagem de fim de percurso em vez do "próximo".
  */
-export function ModuleNavigation({ courseHref, courseTitle, nextModule }: ModuleNavigationProps) {
+export function ModuleNavigation({ courseHref, courseTitle, nextModule, upcomingTitle }: ModuleNavigationProps) {
   if (nextModule) {
     return (
       <div className="module-navigation">
@@ -24,6 +26,21 @@ export function ModuleNavigation({ courseHref, courseTitle, nextModule }: Module
           </Link>
           <Link to={nextModule.href} className="btn btn--primary">
             Aula seguinte: {nextModule.title}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (upcomingTitle !== undefined) {
+    return (
+      <div className="module-navigation">
+        <p className="module-navigation__text">
+          A próxima aula, {upcomingTitle}, está em breve.
+        </p>
+        <div className="module-navigation__actions">
+          <Link to={courseHref} className="btn btn--primary">
+            Voltar ao percurso
           </Link>
         </div>
       </div>

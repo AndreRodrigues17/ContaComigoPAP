@@ -4,7 +4,7 @@
   grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   align-items: baseline;
   column-gap: 0.75rem;
-  padding-block: 1rem;
+  padding: 1rem var(--row-inset);
   transition: var(--transition-theme);
 }
 
@@ -28,6 +28,16 @@
   background-color: var(--tone);
   color: var(--tone-text);
   border-radius: var(--radius-sm);
+}
+
+/* Aula prevista que ainda não está escrita: sem ligação e mais discreta. */
+.module-card--planned:hover {
+  background-color: transparent;
+}
+
+.module-card--planned .module-card__order,
+.module-card--planned .module-card__title {
+  color: var(--color-text-muted);
 }
 
 .module-card__title {

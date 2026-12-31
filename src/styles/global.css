@@ -186,6 +186,17 @@ p {
    position: relative), para se poder carregar em qualquer ponto. */
 .row-link {
   font-weight: 700;
+  text-decoration-thickness: 1px;
+  transition: color var(--dur-fast) linear,
+    text-decoration-thickness var(--dur-fast) linear;
+}
+
+.tool-card:hover .row-link,
+.module-card:hover .row-link,
+.path-progress-card:hover .row-link,
+.tools-status__item:hover .row-link {
+  color: var(--color-primary-hover);
+  text-decoration-thickness: 2px;
 }
 
 .row-link::after {

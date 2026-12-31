@@ -5,8 +5,8 @@
  * reutilizadas sem qualquer dependência de React ou de localStorage — só
  * recebem os dados dos percursos (`Course`/`CoursePath`) e o progresso já
  * lido (`CourseProgress`), e devolvem os resumos tipados em
- * `types/account.ts`. Nenhum total é escrito à mão: contam-se sempre os
- * módulos reais de cada percurso.
+ * `types/account.ts`. Nenhum total é escrito à mão: contam-se sempre as
+ * aulas reais de cada percurso (ou as planeadas, nos percursos por níveis).
  */
 import type {
   CompletedModuleEntry,
@@ -16,15 +16,18 @@ import type {
   GlobalProgressSummary,
   PathProgressSummary,
 } from "../types";
+import { getPathTotal } from "../data/coursePaths";
 import { getCourseSlug } from "../data/routeSlugs";
 
 /**
  * Resume o progresso de um único percurso, a partir dos módulos reais
  * (`coursePath.modules`) e do progresso guardado (`CourseProgress`).
+ * O total é o das aulas planeadas, por isso um percurso só fica concluído
+ * quando todas estão feitas.
  */
 export function summarizePath(coursePath: CoursePath, progress: CourseProgress): PathProgressSummary {
   const orderedModules = [...coursePath.modules].sort((a, b) => a.order - b.order);
-  const totalModules = orderedModules.length;
+  const totalModules = getPathTotal(coursePath);
 
   let completedModules = 0;
   let startedModules = 0;

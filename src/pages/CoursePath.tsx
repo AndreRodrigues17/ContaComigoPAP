@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { SectionTitle } from "../components/SectionTitle";
 import { ModuleCard } from "../components/ModuleCard";
+import { PathLevels } from "../components/PathLevels";
 import { ProgressBar } from "../components/ProgressBar";
 import { Button } from "../components/Button";
 import { NotFound } from "./NotFound";
 import { courses } from "../data/courses";
-import { getCoursePath } from "../data/coursePaths";
+import { getCoursePath, getPathTotal } from "../data/coursePaths";
 import { getPathGroup } from "../data/pathGroups";
 import { getCourseIdFromSlug, getCourseSlug } from "../data/routeSlugs";
 import { useProgress } from "../hooks/useProgress";
@@ -82,9 +83,14 @@ export function CoursePath() {
     (moduleItem) => getModuleStatus(moduleItem.id) === "completed",
   ).length;
 
-  const nextModule =
-    orderedModules.find((moduleItem) => getModuleStatus(moduleItem.id) !== "completed") ??
-    orderedModules[0];
+  const totalCount = getPathTotal(coursePath);
+  const hasLevels = coursePath.levels !== undefined;
+
+  // Num percurso por níveis, só se oferece "Continuar" para uma aula por fazer:
+  // se as escritas estão todas feitas mas faltam outras, avisa-se que vêm aí.
+  const firstToDo = orderedModules.find((moduleItem) => getModuleStatus(moduleItem.id) !== "completed");
+  const nextModule = hasLevels && completedCount < totalCount ? firstToDo : (firstToDo ?? orderedModules[0]);
+  const waitingForNewLessons = hasLevels && orderedModules.length > 0 && firstToDo === undefined && completedCount < totalCount;
 
   const handleResetClick = (): void => setShowResetConfirm(true);
   const handleResetCancel = (): void => setShowResetConfirm(false);
@@ -113,9 +119,9 @@ export function CoursePath() {
           <div className="course-path__progress">
             <ProgressBar
               value={completedCount}
-              max={orderedModules.length}
+              max={totalCount}
               label="Progresso do percurso"
-              displayText={`${completedCount} de ${orderedModules.length} aulas concluídas`}
+              displayText={`${completedCount} de ${totalCount} aulas concluídas`}
             />
           </div>
 
@@ -125,6 +131,7 @@ export function CoursePath() {
                 {completedCount === 0 ? "Começar o percurso" : "Continuar o percurso"}
               </Button>
             )}
+            {waitingForNewLessons && <p className="course-path__soon-note">As próximas aulas estão em breve.</p>}
           </div>
 
           <div className="course-path__goals">
@@ -137,15 +144,27 @@ export function CoursePath() {
           </div>
         </div>
 
-        <div className="ledger course-path__modules">
-          {orderedModules.map((moduleItem) => (
-            <ModuleCard
-              key={moduleItem.id}
-              module={moduleItem}
-              status={getModuleStatus(moduleItem.id)}
-              to={`/percursos/${pathSlug}/${moduleItem.id}`}
+        <div className="course-path__modules">
+          {coursePath.levels !== undefined ? (
+            <PathLevels
+              levels={coursePath.levels}
+              modules={orderedModules}
+              getModuleStatus={getModuleStatus}
+              pathSlug={pathSlug ?? ""}
+              nextModuleId={firstToDo?.id}
             />
-          ))}
+          ) : (
+            <div className="ledger">
+              {orderedModules.map((moduleItem) => (
+                <ModuleCard
+                  key={moduleItem.id}
+                  module={moduleItem}
+                  status={getModuleStatus(moduleItem.id)}
+                  to={`/percursos/${pathSlug}/${moduleItem.id}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="course-path__reset">

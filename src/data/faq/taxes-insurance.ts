@@ -34,7 +34,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["irs", "imposto", "rendimento", "salario", "declaracao"],
     answer:
       "É o imposto sobre o que as pessoas ganham. Funciona por escalões: quem ganha mais paga uma percentagem maior.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: O que é o IRS (12.º ano)", to: "/percursos/12-ano/o-que-e-o-irs" },
     relatedIds: ["taxes-01", "taxes-04"],
   },
   {
@@ -66,7 +66,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["bruto", "liquido", "salario", "descontos", "diferenca"],
     answer:
       "O bruto é o valor antes dos descontos. O líquido é o que chega à conta, depois do IRS e da Segurança Social.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: Bruto e líquido (9.º ano)", to: "/percursos/9-ano/bruto-e-liquido" },
     relatedIds: ["taxes-05", "taxes-02"],
     popular: true,
   },
@@ -83,7 +83,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["descontos", "salario", "seguranca", "social", "irs"],
     answer:
       "Em regra, o IRS e a contribuição para a Segurança Social, que paga, por exemplo, a reforma e os subsídios de doença e de desemprego. O que sobra é o salário líquido.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: Bruto e líquido (9.º ano)", to: "/percursos/9-ano/bruto-e-liquido" },
     relatedIds: ["taxes-04", "housing-retirement-05"],
   },
   {
@@ -115,7 +115,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["seguranca", "social", "protecao", "reforma", "desconto"],
     answer:
       "A Segurança Social é um sistema de proteção a que todos contribuem enquanto trabalham e de que todos podem precisar: apoios na doença, no desemprego e na reforma. É um dos descontos do salário.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: O que a Segurança Social paga (11.º ano)", to: "/percursos/11-ano/o-que-a-seguranca-social-paga" },
     relatedIds: ["taxes-05", "housing-retirement-05"],
   },
   {
@@ -131,7 +131,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["seguro", "proteger", "risco", "premio", "imprevisto"],
     answer:
       "Um seguro é um acordo de proteção: pagas um valor regular (prémio) e, se acontecer o imprevisto coberto (um acidente, um dano), a seguradora suporta o custo grande. Serve para transformar um risco de custo enorme numa despesa pequena e previsível.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: O que é um seguro (8.º ano)", to: "/percursos/8-ano/o-que-e-um-seguro" },
     relatedIds: ["taxes-09", "taxes-10"],
     popular: true,
   },
@@ -148,7 +148,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["seguros", "tipos", "saude", "casa", "auto"],
     answer:
       "Há seguros para muitos riscos: saúde, casa, veículos, vida ou viagens. Cada um cobre um conjunto de imprevistos específicos, descrito na apólice. O importante é perceber o que está coberto e o que não está, antes de decidir.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: Seguros obrigatórios e facultativos (8.º ano)", to: "/percursos/8-ano/seguros-obrigatorios-e-facultativos" },
     relatedIds: ["taxes-08", "taxes-10"],
   },
   {
@@ -164,7 +164,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["seguro", "vale", "obrigatorio", "risco", "protecao"],
     answer:
       "O ContaComigo não te diz se deves fazer um seguro. Serve para custos que não conseguirias pagar sozinho. Alguns são obrigatórios por lei, como o do carro. Os outros dependem dos teus riscos.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: Seguros para a vida adulta (12.º ano)", to: "/percursos/12-ano/seguros-para-a-vida-adulta" },
     relatedIds: ["taxes-08", "taxes-09"],
   },
   {
@@ -181,7 +181,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["folha", "recibo", "vencimento", "salario", "descontos"],
     answer:
       "É o documento que explica o teu salário: o valor bruto, cada desconto e o líquido que recebes. Confere-o todos os meses, para veres se estás a ser pago corretamente.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: O recibo de vencimento completo (12.º ano)", to: "/percursos/12-ano/o-recibo-de-vencimento-completo" },
     relatedIds: ["taxes-04", "taxes-05"],
   },
   {
@@ -229,7 +229,7 @@ export const taxesInsuranceFaq: FaqEntry[] = [
     keywords: ["declaracao", "irs", "entregar", "prazo", "obrigacao"],
     answer:
       "Quem tem rendimentos costuma ter de entregar a declaração de IRS uma vez por ano, dentro do prazo. Há exceções e as regras mudam, por isso confirma no Portal das Finanças.",
-    link: { label: "Aula: Impostos, rendimentos e proteção (Adultos)", to: "/percursos/adultos/impostos-rendimentos-e-protecao" },
+    link: { label: "Aula: Entregar o IRS (12.º ano)", to: "/percursos/12-ano/entregar-o-irs" },
     relatedIds: ["taxes-02", "taxes-01"],
   },
 ];

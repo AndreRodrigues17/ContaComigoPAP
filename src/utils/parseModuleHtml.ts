@@ -1,4 +1,4 @@
-import type { Example } from "../types";
+import type { Example, LessonContentBlock } from "../types";
 
 /**
  * Lê o conteúdo de um módulo escrito em HTML simples (ficheiro `modulo.html`)
@@ -7,12 +7,18 @@ import type { Example } from "../types";
  * Formato esperado do ficheiro `modulo.html` (só HTML, sem lógica):
  *
  * ```html
+ * <h2>Relembrar</h2>          (opcional: resumo da aula anterior)
+ * <p>Texto para relembrar...</p>
+ *
  * <h2>Introdução</h2>
  * <p>Texto de introdução...</p>
  *
  * <h2>Aprender</h2>
  * <p>Primeiro parágrafo da explicação.</p>
  * <p>Segundo parágrafo.</p>
+ * <h3>Subtítulo</h3>          (opcional, nas aulas longas)
+ * <ul><li>Lista</li></ul>     (ou <ol>)
+ * <table>...</table>          (com <thead> e <tbody>, só texto nas células)
  *
  * <h2>Exemplos</h2>
  * <article>
@@ -35,16 +41,20 @@ import type { Example } from "../types";
  */
 
 type ParsedModuleText = {
+  recap: string[];
   intro: string[];
   content: string[];
+  /** Só existe quando "Aprender" tem mais do que parágrafos. */
+  blocks?: LessonContentBlock[];
   examples: Example[];
   summary: string[];
   conclusion: string;
 };
 
-type SectionKey = "intro" | "aprender" | "exemplos" | "resumo" | "conclusao";
+type SectionKey = "recap" | "intro" | "aprender" | "exemplos" | "resumo" | "conclusao";
 
 const SECTION_KEYS: Record<string, SectionKey> = {
+  relembrar: "recap",
   introducao: "intro",
   aprender: "aprender",
   exemplos: "exemplos",
@@ -87,6 +97,18 @@ function parseExample(article: Element, index: number): Example {
   };
 }
 
+/** Lê uma tabela: cabeçalhos do <thead> (ou da primeira linha) e linhas do <tbody>. */
+function parseTable(table: Element): LessonContentBlock | null {
+  const cells = (row: Element): string[] =>
+    Array.from(row.querySelectorAll("th, td")).map((cell) => textOf(cell));
+  const allRows = Array.from(table.querySelectorAll("tr"));
+  const headRows = allRows.filter((row) => row.closest("thead") !== null);
+  const bodyRows = allRows.filter((row) => row.closest("thead") === null);
+  const headerRow = headRows[0] ?? bodyRows.shift();
+  if (headerRow === undefined) return null;
+  return { type: "table", headers: cells(headerRow), rows: bodyRows.map(cells) };
+}
+
 /**
  * Faz o parsing do HTML de um módulo. Usa o `DOMParser` nativo do browser
  * (disponível em qualquer ambiente onde a aplicação corre), sem bibliotecas.
@@ -95,8 +117,11 @@ export function parseModuleHtml(html: string): ParsedModuleText {
   const document = new DOMParser().parseFromString(html, "text/html");
   const nodes = Array.from(document.body.children);
 
+  const recap: string[] = [];
   const intro: string[] = [];
   const content: string[] = [];
+  const blocks: LessonContentBlock[] = [];
+  let hasRichBlocks = false;
   const examples: Example[] = [];
   const summary: string[] = [];
   const conclusionParts: string[] = [];
@@ -114,6 +139,13 @@ export function parseModuleHtml(html: string): ParsedModuleText {
     if (current === null) continue;
 
     switch (current) {
+      case "recap": {
+        if (tagName === "P") {
+          const text = textOf(node);
+          if (text !== "") recap.push(text);
+        }
+        break;
+      }
       case "intro": {
         if (tagName === "P") {
           const text = textOf(node);
@@ -124,7 +156,31 @@ export function parseModuleHtml(html: string): ParsedModuleText {
       case "aprender": {
         if (tagName === "P") {
           const text = textOf(node);
-          if (text !== "") content.push(text);
+          if (text !== "") {
+            content.push(text);
+            blocks.push({ type: "paragraph", text });
+          }
+        } else if (tagName === "H3") {
+          const text = textOf(node);
+          if (text !== "") {
+            blocks.push({ type: "heading", text });
+            hasRichBlocks = true;
+          }
+        } else if (tagName === "UL" || tagName === "OL") {
+          const items = Array.from(node.querySelectorAll("li"))
+            .map((item) => textOf(item))
+            .filter((text) => text !== "");
+          if (items.length > 0) {
+            content.push(items.join("; "));
+            blocks.push({ type: "list", ordered: tagName === "OL", items });
+            hasRichBlocks = true;
+          }
+        } else if (tagName === "TABLE") {
+          const table = parseTable(node);
+          if (table !== null) {
+            blocks.push(table);
+            hasRichBlocks = true;
+          }
         }
         break;
       }
@@ -154,8 +210,10 @@ export function parseModuleHtml(html: string): ParsedModuleText {
   }
 
   return {
+    recap,
     intro,
     content,
+    ...(hasRichBlocks ? { blocks } : {}),
     examples,
     summary,
     conclusion: conclusionParts.join(" "),

@@ -1,0 +1,166 @@
+.level-test {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.level-test__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.level-test--passed {
+  align-items: flex-start;
+}
+
+.level-test__notice {
+  font-size: var(--text-lg);
+}
+
+.level-test__question {
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.level-test__prompt {
+  padding: 0;
+  margin-bottom: 1rem;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.level-test__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.level-test__option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-theme);
+}
+
+.level-test__option:hover {
+  border-color: var(--color-primary-border);
+  background-color: var(--color-bg-soft);
+}
+
+.level-test__option input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.level-test__option span:first-of-type {
+  flex-grow: 1;
+  font-weight: 600;
+}
+
+.level-test__option-tag {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* Depois de entregar: o certo e o errado distinguem-se pelo texto, não só pela cor. */
+.level-test__option--correct {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.level-test__option--wrong {
+  border-color: var(--color-error-border);
+  background-color: var(--color-error-soft);
+}
+
+.level-test__feedback {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+.level-test__feedback--right {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.level-test__feedback--wrong {
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.level-test__submit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.level-test__missing {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-error-border);
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.level-test__result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.level-test__result--passed {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.level-test__result--failed {
+  border-color: var(--color-warning-border);
+  background-color: var(--color-warning-soft);
+}
+
+.level-test__result-title {
+  font-size: var(--text-2xl);
+}
+
+.level-test__score {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .level-test__question {
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .level-test__option {
+    flex-wrap: wrap;
+  }
+
+  .level-test__submit .btn {
+    width: 100%;
+  }
+}

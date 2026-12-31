@@ -13,3 +13,53 @@
   font-weight: 500;
   line-height: 1.5;
 }
+
+/* Aulas longas: subtítulos, listas e tabelas dentro de "Aprender". */
+.lesson-block__heading {
+  font-size: var(--text-2xl);
+  margin-top: 1rem;
+}
+
+.lesson-block__list {
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Rola na horizontal quando não cabe, sem alargar a página. */
+.lesson-block__table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lesson-block__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+  line-height: 1.45;
+}
+
+.lesson-block__table th,
+.lesson-block__table td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lesson-block__table th {
+  background-color: var(--color-bg-soft);
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.lesson-block__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.lesson-block__heading:first-child {
+  margin-top: 0;
+}

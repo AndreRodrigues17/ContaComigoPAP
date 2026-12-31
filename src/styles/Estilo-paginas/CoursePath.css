@@ -42,6 +42,11 @@
   align-self: start;
 }
 
+.course-path__soon-note {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+}
+
 .course-path__reset-confirm {
   display: flex;
   flex-direction: column;
@@ -102,6 +107,7 @@
   justify-content: space-between;
   gap: 1rem;
   min-height: 5rem;
+  padding-inline: var(--row-inset);
   color: var(--color-text);
 }
 

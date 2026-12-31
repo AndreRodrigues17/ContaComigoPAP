@@ -810,7 +810,7 @@ export const siteFaq: FaqEntry[] = [
       "seis",
       "aulas",
     ],
-    answer: "Cada percurso tem 6 medalhas: a primeira aula, um quarto das aulas, metade, três quartos, o percurso concluído e uma medalha chamada À primeira. Num ano com 16 aulas, as metas são 1, 4, 8, 12 e 16 aulas. No percurso Adultos, que tem 6 aulas, são 1, 2, 3, 5 e 6.",
+    answer: "Cada percurso tem 6 medalhas: a primeira aula, um quarto das aulas, metade, três quartos, o percurso concluído e uma medalha chamada À primeira. Num ano com 16 aulas, as metas são 1, 4, 8, 12 e 16 aulas. No percurso Adultos, que tem 138 aulas, são 1, 35, 69, 104 e 138.",
     link: {
       label: "Ver conquistas",
       to: "/conquistas",
@@ -861,7 +861,7 @@ export const siteFaq: FaqEntry[] = [
       "aulas",
       "medalha",
     ],
-    answer: "Tens de concluir metade das aulas do teu percurso: 8 aulas num ano com 16 aulas, e 3 no percurso Adultos. É uma medalha média. Há também uma para um quarto das aulas e outra para três quartos.",
+    answer: "Tens de concluir metade das aulas do teu percurso: 8 aulas num ano com 16 aulas, e 69 no percurso Adultos. É uma medalha média. Há também uma para um quarto das aulas e outra para três quartos.",
     link: {
       label: "Ver conquistas",
       to: "/conquistas",
@@ -888,7 +888,7 @@ export const siteFaq: FaqEntry[] = [
       "medalha",
       "percurso",
     ],
-    answer: "Num ano com 16 aulas, a medalha de um quarto pede 4 aulas e a de três quartos pede 12. No percurso Adultos pedem 2 e 5 aulas. Só contam as aulas concluídas desse percurso.",
+    answer: "Num ano com 16 aulas, a medalha de um quarto pede 4 aulas e a de três quartos pede 12. No percurso Adultos pedem 35 e 104 aulas. Só contam as aulas concluídas desse percurso.",
     link: {
       label: "Ver conquistas",
       to: "/conquistas",
@@ -914,7 +914,7 @@ export const siteFaq: FaqEntry[] = [
       "todas as aulas",
       "difícil",
     ],
-    answer: "Concluis todas as aulas do percurso: 16 num ano e 6 no percurso Adultos. É uma medalha difícil. Quando acabas todas as aulas, ganhas também o certificado desse percurso.",
+    answer: "Concluis todas as aulas do percurso: 16 num ano e 138 no percurso Adultos. É uma medalha difícil. Quando acabas todas as aulas, ganhas também o certificado desse percurso.",
     link: {
       label: "Ver conquistas",
       to: "/conquistas",

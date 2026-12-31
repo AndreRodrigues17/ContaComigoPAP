@@ -67,6 +67,13 @@
   font-weight: 700;
 }
 
+.current-path__module-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .current-path__module-icon {
   flex-shrink: 0;
   width: 1.25rem;

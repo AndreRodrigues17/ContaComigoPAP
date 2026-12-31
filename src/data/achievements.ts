@@ -20,7 +20,7 @@ import type {
   CoursePath,
 } from "../types";
 import { courses } from "./courses";
-import { coursePaths } from "./coursePaths";
+import { coursePaths, getPathTotal } from "./coursePaths";
 import { tools } from "./tools";
 
 /** Título de cada grupo de medalhas gerais, na ordem em que aparecem na página. */
@@ -49,7 +49,8 @@ function buildPathAchievements(coursePath: CoursePath): AchievementDefinition[] 
   const title = courses.find((course) => course.id === pathId)?.title ?? pathId;
   // "do 5.º ano", mas "do percurso Adultos".
   const ofPath = title.endsWith("ano") ? `do ${title}` : `do percurso ${title}`;
-  const total = coursePath.modules.length;
+  // O total são as aulas planeadas: com poucas aulas escritas, uma meta de 0 abria as medalhas a todos.
+  const total = getPathTotal(coursePath);
   const quarter = Math.round(total / 4);
   const half = Math.round(total / 2);
   const threeQuarters = Math.round((total * 3) / 4);

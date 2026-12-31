@@ -66,7 +66,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["quantos", "percursos", "cinco", "etapas", "lista"],
     answer:
-      "São 11 percursos: um para cada ano, do 3.º ao 12.º, e um para adultos. Cada ano tem 16 aulas e Adultos tem 6. Ao todo, são 166 aulas.",
+      "São 11 percursos: um para cada ano, do 3.º ao 12.º, e um para adultos. Cada ano tem 16 aulas. Adultos vai ter 138 aulas, em cinco níveis, e está a ser escrito aos poucos: as aulas que ainda não estão prontas aparecem com \"Em breve\".",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-03", "platform-05"],
   },
@@ -82,7 +82,7 @@ export const platformFaq: FaqEntry[] = [
     ],
     keywords: ["idade", "percurso", "ciclo", "escolar", "adulto"],
     answer:
-      "Os percursos da escola seguem os anos, do 3.º ao 12.º. O percurso Adultos fala de orçamento familiar, crédito, casa, impostos e reforma. Podes fazer qualquer um.",
+      "Os percursos da escola seguem os anos, do 3.º ao 12.º. O percurso Adultos começa do zero e tem cinco níveis: Inicial, Básico, Intermédio, Avançado e Especialista. Fala de orçamento, bancos, contratos de trabalho, impostos, crédito, casa, seguros, investimentos e reforma, entre outros temas. Está a ser escrito aos poucos, e as aulas por escrever aparecem com \"Em breve\". Podes fazer qualquer um.",
     link: { label: "Ver percursos", to: "/percursos" },
     relatedIds: ["platform-03", "platform-04"],
   },

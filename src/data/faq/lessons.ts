@@ -6203,8 +6203,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Soma o rendimento líquido de toda a casa e escreve todas as despesas, fixas, variáveis e ocasionais, num só sítio. Todos os meses, comparem o que planearam com o que aconteceu. Se há mais do que uma pessoa a gerir o dinheiro, falem sobre isso para evitar surpresas e discussões.",
     link: {
-      label: "Aula: Orçamento familiar",
-      to: "/percursos/adultos/orcamento-familiar",
+      label: "Aula: Despesas fixas, variáveis e ocasionais",
+      to: "/percursos/7-ano/despesas-fixas-variaveis-e-ocasionais",
     },
   },
   {
@@ -6229,8 +6229,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Não. O fundo de emergência é para imprevistos sérios, como perder o emprego, uma avaria grave ou um problema de saúde. Não se mexe nele para mais nada.",
     link: {
-      label: "Aula: Poupança e fundo de emergência",
-      to: "/percursos/adultos/poupanca-e-fundo-de-emergencia",
+      label: "Aula: Fundo de emergência",
+      to: "/percursos/8-ano/fundo-de-emergencia",
     },
   },
   {
@@ -6255,8 +6255,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Deve ficar num sítio de alta liquidez, ou seja, onde possas levantar o dinheiro sem penalização, mesmo que renda menos. Podes precisar dele a qualquer momento.",
     link: {
-      label: "Aula: Poupança e fundo de emergência",
-      to: "/percursos/adultos/poupanca-e-fundo-de-emergencia",
+      label: "Aula: Fundo de emergência",
+      to: "/percursos/8-ano/fundo-de-emergencia",
     },
   },
   {
@@ -6282,8 +6282,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Usa a TAEG. A TAN é só a taxa de juro, enquanto a TAEG junta outros custos, como comissões e seguros associados. Por isso a TAEG nunca é mais baixa do que a TAN.",
     link: {
-      label: "Aula: Crédito, empréstimos e dívidas",
-      to: "/percursos/adultos/credito-emprestimos-e-dividas",
+      label: "Aula: TAN, TAEG e MTIC",
+      to: "/percursos/11-ano/tan-taeg-e-mtic",
     },
   },
   {
@@ -6308,8 +6308,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Num crédito a taxa variável, sim: quando a Euribor sobe, a prestação também tende a subir. Com taxa mista pode acontecer o mesmo. Com taxa fixa, a taxa não muda durante o período fixado.",
     link: {
-      label: "Aula: Habitação e grandes decisões",
-      to: "/percursos/adultos/habitacao-e-grandes-decisoes",
+      label: "Aula: Taxa fixa ou variável",
+      to: "/percursos/11-ano/taxa-fixa-ou-variavel",
     },
   },
   {
@@ -6334,8 +6334,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "A retenção na fonte é um adiantamento do imposto do ano. No ano seguinte fazem-se as contas. Se descontaram a mais, recebes um reembolso. Se descontaram a menos, pagas a diferença.",
     link: {
-      label: "Aula: Impostos, rendimentos e proteção",
-      to: "/percursos/adultos/impostos-rendimentos-e-protecao",
+      label: "Aula: Retenção na fonte",
+      to: "/percursos/12-ano/retencao-na-fonte",
     },
   },
   {
@@ -6360,8 +6360,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Desconfia de mensagens urgentes a pedir dados bancários, de promessas de lucro garantido e de pagamentos adiantados para desbloquear um prémio. Uma instituição séria nunca pede o PIN ou a palavra-passe completa por mensagem, telefone ou email. Se tiveres dúvidas, contacta o banco por outro meio.",
     link: {
-      label: "Aula: Impostos, rendimentos e proteção",
-      to: "/percursos/adultos/impostos-rendimentos-e-protecao",
+      label: "Aula: Phishing e burlas",
+      to: "/percursos/7-ano/phishing-e-burlas",
     },
   },
   {
@@ -6385,8 +6385,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "A pensão pública costuma substituir só uma parte do último salário. Por isso, muitas pessoas juntam-lhe uma poupança sua, por exemplo num PPR, que é um produto criado para esse fim.",
     link: {
-      label: "Aula: Reforma, investimento e planeamento",
-      to: "/percursos/adultos/reforma-investimento-e-planeamento",
+      label: "Aula: A reforma",
+      to: "/percursos/12-ano/a-reforma",
     },
   },
   {
@@ -6410,8 +6410,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "O que podes precisar em breve deve estar em produtos de baixo risco e alta liquidez. O que só vais usar daqui a muitos anos pode aceitar mais risco, se te sentires confortável com isso. Nunca há garantias.",
     link: {
-      label: "Aula: Reforma, investimento e planeamento",
-      to: "/percursos/adultos/reforma-investimento-e-planeamento",
+      label: "Aula: Risco, rendibilidade e liquidez",
+      to: "/percursos/9-ano/risco-rendibilidade-e-liquidez",
     },
   },
   {
@@ -6865,8 +6865,8 @@ export const lessonsFaq: FaqEntry[] = [
     ],
     answer: "Não confirmes nada a quem te contactou. Desliga e liga tu para o número oficial que encontras no cartão ou no site oficial do banco.",
     link: {
-      label: "Percurso Adultos",
-      to: "/percursos/adultos",
+      label: "Aula: Roubo de identidade",
+      to: "/percursos/10-ano/roubo-de-identidade",
     },
   },
   {

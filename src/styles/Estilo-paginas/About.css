@@ -21,7 +21,7 @@
 }
 
 .about-row {
-  padding-block: 1.25rem;
+  padding: 1.25rem var(--row-inset);
 }
 
 .about-row__title {

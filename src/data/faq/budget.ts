@@ -115,7 +115,7 @@ export const budgetFaq: FaqEntry[] = [
     keywords: ["orcamento", "familia", "casa", "despesas", "renda"],
     answer:
       "Junta as receitas e as despesas de toda a casa: os rendimentos de quem trabalha, a renda ou a prestação, a alimentação, os transportes, a escola e o lazer.",
-    link: { label: "Aula: Orçamento familiar (Adultos)", to: "/percursos/adultos/orcamento-familiar" },
+    link: { label: "Aula: Despesas da família (4.º ano)", to: "/percursos/4-ano/despesas-da-familia" },
     relatedIds: ["budget-08", "budget-06"],
   },
   {
@@ -179,7 +179,7 @@ export const budgetFaq: FaqEntry[] = [
     keywords: ["fundo", "emergencia", "reserva", "imprevistos", "meses"],
     answer:
       "É dinheiro guardado só para imprevistos, como uma reparação ou uma despesa de saúde. Assim não precisas de pedir emprestado. Uma referência comum é ter o equivalente a alguns meses de despesas essenciais.",
-    link: { label: "Aula: Poupança e fundo de emergência (Adultos)", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
+    link: { label: "Aula: Fundo de emergência (8.º ano)", to: "/percursos/8-ano/fundo-de-emergencia" },
     relatedIds: ["basics-06", "budget-12"],
     popular: true,
   },

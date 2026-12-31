@@ -17,7 +17,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["phishing", "email", "falso", "dados", "banco"],
     answer:
       "Phishing é a burla em que alguém finge ser uma entidade de confiança (o banco, por exemplo) para te enganar e roubar dados ou dinheiro. Sinais típicos: pressa, ameaças, links estranhos e pedidos de códigos secretos. Bancos sérios nunca pedem o PIN ou códigos por mensagem.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: Phishing e burlas (7.º ano)", to: "/percursos/7-ano/phishing-e-burlas" },
     relatedIds: ["security-05", "security-08"],
     popular: true,
   },
@@ -34,7 +34,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["pin", "cartao", "codigo", "secreto", "proteger"],
     answer:
       "Não digas o PIN a ninguém, nem a quem diz que é do banco, e não o guardes junto do cartão. Se achas que alguém o descobriu, muda-o logo e avisa o banco. O ContaComigo nunca pede códigos: se alguém te pedir um em nosso nome, é burla.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: O PIN é segredo (6.º ano)", to: "/percursos/6-ano/o-pin-e-segredo" },
     relatedIds: ["security-01", "banking-04"],
   },
   {
@@ -50,7 +50,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["password", "palavra", "passe", "segura", "contas"],
     answer:
       "Usa palavras-passe longas, difíceis de adivinhar e diferentes em cada serviço. Se usares a mesma em tudo e alguém a descobrir, fica com acesso a tudo. Um gestor de palavras-passe ajuda-te a não ter de as decorar.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: Os meus dados (7.º ano)", to: "/percursos/7-ano/os-meus-dados" },
     relatedIds: ["security-01", "security-05"],
   },
   {
@@ -83,7 +83,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["dados", "bancarios", "partilhar", "iban", "secreto"],
     answer:
       "O IBAN pode ser partilhado com quem te vai pagar. O PIN, as palavras-passe e os códigos de confirmação nunca se dão a ninguém. Se alguém os pedir em nome do banco, é burla: desliga e liga tu para o número oficial.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: O PIN é segredo (6.º ano)", to: "/percursos/6-ano/o-pin-e-segredo" },
     relatedIds: ["security-01", "banking-07"],
   },
   {
@@ -115,7 +115,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["sms", "chamada", "burla", "banco", "codigo"],
     answer:
       "Burlas por SMS ou chamada imitam o banco ou serviços conhecidos para te fazerem confirmar códigos ou autorizar pagamentos. Regra de ouro: não confirmes nada a quem te contactou. Desliga e liga tu para o número oficial que encontras no cartão ou no site oficial.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: Roubo de identidade (10.º ano)", to: "/percursos/10-ano/roubo-de-identidade" },
     relatedIds: ["security-01", "security-05"],
   },
   {
@@ -131,7 +131,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["burla", "victima", "fazer", "banco", "denuncia"],
     answer:
       "Avisa já o banco, para tentar travar os pagamentos. Muda as palavras-passe, guarda as mensagens e os comprovativos, e faz queixa à polícia.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: Phishing e burlas (7.º ano)", to: "/percursos/7-ano/phishing-e-burlas" },
     relatedIds: ["security-01", "security-05"],
   },
   {
@@ -147,7 +147,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["telemovel", "apps", "pagamentos", "bloqueio", "seguranca"],
     answer:
       "Mantém o ecrã bloqueado com código, usa o bloqueio das próprias apps de banco e ativa notificações de movimento para saberes de cada despesa. Se o telemóvel desaparecer, bloqueia de imediato os acessos junto do operador e do banco.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: O PIN é segredo (6.º ano)", to: "/percursos/6-ano/o-pin-e-segredo" },
     relatedIds: ["security-02", "security-05"],
   },
   {
@@ -195,7 +195,7 @@ export const securityFaq: FaqEntry[] = [
     keywords: ["emprego", "falso", "vaga", "burla", "pagar"],
     answer:
       "Na fraude do falso emprego, prometem uma vaga e pedem dinheiro (taxas de formação) ou dados bancários adiantados. Empregadores legítimos não te pedem dinheiro para te contratar. Se pedirem pagamento ou códigos antes de qualquer contrato, é burla.",
-    link: { label: "Percurso Adultos", to: "/percursos/adultos" },
+    link: { label: "Aula: O primeiro trabalho (9.º ano)", to: "/percursos/9-ano/o-primeiro-trabalho" },
     relatedIds: ["security-01", "security-05"],
   },
 ];

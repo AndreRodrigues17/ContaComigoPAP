@@ -116,7 +116,7 @@ export const creditFaq: FaqEntry[] = [
     keywords: ["dividas", "gerir", "estrategias", "prioridade", "juros"],
     answer:
       "Há duas estratégias conhecidas. Na bola de neve, pagas primeiro a dívida mais pequena, para ganhares ânimo. Na avalanche, pagas primeiro a que tem a taxa mais alta, para poupares nos juros.",
-    link: { label: "Aula: Crédito, empréstimos e dívidas (Adultos)", to: "/percursos/adultos/credito-emprestimos-e-dividas" },
+    link: { label: "Aula: Sobre-endividamento (11.º ano)", to: "/percursos/11-ano/sobre-endividamento" },
     relatedIds: ["credit-06", "credit-05"],
   },
   {
@@ -132,7 +132,7 @@ export const creditFaq: FaqEntry[] = [
     keywords: ["credito", "habitacao", "casa", "prazo", "prestacao"],
     answer:
       "É um empréstimo para comprar casa, de valor alto e pago ao longo de muitos anos. Como dura tanto tempo, o total de juros pode ser muito grande.",
-    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+    link: { label: "Aula: Crédito à habitação (11.º ano)", to: "/percursos/11-ano/credito-a-habitacao" },
     relatedIds: ["housing-retirement-01", "credit-04"],
   },
   {
@@ -148,7 +148,7 @@ export const creditFaq: FaqEntry[] = [
     keywords: ["entrada", "inicial", "credito", "casa", "valor"],
     answer:
       "É a parte do preço que pagas logo, do teu bolso. O crédito cobre o resto. Se deres uma entrada maior, pedes menos emprestado e pagas menos juros no total.",
-    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+    link: { label: "Aula: Crédito à habitação (11.º ano)", to: "/percursos/11-ano/credito-a-habitacao" },
     relatedIds: ["credit-08", "budget-11"],
   },
   {
@@ -228,7 +228,7 @@ export const creditFaq: FaqEntry[] = [
     keywords: ["spread", "taxa", "credito", "margem", "banco"],
     answer:
       "O spread é a margem que o banco acrescenta à taxa base num crédito: a tua taxa final é a soma dos dois. Como entra no cálculo da prestação, diferenças pequenas de spread mudam o custo total de forma significativa em prazos longos.",
-    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+    link: { label: "Aula: Taxa fixa ou variável (11.º ano)", to: "/percursos/11-ano/taxa-fixa-ou-variavel" },
     relatedIds: ["credit-08", "interest-14"],
   },
 ];

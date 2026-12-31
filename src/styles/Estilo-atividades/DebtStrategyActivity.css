@@ -84,3 +84,9 @@
     white-space: nowrap;
   }
 }
+
+/* Um valor fica sempre inteiro numa linha; só o nome da primeira coluna pode partir. */
+.debt-strategy-activity__debts td:not(:first-child),
+.debt-strategy-activity__comparison td:not(:first-child) {
+  white-space: nowrap;
+}

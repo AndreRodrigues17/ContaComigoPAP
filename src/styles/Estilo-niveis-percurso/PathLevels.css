@@ -1,0 +1,80 @@
+/* Níveis de um percurso: cada um é um <details>, com um traço forte por cima. */
+.path-level {
+  border-top: 2px solid var(--color-text);
+}
+
+.path-level:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.path-level__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1rem var(--row-inset);
+  cursor: pointer;
+  list-style: none;
+  transition: var(--transition-theme);
+}
+
+.path-level__summary::-webkit-details-marker {
+  display: none;
+}
+
+.path-level__summary:hover {
+  background-color: var(--color-bg-soft);
+}
+
+/* O sinal mostra se o nível está aberto; o estado também é dito pelo próprio <details>. */
+.path-level__summary::after {
+  content: "+";
+  content: "+" / "";
+  order: 3;
+  margin-left: auto;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.path-level[open] > .path-level__summary::after {
+  content: "\2212";
+  content: "\2212" / "";
+}
+
+.path-level__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--text-2xl);
+}
+
+.path-level__number {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.path-level__count {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.path-level__description {
+  padding-inline: var(--row-inset);
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+  max-width: var(--measure);
+}
+
+.path-level__block {
+  margin-bottom: 1.5rem;
+}
+
+.path-level__block-title {
+  font-size: var(--text-lg);
+  padding: 0 var(--row-inset) 0.5rem;
+}

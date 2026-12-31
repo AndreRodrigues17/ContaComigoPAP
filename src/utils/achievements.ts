@@ -18,7 +18,7 @@ import type {
 } from "../types";
 import { achievementDefinitions } from "../data/achievements";
 import { courses } from "../data/courses";
-import { coursePaths, getCoursePath } from "../data/coursePaths";
+import { coursePaths, getCoursePath, getPathTotal } from "../data/coursePaths";
 import { tools } from "../data/tools";
 import { computeStreak, toDay } from "./activityDays";
 
@@ -142,13 +142,13 @@ export function getCertificateInfo(
 ): CertificateInfo {
   const course = courses.find((candidate) => candidate.id === pathId);
   const coursePath = getCoursePath(pathId);
-  const isCompleted =
-    course !== undefined &&
-    coursePath !== undefined &&
-    coursePath.modules.length > 0 &&
-    coursePath.modules.every(
-      (moduleItem) => progressByPathId[pathId]?.modules[moduleItem.id]?.completed === true,
-    );
+  // Só há certificado quando todas as aulas planeadas estão concluídas
+  // (as que ainda não existem contam como por fazer).
+  const completedCount =
+    coursePath?.modules.filter((moduleItem) => progressByPathId[pathId]?.modules[moduleItem.id]?.completed === true)
+      .length ?? 0;
+  const total = coursePath !== undefined ? getPathTotal(coursePath) : 0;
+  const isCompleted = course !== undefined && total > 0 && completedCount === total;
 
   return {
     pathId,

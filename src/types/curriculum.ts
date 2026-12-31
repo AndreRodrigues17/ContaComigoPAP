@@ -633,6 +633,13 @@ export type Example = {
   text: string;
 };
 
+/** Bloco da secção "Aprender" de uma aula longa. */
+export type LessonContentBlock =
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "list"; ordered: boolean; items: string[] }
+  | { type: "table"; headers: string[]; rows: string[][] };
+
 /** Conteúdo de aprendizagem de um módulo. */
 export type Lesson = {
   id: string;
@@ -640,8 +647,16 @@ export type Lesson = {
   description: string;
   /** Bloco inicial de introdução/apresentação do tema (antes de "Aprender"). */
   intro: string[];
-  /** Blocos curtos de explicação (parágrafos) da secção "Aprender". */
+  /**
+   * Texto corrido da secção "Aprender" (parágrafos; cada lista junta-se numa só
+   * frase "a; b; c"). É o que o assistente lê. Não inclui títulos nem tabelas.
+   */
   content: string[];
+  /**
+   * Só existe quando "Aprender" tem mais do que parágrafos (títulos, listas ou
+   * tabelas). Quando existe, é isto que se mostra em vez de `content`.
+   */
+  blocks?: LessonContentBlock[];
   examples: Example[];
   activities: Activity[];
   questions: Question[];
@@ -657,13 +672,44 @@ export type Module = {
   /** Pontos-chave mostrados no resumo final do módulo. */
   summary: string[];
   conclusion: string;
+  /** Aula prática ou teste de fim de nível (as outras são aulas normais). */
+  kind?: "practice" | "test";
+  /** Parágrafos de "Relembrar", no início da aula (resumo da aula anterior). */
+  recap?: string[];
+};
+
+/** Aula prevista num plano, escrita ou ainda por escrever. */
+export type PlannedLesson = {
+  id: string;
+  /** Posição na sequência do percurso, a começar em 1. */
+  order: number;
+  title: string;
+  description: string;
+  kind: "lesson" | "practice" | "test";
+};
+
+/** Grupo de aulas sobre um tema, dentro de um nível. */
+export type PlannedBlock = {
+  title: string;
+  lessons: PlannedLesson[];
+};
+
+/** Nível de dificuldade de um percurso (ex.: Inicial, Básico). */
+export type PathLevel = {
+  number: number;
+  title: string;
+  description: string;
+  blocks: PlannedBlock[];
 };
 
 /** Percurso de aprendizagem completo: liga-se ao `Course` da Fase 1. */
 export type CoursePath = {
   /** Corresponde ao `id` do `Course` em `src/data/courses.ts`. */
   courseId: string;
+  /** Aulas já escritas. */
   modules: Module[];
+  /** Plano completo, com as aulas ainda por escrever. Só nos percursos por níveis. */
+  levels?: PathLevel[];
 };
 
 /** Estado de progresso de um módulo, guardado em localStorage. */

@@ -1,4 +1,5 @@
 import type { Activity, Lesson, Module, Question } from "../types";
+import { keepNumbersTogetherDeep } from "./keepNumbersTogether";
 import { parseModuleHtml } from "./parseModuleHtml";
 
 /**
@@ -15,12 +16,16 @@ export type ModuleDefinition = {
   lessonId: string;
   activities: Activity[];
   questions: Question[];
+  /** Aula prática ou teste de fim de nível. */
+  kind?: "practice" | "test";
 };
 
 /**
  * Junta os dados técnicos (`modulo.ts`) com o texto escrito em HTML
  * (`modulo.html`) para produzir um `Module` completo, pronto a usar
- * pelas páginas de percurso e de módulo.
+ * pelas páginas de percurso e de módulo. Todos os textos passam por
+ * `keepNumbersTogetherDeep`, para um valor (ex.: "500 €") nunca ficar com
+ * o "€" sozinho na linha de baixo.
  */
 export function buildModule(definition: ModuleDefinition, html: string): Module {
   const parsed = parseModuleHtml(html);
@@ -31,12 +36,13 @@ export function buildModule(definition: ModuleDefinition, html: string): Module 
     description: definition.description,
     intro: parsed.intro,
     content: parsed.content,
+    ...(parsed.blocks !== undefined ? { blocks: parsed.blocks } : {}),
     examples: parsed.examples,
     activities: definition.activities,
     questions: definition.questions,
   };
 
-  return {
+  return keepNumbersTogetherDeep({
     id: definition.id,
     title: definition.title,
     description: definition.description,
@@ -44,5 +50,7 @@ export function buildModule(definition: ModuleDefinition, html: string): Module 
     lessons: [lesson],
     summary: parsed.summary,
     conclusion: parsed.conclusion,
-  };
+    ...(definition.kind !== undefined ? { kind: definition.kind } : {}),
+    ...(parsed.recap.length > 0 ? { recap: parsed.recap } : {}),
+  });
 }

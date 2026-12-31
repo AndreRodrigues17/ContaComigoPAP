@@ -35,6 +35,19 @@ export function getCoursePath(courseId: string): CoursePath | undefined {
   return coursePaths.find((path) => path.courseId === courseId);
 }
 
+/**
+ * Total de aulas de um percurso, para metas, barras de progresso e "Aula N de M".
+ * Num percurso por níveis conta as aulas planeadas (escritas ou não); nos outros,
+ * as aulas que existem.
+ */
+export function getPathTotal(path: CoursePath): number {
+  if (path.levels === undefined) return path.modules.length;
+  return path.levels.reduce(
+    (sum, level) => sum + level.blocks.reduce((blockSum, block) => blockSum + block.lessons.length, 0),
+    0,
+  );
+}
+
 /** Devolve um módulo específico dentro de um percurso, se existir. */
 export function getModule(courseId: string, moduleId: string) {
   const path = getCoursePath(courseId);

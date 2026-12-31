@@ -17,7 +17,6 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["arrendar", "comprar", "casa", "habitacao", "melhor"],
     answer:
       "Não há uma resposta para todos, e o ContaComigo não decide por ti. Depende do rendimento, da estabilidade e dos planos. Compara as duas contas: de um lado a renda, do outro a entrada, o crédito e as despesas da casa.",
-    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
     relatedIds: ["credit-08", "housing-retirement-03"],
     popular: true,
   },
@@ -34,7 +33,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["custos", "casa", "despesas", "manutencao", "fixas"],
     answer:
       "Além da renda ou da prestação, há eletricidade, água, gás, condomínio, seguros, impostos e manutenção. Soma tudo antes de decidires.",
-    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+    link: { label: "Aula: Crédito à habitação (11.º ano)", to: "/percursos/11-ano/credito-a-habitacao" },
     relatedIds: ["housing-retirement-01", "budget-03"],
   },
   {
@@ -50,7 +49,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["credito", "habitacao", "considerar", "prazo", "esforco"],
     answer:
       "Vê se a prestação cabe no orçamento, se o teu rendimento é estável e quanto tempo vais ficar a pagar. Prazos mais longos baixam a prestação, mas aumentam o total de juros.",
-    link: { label: "Aula: Habitação e grandes decisões (Adultos)", to: "/percursos/adultos/habitacao-e-grandes-decisoes" },
+    link: { label: "Aula: Crédito à habitação (11.º ano)", to: "/percursos/11-ano/credito-a-habitacao" },
     relatedIds: ["credit-08", "credit-12"],
   },
   {
@@ -66,7 +65,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["reforma", "aposentacao", "trabalhar", "idade", "rendimento"],
     answer:
       "É a altura em que se deixa de trabalhar e se passa a viver da pensão e das poupanças. Convém prepará-la com muitos anos de antecedência.",
-    link: { label: "Aula: Reforma, investimento e planeamento (Adultos)", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
+    link: { label: "Aula: A reforma (12.º ano)", to: "/percursos/12-ano/a-reforma" },
     relatedIds: ["housing-retirement-05", "housing-retirement-06"],
     popular: true,
   },
@@ -83,7 +82,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["reforma", "pensao", "sistema", "contribuicoes", "estado"],
     answer:
       "Os descontos de quem trabalha hoje pagam as reformas de quem já parou. As tuas serão pagas por quem trabalhar nessa altura. O valor depende dos anos de descontos e do que ganhaste.",
-    link: { label: "Aula: Reforma, investimento e planeamento (Adultos)", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
+    link: { label: "Aula: Descontos para a Segurança Social (11.º ano)", to: "/percursos/11-ano/descontos-para-a-seguranca-social" },
     relatedIds: ["taxes-07", "housing-retirement-04"],
   },
   {
@@ -131,7 +130,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["fundo", "emergencia", "investir", "antes", "reserva"],
     answer:
       "Nas aulas, a ordem é esta: primeiro o fundo de emergência, com dinheiro fácil de levantar, e só depois investimentos a prazos mais longos. Assim, um imprevisto não te obriga a vender na pior altura.",
-    link: { label: "Aula: Poupança e fundo de emergência (Adultos)", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
+    link: { label: "Aula: Fundo de emergência (8.º ano)", to: "/percursos/8-ano/fundo-de-emergencia" },
     relatedIds: ["budget-11", "investing-01"],
   },
   {
@@ -163,7 +162,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["planeamento", "vida", "fases", "prioridades", "mudanca"],
     answer:
       "É adaptar o orçamento e os objetivos a cada fase: os estudos, o primeiro emprego, a casa, a família, a reforma. A poupança é útil em todas.",
-    link: { label: "Aula: Reforma, investimento e planeamento (Adultos)", to: "/percursos/adultos/reforma-investimento-e-planeamento" },
+    link: { label: "Aula: Projeto final (12.º ano)", to: "/percursos/12-ano/projeto-final" },
     relatedIds: ["housing-retirement-07", "housing-retirement-04"],
   },
   {
@@ -196,7 +195,7 @@ export const housingRetirementFaq: FaqEntry[] = [
     keywords: ["imprevisto", "rendimento", "perder", "preparar", "reserva"],
     answer:
       "Podes preparar-te com um fundo de emergência, com seguros quando fizerem sentido e com despesas fixas que consigas pagar se ganhares menos. A Segurança Social também pode ajudar, por exemplo com o subsídio de desemprego.",
-    link: { label: "Aula: Poupança e fundo de emergência (Adultos)", to: "/percursos/adultos/poupanca-e-fundo-de-emergencia" },
+    link: { label: "Aula: Fundo de emergência (8.º ano)", to: "/percursos/8-ano/fundo-de-emergencia" },
     relatedIds: ["budget-11", "taxes-08"],
   },
 ];

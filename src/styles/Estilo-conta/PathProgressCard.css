@@ -5,7 +5,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.5rem 1rem;
-  padding-block: 0.875rem;
+  padding: 0.875rem var(--row-inset);
   transition: var(--transition-theme);
 }
 

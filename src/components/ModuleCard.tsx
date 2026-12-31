@@ -7,6 +7,8 @@ type ModuleCardProps = {
   status: ModuleStatus;
   /** Ligação para a página do módulo (ex.: /percursos/1-ciclo/o-que-e-o-dinheiro). */
   to: string;
+  /** Nível do título da aula (h3 por omissão; h4 quando a lista está dentro de um bloco com título). */
+  headingLevel?: "h3" | "h4";
 };
 
 const STATUS_LABEL: Record<ModuleStatus, string> = {
@@ -32,16 +34,17 @@ const STATUS_BUTTON_LABEL: Record<ModuleStatus, string> = {
  * Vive dentro de uma lista `.ledger`; a linha inteira liga à aula.
  * O estado não usa só a cor: o texto do badge também comunica a diferença.
  */
-export function ModuleCard({ module, status, to }: ModuleCardProps) {
+export function ModuleCard({ module, status, to, headingLevel = "h3" }: ModuleCardProps) {
+  const Heading = headingLevel;
   return (
     <article className={`module-card module-card--${status}`} aria-labelledby={`module-${module.id}`}>
       <span className="module-card__order" aria-hidden="true">
         {module.order}
       </span>
       <div className="module-card__body">
-        <h3 className="module-card__title" id={`module-${module.id}`}>
+        <Heading className="module-card__title" id={`module-${module.id}`}>
           {module.title}
-        </h3>
+        </Heading>
         <p className="module-card__description">{module.description}</p>
       </div>
       <span className={`badge module-card__status ${STATUS_BADGE_CLASS[status]}`}>

@@ -131,7 +131,7 @@ export function CompoundInterestActivity({ config, completed, onComplete }: Comp
             {yearsToDouble !== null && (
               <p className="compound-interest-activity__formula-text">
                 Regra dos 72 (aproximação): a esta taxa, um capital duplicaria em cerca de{" "}
-                {yearsToDouble.toFixed(1)} anos.
+                {yearsToDouble.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} anos.
               </p>
             )}
           </div>

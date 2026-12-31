@@ -87,6 +87,9 @@
   --container-max: 72rem;
   --container-padding: 1.25rem;
   --measure: 65ch;
+  /* Recuo lateral das linhas das listas: o texto e as ligações não colam
+     às bordas, e o fundo ao passar o rato tem margem à volta. */
+  --row-inset: clamp(0.75rem, 2.5vw, 1.5rem);
 
   /* ---------- Movimento ---------- */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
