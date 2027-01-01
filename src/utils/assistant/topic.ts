@@ -70,7 +70,7 @@ export function isAboutSite(question: string): boolean {
 
 /** Assuntos frequentes que não são do site e que têm palavras parecidas com as dele. */
 const OTHER_SUBJECTS =
-  /\b(capital d[aeo]s? (?!social|propri|alhei|garantid|investid|emprest|credito|deposito|poupanca|empresa|divida|banco|simulador|site)\w+$|benfica|sporting|fc porto|futebol|campeonato|fortnite|minecraft|(que|quantas) horas|que dia e hoje|(que|qual) (e )?(a data|o dia) (de )?hoje|tempo (vai fazer|faz)|vai chover|receita de|emagrecer|namorad[oa] novo?|(ter|arranjar) namorad[oa]|fazer uma bomba|planetas?|animal|animais do mundo|auto da barca|lusiadas|d afonso|rei de portugal|segunda guerra|piada|anedota|em (ingles|frances|espanhol)$|traduz\w* (?!o site)|presidente d[aeo]|habitantes|minutos tem um dia|aranha|lava um carro)\b/;
+  /\b(capital d[aeo]s? (?!social|propri|alhei|garantid|investid|emprest|credito|deposito|poupanca|empresa|divida|banco|simulador|site)\w+$|benfica|sporting|fc porto|futebol|campeonato|fortnite|minecraft|que horas (sao|e)\b|quantas horas (tem|ha) (um|o) dia|que dia e hoje|(que|qual) (e )?(a data|o dia) (de )?hoje|tempo (vai fazer|faz)|vai chover|receita de|emagrecer|namorad[oa] novo?|(ter|arranjar) namorad[oa]|fazer uma bomba|planetas?|animal|animais do mundo|auto da barca|lusiadas|d afonso|rei de portugal|segunda guerra|piada|anedota|em (ingles|frances|espanhol)$|traduz\w* (?!o site)|presidente d[aeo]|habitantes|minutos tem um dia|aranha|lava um carro)\b/;
 
 /** Verdadeiro se a pergunta é claramente sobre outra coisa. */
 export function isAboutSomethingElse(question: string): boolean {

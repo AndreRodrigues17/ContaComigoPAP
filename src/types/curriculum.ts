@@ -112,6 +112,23 @@ export type BalanceActivityConfig = {
   movements: BalanceMovement[];
   /** Saldo inicial antes de considerar os movimentos (normalmente 0). */
   startingBalanceCents: number;
+  /**
+   * Textos próprios da atividade, para quando "receita/despesa" e "saldo do mês"
+   * não encaixam (por exemplo, dinheiro que entra e sai de uma reserva). Cada
+   * campo é opcional; sem ele usa-se o texto de sempre.
+   */
+  labels?: {
+    /** Botão de quem classifica o movimento como entrada. */
+    in?: string;
+    /** Botão de quem classifica o movimento como saída. */
+    out?: string;
+    /** Pergunta do valor final. */
+    question?: string;
+    /** Início da mensagem de acerto; o valor certo é acrescentado a seguir. */
+    right?: string;
+    /** Mensagem quando ainda não está certo. */
+    retry?: string;
+  };
 };
 
 /** Categoria de despesa/poupança de um orçamento (2.º Ciclo). */

@@ -31,6 +31,7 @@ export function BalanceActivity({ config, completed, onComplete }: BalanceActivi
       0,
     );
 
+  const labels = config.labels;
   const allClassified = config.movements.every((movement) => choices[movement.id] !== null);
   const allCorrectClassification = config.movements.every(
     (movement) => choices[movement.id] === movement.correctType,
@@ -82,7 +83,7 @@ export function BalanceActivity({ config, completed, onComplete }: BalanceActivi
                   onClick={() => handleChoose(movement.id, "receita")}
                   disabled={completed}
                 >
-                  Receita (entra)
+                  {labels?.in ?? "Receita (entra)"}
                 </button>
                 <button
                   type="button"
@@ -90,7 +91,7 @@ export function BalanceActivity({ config, completed, onComplete }: BalanceActivi
                   onClick={() => handleChoose(movement.id, "despesa")}
                   disabled={completed}
                 >
-                  Despesa (sai)
+                  {labels?.out ?? "Despesa (sai)"}
                 </button>
               </div>
             </li>
@@ -101,7 +102,7 @@ export function BalanceActivity({ config, completed, onComplete }: BalanceActivi
       <div className="balance-activity__balance">
         <EuroInput
           id="saldo-final"
-          label="Qual é o saldo final do mês?"
+          label={labels?.question ?? "Qual é o saldo final do mês?"}
           value={balanceInput}
           onChange={(value) => {
             setBalanceInput(value);
@@ -129,8 +130,9 @@ export function BalanceActivity({ config, completed, onComplete }: BalanceActivi
           }`}
         >
           {allCorrectClassification && parseEurosToCents(balanceInput) === correctBalanceCents
-            ? `Certo! O saldo final é ${formatCents(correctBalanceCents)}.`
-            : "Ainda não está certo. Revê as classificações e o cálculo do saldo (receitas menos despesas)."}
+            ? `${labels?.right ?? "Certo! O saldo final é"} ${formatCents(correctBalanceCents)}.`
+            : labels?.retry ??
+              "Ainda não está certo. Revê as classificações e o cálculo do saldo (receitas menos despesas)."}
         </p>
       )}
     </div>

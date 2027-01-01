@@ -1,4 +1,8 @@
 import type { CoursePath } from "../../../types";
+import { aula1 } from "./nivel-1/aula-001-o-teu-ponto-de-partida/modulo";
+import { aula2 } from "./nivel-1/aula-002-o-dinheiro-que-entra/modulo";
+import { aula3 } from "./nivel-1/aula-003-o-dinheiro-que-sai/modulo";
+import { aula4 } from "./nivel-1/aula-004-preciso-ou-quero/modulo";
 import { plano } from "./plano";
 
 /**
@@ -8,6 +12,6 @@ import { plano } from "./plano";
  */
 export const adultos: CoursePath = {
   courseId: "adultos",
-  modules: [],
+  modules: [aula1, aula2, aula3, aula4],
   levels: plano,
 };
